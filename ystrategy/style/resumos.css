@@ -1,0 +1,243 @@
+body {
+  background-color: var(--lightgray-color);
+  /* background-color: red; */
+}
+
+
+
+.container_categ {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.1);
+  max-width: 400px;
+  width: 100%;
+  height: 34rem;
+  overflow: scroll;
+}
+
+
+h2 {
+  font-weight: 600;
+  font-size: 1.5rem;
+  color: #1f2937;
+  padding: 24px 24px 16px;
+  border-bottom: 1px solid #e5e7eb;
+  margin: 0;
+}
+
+ul.list-with-text {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid #e5e7eb;
+}
+
+ul.list-with-text li {
+  display: flex;
+  align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid #e5e7eb;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+ul.list-with-text li:last-child {
+  border-bottom: none;
+  border-radius: 0 0 12px 12px;
+}
+
+ul.list-with-text li:hover {
+  background-color: #f3f4f6;
+}
+
+.icon-box {
+  background-color: #1B2437;
+  color: white;
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 48px;
+  min-height: 48px;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.text-content {
+  margin-left: 16px;
+  flex-grow: 1;
+}
+
+.text-content p.title {
+  margin: 0 0 4px 0;
+  font-weight: 600;
+  font-size: 1.125rem;
+  color: #111827;
+}
+
+.text-content p.subtitle {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.amount {
+  font-weight: 800;
+  font-size: 1.125rem;
+  color: #4B4B4B;
+  min-width: 90px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* Grid icons container */
+.icon-grid-container {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.1);
+  max-width: 400px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.icon-grid-container h2 {
+  font-weight: 600;
+  font-size: 1.5rem;
+  color: #1f2937;
+  padding: 24px 24px 16px;
+  border-bottom: 1px solid #e5e7eb;
+  margin: 0;
+}
+
+ul.icon-grid {
+  list-style: none;
+  margin: 0;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+ul.icon-grid li {
+  background-color: #1B2437;
+  border-radius: 12px;
+  padding: 20px;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 28px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+ul.icon-grid li:hover {
+  background-color: #162030;
+}
+
+.form_mes_select {
+  display: flex;
+  width: 90%;
+  /* background-color: aquamarine; */
+  gap: 1rem;
+  overflow-x: scroll;
+  padding: 0.5rem 1rem;
+}
+
+.div_mes_consulta {
+  background-color: #162030;
+  padding: .25rem 1rem;
+  color: var(--white-color);
+  border-radius: 5px;
+  transition: 0.2s;
+}
+
+.active_div_mes_consulta {
+  background-color: var(--white-color);
+  ;
+  padding: .25rem 1rem;
+  color: var(--secondary-color);
+  border-radius: 5px;
+  transition: 0.2s;
+}
+
+.div_mes_consulta:hover {
+  transform: scale(1.2);
+  cursor: pointer;
+}
+
+.active_div_mes_consulta:hover {
+  transform: scale(1.2);
+  cursor: pointer;
+}
+
+/* 
+.div_mes_consulta h3{
+  font-weight: bold;
+} */
+
+
+
+
+.chart-container {
+  flex: 1 1 300px;
+  transition: 0.3s;
+
+  margin-bottom: 40px;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  /* background-color: #333; */
+  /* height: 60%; */
+  /* width: 80%; */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.chart-container h2 {
+  color: #333;
+  margin-top: 0;
+}
+
+.chart-error {
+  padding: 20px;
+  background-color: #ffebee;
+  color: #c62828;
+  border: 1px solid #ef9a9a;
+  border-radius: 4px;
+}
+
+
+
+
+
+
+
+/* Responsive */
+@media (max-width: 440px) {
+  ul.icon-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .container,
+  .icon-grid-container {
+    max-width: 100%;
+  }
+
+  .chart-container {
+    flex: 1 1 300px;
+    transition: 0.3s;
+
+    margin-bottom: 40px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    /* background-color: #333; */
+    /* height: 60%; */
+    /* width: 80%; */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  }
+
+}

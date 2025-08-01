@@ -1,0 +1,102 @@
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 80%;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+form {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select {
+    width: 90%;
+    padding: 5px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+button {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #e7603b;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #e8491d;
+}
+
+
+#forms{
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+.img_select{
+   
+    height: 4rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+
+.img_select img {
+    object-fit: cover;
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+}
+
+
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    /* Permite que os itens quebrem para linha seguinte */
+    
+    /* Espaço entre os elementos */
+    gap: 5px;
+    /* Alinha verticalmente */
+}
+
+.form-group {
+    display: flex;
+    flex: 1 1 40%;
+    /* Cresce, encolhe, base de 200px */
+    min-width: 0;
+    /* Permite que o item encolha abaixo do flex-basis */
+}
+
+
