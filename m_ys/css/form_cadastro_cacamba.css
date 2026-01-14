@@ -1,0 +1,239 @@
+/* ============================================
+   MODERN DASHBOARD - CADASTRO CAÇAMBA
+   ============================================ */
+@import url('_variaveis.css');
+
+/* ============================================
+   PAGE TITLE
+   ============================================ */
+
+h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+/* ============================================
+   FORM CONTAINER
+   ============================================ */
+
+.digitar-cacamba {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 2rem;
+}
+
+.digitar-cacamba form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+/* ============================================
+   FORM INPUTS
+   ============================================ */
+
+.digitar-cacamba label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 0.375rem;
+    display: inline-block;
+    min-width: 150px;
+}
+
+.digitar-cacamba input,
+.digitar-cacamba select {
+    padding: 0.875rem 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    background: #fafafa;
+    color: var(--text-primary);
+    margin-left: 0.5rem;
+}
+
+.digitar-cacamba input:focus,
+.digitar-cacamba select:focus {
+    outline: none;
+    border-color: var(--secondary-blue);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+
+.digitar-cacamba button {
+    padding: 0.875rem 2.5rem;
+    background: linear-gradient(135deg, var(--secondary-blue), var(--primary-blue));
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    align-self: flex-start;
+}
+
+.digitar-cacamba button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+}
+
+/* ============================================
+   TABLE SECTION
+   ============================================ */
+
+.formulario_pesquisa_cacamba {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: var(--shadow-md);
+    overflow-x: auto;
+}
+
+.table-wrapper-cacamba {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+thead {
+    background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+}
+
+thead th {
+    padding: 1rem 0.875rem;
+    color: white;
+    font-weight: 600;
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+}
+
+tbody tr {
+    border-bottom: 1px solid var(--border-color);
+    transition: background 0.15s ease;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+tbody tr:nth-child(even) {
+    background: #fafafa;
+}
+
+tbody td {
+    padding: 0.875rem;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+tbody td a {
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+tbody td a:hover {
+    color: var(--secondary-blue);
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .digitar-cacamba,
+    .formulario_pesquisa_cacamba {
+        padding: 1.5rem;
+    }
+
+    .digitar-cacamba label {
+        min-width: 130px;
+    }
+}
+
+@media (max-width: 768px) {
+    .digitar-cacamba,
+    .formulario_pesquisa_cacamba {
+        padding: 1.25rem;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    .digitar-cacamba form {
+        gap: 1rem;
+    }
+
+    .digitar-cacamba label {
+        display: block;
+        margin-bottom: 0.5rem;
+        min-width: auto;
+    }
+
+    .digitar-cacamba input,
+    .digitar-cacamba select {
+        width: 100%;
+        margin-left: 0;
+        margin-bottom: 1rem;
+    }
+
+    .digitar-cacamba button {
+        width: 100%;
+    }
+
+    table {
+        font-size: 0.85rem;
+        min-width: 700px;
+    }
+
+    thead th,
+    tbody td {
+        padding: 0.75rem 0.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .digitar-cacamba,
+    .formulario_pesquisa_cacamba {
+        padding: 1rem;
+    }
+
+    h1 {
+        font-size: 1.35rem;
+    }
+
+    table {
+        font-size: 0.8rem;
+        min-width: 600px;
+    }
+
+    thead th,
+    tbody td {
+        padding: 0.625rem 0.375rem;
+    }
+}

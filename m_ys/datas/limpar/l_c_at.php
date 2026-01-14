@@ -1,16 +1,7 @@
-<div style="display:none;">
-    <?php
-    include('../../menu.php');
-     ?>
-</div>
+
 <?php
-    include('../../conexao.php');
+  include_once __DIR__. ('/../../BD/conexao.php');
     $user = $_SESSION['usuario'];
-
-?>
-
-
-<?php
 
 
 
@@ -19,3 +10,5 @@ $incluircadastro1 = $conexao->prepare("DELETE FROM consulta where tabela = 'ater
 $incluircadastro1->execute();
 
 echo "<script>history.go(-1)</script>";
+
+?>

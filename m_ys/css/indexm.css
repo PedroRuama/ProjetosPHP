@@ -1,43 +1,17 @@
-* {
-    --primary-color: #1f293b;
-    --secondary-color: #8997b7;
-    --terciary-color: #e8491d;
-    --gray-color: #c4c4c8;
-    --lightgray-color: #d3d3d4;
-    --darkgray-color: #8d8d8d;
-    --hover-color: #fff;
-    --white-color: #f5f5f5;
-    --backColor: #1f293b;
-    /* --backColor: #384972; */
-    /* --backColor: #021954; */
-    --blue-color: #021954;
-    padding: 0;
-    margin: 0;
-    font-weight: 300;
-    font-style: normal;
-    font-size: 14px;
-    --arrow-width: 10px;
-    --arrow-stroke: 2px;
-    padding: 0;
-    margin: 0;
-    
-}
-
-
 body {
     background-color: #ececec;
     font-family: Arial, Helvetica, sans-serif;
     position: relative;
-  
+
 
 }
 
 form h2 {
-    color: var(--primary-color);
+    color: #004b06;
 }
 
 .h2filtro_form {
-    color: var(--terciary-color-color);
+    color: #945900;
 }
 
 
@@ -52,7 +26,7 @@ form h2 {
 }
 
 #msg_ok {
-    color: var(--terciary-color);
+    color: #3aa320;
     display: none;
 }
 
@@ -67,7 +41,7 @@ form h2 {
 }
 
 #atualizar:hover {
-    background-color:var(--primary-color);
+    background-color: #3aa320;
     border: none;
 
 }
@@ -114,7 +88,7 @@ form h2 {
 
 
 #pedidos_div {
-    z-index: 16;
+    z-index: 9;
     position: -webkit-sticky;
     /* Safari */
     position: relative;
@@ -125,7 +99,17 @@ form h2 {
 
 
 #contas_div {
-    z-index: 15;
+    z-index: 8;
+    position: -webkit-sticky;
+    /* Safari */
+    position: relative;
+    top: 0;
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+#pesquisa_banco_div {
+    z-index: 7;
     position: -webkit-sticky;
     /* Safari */
     position: relative;
@@ -148,7 +132,7 @@ form h2 {
     outline: none;
     display: flex;
     border: 1px solid rgb(200, 200, 200);
-    background-color: transparent;
+    /* background-color: transparent; */
     border-radius: 5px;
     padding: .15rem .5rem;
     height: 2.4rem;
@@ -165,7 +149,7 @@ form h2 {
     padding: .15rem .5rem;
     min-height: 2.5rem;
     box-shadow: 0px 8px 16px -18px;
-    width: auto;
+    width: 100%;
 }
 
 
@@ -176,6 +160,7 @@ form h2 {
     display: flex;
     flex-wrap: nowrap;
     top: 0;
+    width: 100%;
     padding: 0.6em;
     pointer-events: none;
     transition: all 0.3s ease;
@@ -194,7 +179,7 @@ form h2 {
     top: 0;
     flex-wrap: nowrap;
     padding: 0.2em;
-    background-color: white;
+    /* background-color: white; */
     color: #004b06;
 
 }
@@ -261,7 +246,7 @@ form h2 {
     flex-wrap: nowrap;
     top: 0;
     padding: 0em 0.7em;
-    background-color: white;
+    /* background-color: white; */
     pointer-events: none;
     color: #808080;
     margin: 0;
@@ -276,12 +261,12 @@ form h2 {
     border: none;
     height: 2.5rem;
     width: 10%;
-    background-color: #1f293b;
+    background-color: #3aa320;
     color: white;
 }
 
 .btn:hover {
-    background-color: #021954;
+    background-color: #004b06;
 }
 
 .btn_filtro {
@@ -292,6 +277,22 @@ form h2 {
     /* width: 10%; */
     background-color: #b16b03;
     color: white;
+}
+
+.dropdown-button2 {
+    background-color: #b16b03;
+    color: white;
+    padding: 12px 16px;
+    font-size: 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.3s;
 }
 
 .btn_filtro:hover {
@@ -322,11 +323,34 @@ table {
 .tabela-base {
     width: 100%;
     border-radius: 20px;
-    overflow-y: auto;
+
     height: 80%;
-    overflow: auto;
+    overflow-x: scroll;
+    overflow-y: scroll;
     background: white;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    scrollbar-width: auto;
+    scrollbar-color: #043913 #E0E0E0;
+}
+
+/* Para Chrome, Edge, e Safari */
+.tabela-base::-webkit-scrollbar {
+    height: 14px;
+    width: 14px;
+}
+
+.tabela-base::-webkit-scrollbar-track {
+    background: #E0E0E0;
+}
+
+.tabela-base::-webkit-scrollbar-thumb {
+    background-color: #043913;
+    border-radius: 10px;
+    border: 3px solid #E0E0E0;
+}
+
+.tabela-base::-webkit-scrollbar-thumb:hover {
+    background-color: #028928;
 }
 
 
@@ -334,20 +358,27 @@ table {
 .table-wrapper th {
     position: sticky;
     top: 0;
-    z-index: 2;
+    z-index: 3;
     width: auto;
+    overflow-y: auto;
     padding: 0.3rem 0.6rem;
-    background-color: #8997b7;
+    background-color: #3aa320d1;
     color: #f5f5f5;
     border-left: 1px solid white;
 
 
 }
 
-.table-wrapper{
+.table-wrapper {
     border-radius: 20px;
-    overflow: hidden;
-    border: 1px solid #1f293b;
+    /* overflow: hidden; */
+    /* border: 1px solid #3aa320; */
+}
+
+
+
+.table-wrapper table {
+    width: 100%;
 }
 
 
@@ -360,18 +391,20 @@ table {
 
 .table-wrapper td {
     border-collapse: collapse;
-    border: 1px solid #1f293b;
+    border: 1px solid #3aa320;
     /* border-top: 1px solid #3aa320;
     border-bottom: 1px solid #3aa320; */
 }
 
-td,
+.table-wrapper td,
 th {
     flex: 1;
     padding: 10px;
     text-align: center;
     vertical-align: middle;
     font-size: 90%;
+    max-width: 15rem;
+    overflow: hidden;
 }
 
 
@@ -536,15 +569,29 @@ th {
 }
 
 
-.consulta_comissao_motorista{
+.consulta_comissao_motorista {
     border-style: solid;
     border-collapse: black;
     position: relative;
     background: #ffffff;
     z-index: 1;
     width: 30%;
-  
+
 }
+
+.botao1 {
+    background-color: #808080;
+    padding: 0.4rem;
+    border-radius: 5px;
+    color: #f5f5f5;
+    font-size: 90%;
+}
+
+
+
+
+
+
 
 
 

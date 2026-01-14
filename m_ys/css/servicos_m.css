@@ -134,6 +134,7 @@ button {
 .servico_OK {
     background: #278327;
     border-radius: 10px;
+    color: var(--white-color);
     /* border-radius: 0.5rem; */
     box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.4);
     margin: 1rem 0;
@@ -183,8 +184,8 @@ button {
 #tabela-resumo th {
 
     border-collapse: collapse;
-    border-top: 1px solid #1f293b;
-    border-bottom: 1px solid #1f293b;
+    border-top: 1px solid #3aa320;
+    border-bottom: 1px solid #3aa320;
 }
 
 
@@ -286,7 +287,6 @@ button {
     justify-content: center;
 }
 
-
 .mydict .mydict_div_base_pedido {
     display: flex;
     flex-wrap: wrap;
@@ -315,10 +315,10 @@ button {
 }
 
 .mydict input[type="radio"]:checked+span {
-    box-shadow: 0 0 0 0.0625em #8997b7;
+    box-shadow: 0 0 0 0.0625em #20af49;
     background-color: #dee7ff;
     z-index: 1;
-    color: #8997b7;
+    color: #20af49;
 }
 
 .mydict label span {
@@ -357,9 +357,25 @@ button {
 }
 
 
+.alingV {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.container_tabelas {
+    display: flex;
+    justify-content: space-between;
+}
+
+
+.tr_retirada{
+    background-color: #f3909080;;
+}
+
+
 
 @media only screen and (max-width: 900px) {
-
     .quadro {
 
         overflow-x: scroll;
@@ -420,10 +436,17 @@ button {
         flex-wrap: wrap;
         margin-top: 0.5rem;
         position: absolute;
-        top: 30;
-        right: 10rem;
+        top: 47;
+        right: 47%;
         justify-content: center;
     }
+
+
+    .container_tabelas {
+        flex-direction: column;
+        gap: 2rem;
+    }
+
 }
 
 

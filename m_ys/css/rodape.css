@@ -75,8 +75,8 @@
 
 footer {
     position: absolute;
-    width: 93%;
-    bottom: -40rem;
+    width: 100%;
+    bottom: -200%;
     border-top-left-radius: 10px;
     border-top-right-radius: 10px;
     background-color: #838383;

@@ -1,0 +1,24 @@
+@import url('variaveis.css');
+@import url('sidebar.css');
+@import url('topbar.css');
+@import url('cards.css');
+@import url('tabela.css');
+@import url('graficos.css');
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--cor-fundo);
+  margin: 0;
+  display: flex;
+}
+
+.dashboard-container {
+  display: flex;
+  width: 100%;
+}
+
+.conteudo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}

@@ -1,0 +1,1404 @@
+/* ============================================
+   MODERN DASHBOARD - DATAS (DATE FORMS)
+   ============================================ */
+@import url('_variaveis.css');
+
+/* ============================================
+   DATE PICKER FORM
+   ============================================ */
+html {
+    /* Define a base como 80% do padrão do navegador (aprox 12.8px) */
+    font-size: 95%;
+}
+
+body {
+    /* O body herda do html, não precisa forçar aqui a menos que algo esteja sobrescrevendo */
+    font-size: 1rem;
+}
+
+
+form[name="select-multiple"] {
+    background: white !important;
+    padding: 24px 32px;
+    border-radius: 12px;
+    display: flex;
+    /* align-items: center; */
+    gap: 16px;
+
+}
+
+form[name="select-multiple"] label {
+    font-size: 0.95rem;
+    /* font-weight: 600; */
+    color: var(--text-primary);
+    margin: 0;
+}
+
+form[name="select-multiple"] input[type="text"],
+form[name="select-multiple"] input {
+    padding: 12px 16px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    /* min-width: 250px; */
+    transition: all 0.2s ease;
+    background: #fafafa;
+}
+
+.dashboard-header form[name="select-multiple"],
+form[name="select-multiple"] input[type="text"] {
+    padding: 0px;
+}
+
+form[name="select-multiple"] input:focus {
+    outline: none;
+    border-color: var(--secondary-blue);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+form[name="select-multiple"] .button_padrao {
+    padding: 12px 24px;
+    background: linear-gradient(135deg, var(--secondary-blue), var(--primary-blue));
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+button.dropdown-button2 {
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid #dce2e9;
+    color: #475569;
+    transition: all 0.2s ease;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    width: 100%;
+}
+
+form[name="select-multiple"] button:hover,
+button.dropdown-button2:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+form[name="select-multiple"] button a {
+    color: white;
+    text-decoration: none;
+}
+
+form[name="select-multiple"] button a:visited {
+    color: white;
+}
+
+
+
+
+.new_btn {
+    padding: 12px 24px;
+    background: white;
+    color: var(--primary-blue);
+    border: 2px solid var(--secondary-blue);
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.new_btn:hover {
+    background: var(--secondary-blue);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
+}
+
+.new_btn:active {
+    transform: translateY(0);
+}
+
+
+
+/* ========== MODERN DASHBOARD STYLES ========== */
+
+/* .dashboard-header {
+    background: white;
+    padding: 20px 30px;
+    display: flex;
+    position: relative;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    border-radius: 12px;
+} */
+
+.dashboard-header {
+    background: white;
+    padding: 20px 30px;
+    display: flex;
+    position: relative;
+    margin-bottom: 1rem;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+    flex-direction: column;
+    transition: 0.3s ease-in;
+
+}
+
+.header_div {
+    display: flex;
+    position: relative;
+    justify-content: space-between;
+    width: 100%;
+
+}
+
+
+
+.header-left .page-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0 0 5px 0;
+}
+
+.header-left .page-subtitle {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin: 0;
+}
+
+.header-controls {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.filter-dropdown {
+    padding: 10px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: white;
+    color: #475569;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.filter-dropdown:hover {
+    border-color: #3b82f6;
+}
+
+.btn-export {
+    padding: 10px 20px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    color: #475569;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-export:hover {
+    background: #f8fafc;
+    border-color: #3b82f6;
+    color: #3b82f6;
+}
+
+.btn-add-order {
+    padding: 10px 20px;
+    background: #22c55e;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-add-order:hover {
+    background: #16a34a;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+}
+
+.btn-add-order2 {
+    padding: 10px 20px;
+    background: var(--secondary-blue);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-add-order3 {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid #dce2e9;
+    color: #475569;
+    transition: all 0.2s ease;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+.btn-add-order2:hover {
+    background: var(--light-blue);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+}
+
+/* ============================================
+   ADD NEW DIALOGS
+   ============================================ */
+
+.div_AdicionarNovo {
+    display: none;
+    position: fixed;
+    flex-direction: column;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    padding: 1.8rem;
+    z-index: 99;
+    min-width: 400px;
+    /* max-height: 70vh; */
+    overflow-y: scroll;
+    max-width: 40vw;
+    /* overflow: hidden; */
+    flex-wrap: wrap;
+    animation: slideIn 0.3s ease;
+}
+.div_AdicionarNovo_maior {
+    
+    max-width: 70vw;
+
+}
+
+.div_AdicionarNovo.active {
+    display: block;
+}
+
+.div_AdicionarNovo2.active {
+    display: block;
+}
+
+.div_AdicionarNovo2 {
+    display: none;
+    position: relative;
+    flex-direction: column;
+    background: white;
+    border-radius: 16px;
+    padding: 1.8rem;
+    z-index: 99;
+    min-width: 400px;
+    max-height: 70vh;
+    overflow-y: scroll;
+    /* max-width: 80vw; */
+    /* overflow: hidden; */
+    /* flex-wrap: wrap; */
+    animation: slideIn 0.3s ease;
+    width: 100%;
+}
+
+#blackout {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 98;
+    transition: all 0.3s ease;
+}
+
+#blackout.active {
+    display: block;
+}
+
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        /* transform: translate(-50%, -60%); */
+    }
+
+    to {
+        opacity: 1;
+        /* transform: translate(-50%, -50%); */
+    }
+}
+
+.div_AdicionarNovo,
+.div_AdicionarNovo2 h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-blue);
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 3px solid var(--secondary-blue);
+}
+
+
+.div_AdicionarNovo2 form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 90vw;
+}
+
+.div_AdicionarNovo,
+.div_AdicionarNovo2 .new_btn {
+    width: 100%;
+
+}
+
+
+
+/* ============================================
+   CALENDAR WIDGET CUSTOMIZATION
+   ============================================ */
+
+#ui-datepicker-div {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15) !important;
+    border-radius: 12px !important;
+    border: 2px solid var(--border-color) !important;
+}
+
+.ui-datepicker {
+    padding: 16px !important;
+}
+
+.ui-datepicker-header {
+    background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue)) !important;
+    border-radius: 8px !important;
+    color: white !important;
+    padding: 12px !important;
+}
+
+.ui-datepicker-title {
+    color: white !important;
+    font-weight: 600 !important;
+}
+
+.ui-datepicker th {
+    color: var(--text-secondary) !important;
+    font-weight: 600 !important;
+}
+
+.ui-datepicker td a {
+    border-radius: 6px !important;
+    transition: all 0.2s ease !important;
+}
+
+.ui-datepicker td a:hover {
+    background: var(--light-blue) !important;
+    color: white !important;
+}
+
+.ui-state-active {
+    background: var(--secondary-blue) !important;
+    color: white !important;
+}
+
+/* ============================================
+   TABLE FOR DATE DISPLAY
+   ============================================ */
+
+#table-data {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin-top: 24px;
+}
+
+#table-data tr {
+    border-bottom: 1px solid var(--border-color);
+    transition: background 0.15s ease;
+}
+
+#table-data tr:hover {
+    background: #f8fafc;
+}
+
+#table-data td {
+    padding: 12px 16px;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+
+.month-selector {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.month-selector select {
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+#generate-dates {
+    padding: 8px 16px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#generate-dates:hover {
+    background-color: #45a049;
+}
+
+#output-dates {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    min-height: 60px;
+}
+
+
+.dropdown-container {
+    position: relative;
+    display: flex;
+    max-height: 41px;
+    align-items: center;
+}
+
+/* Botão principal */
+.dropdown-button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 12px 16px;
+    font-size: 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.3s;
+}
+
+.dropdown-button:hover {
+    background-color: #45a049;
+}
+
+.dropdown-button::after {
+    content: "▼";
+    font-size: 12px;
+    margin-left: 10px;
+}
+
+/* Menu dropdown */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 0 0 4px 4px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    padding: 15px;
+    margin-top: 5px;
+}
+
+/* Grid de meses */
+.month-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.month-option {
+    display: flex;
+    align-items: center;
+    padding: 5px;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: background-color 0.2s;
+}
+
+.month-option:hover {
+    background-color: #f0f0f0;
+}
+
+.month-option input {
+    margin-right: 8px;
+}
+
+/* Controles do formulário */
+.form-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.year-select,
+.dates-output {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    width: 100%;
+}
+
+.dates-output {
+    background-color: #f9f9f9;
+    cursor: not-allowed;
+}
+
+/* Botões */
+.buttons-container {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.action-button,
+.submit-button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    flex: 1;
+    transition: background-color 0.2s;
+}
+
+.action-button {
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+.action-button:hover {
+    background-color: #e0e0e0;
+}
+
+.submit-button {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.submit-button:hover {
+    background-color: #45a049;
+}
+
+/* Estado aberto */
+.dropdown-container.open .dropdown-menu {
+    display: block;
+}
+
+.dropdown-container.open .dropdown-button::after {
+    content: "▲";
+}
+
+
+
+/* ============================================
+   INPUT GROUPS
+   ============================================ */
+
+.inputGroup {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+}
+
+.inputGroup input,
+.inputGroup select {
+    /* width: 100%; */
+    padding: 0.7rem .5rem;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    background: #fafafa;
+}
+
+.inputGroup input:focus,
+.inputGroup select:focus {
+    outline: none;
+    border-color: var(--secondary-blue);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.inputGroup label,
+.label_select {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 0.375rem;
+}
+
+.inputGroup select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%2364748b' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+}
+
+.header-controls input,
+input[type="date"] {
+    padding: 10px 20px;
+}
+
+#multiple-date-select-r {
+    background: linear-gradient(90deg, #c7c7c8 0%, white 100%);
+
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+
+.btn {
+    background: linear-gradient(135deg, var(--secondary-blue) 0%, var(--primary-blue) 100%);
+    color: white;
+    padding: 0.875rem 1.75rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.header-controls .btn {
+    padding: 10px 20px;
+}
+
+
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    background: linear-gradient(135deg, var(--primary-blue) 0%, #1e3a8a 100%);
+}
+
+.btn_filtro {
+    background: var(--warning);
+    color: white;
+}
+
+.btn_filtro:hover {
+    background: #d97706;
+}
+
+/* ============================================
+   CHECKBOX CUSTOM
+   ============================================ */
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    margin-top: 1rem;
+    user-select: none;
+}
+
+.checkbox-container input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: var(--secondary-blue);
+}
+
+.checkmark {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--border-color);
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.checkbox-container input:checked~.checkmark {
+    background: var(--secondary-blue);
+    border-color: var(--secondary-blue);
+}
+
+/* ============================================
+   ACTION BUTTONS & FILTERS
+   ============================================ */
+
+.acoes_tabela_ {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.mydict {
+    display: flex;
+    gap: 1rem;
+}
+
+.mydict_div_base_pedido {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.mydict_div_base_pedido label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.mydict_div_base_pedido input[type="radio"] {
+    display: none;
+}
+
+.mydict_div_base_pedido span {
+    padding: 0.75rem 1.5rem;
+    background: white;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    transition: all 0.2s ease;
+}
+
+.mydict_div_base_pedido input[type="radio"]:checked+span {
+    background: var(--secondary-blue);
+    border-color: var(--secondary-blue);
+    color: white;
+    box-shadow: var(--shadow-sm);
+}
+
+
+
+
+
+
+/* ============================================
+   TABLE WRAPPER
+   ============================================ */
+
+.tabela-base {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    margin-bottom: 32px;
+    max-height: 100vh;
+}
+
+#table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+
+}
+
+#table-wrapper {
+    height: 100vh;
+}
+
+#table-wrapper thead {
+    z-index: 15;
+}
+
+
+/* ============================================
+   TABLE WRAPPER
+   ============================================ */
+
+.tabela-base {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    margin-bottom: 32px;
+}
+
+#table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+
+}
+
+#table-wrapper {
+    height: 120vh;
+}
+
+#table-wrapper thead {
+    z-index: 15;
+}
+
+#table-wrapper table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+#table-wrapper thead {
+    background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+    position: sticky;
+    top: 0;
+
+}
+
+
+#table-wrapper tbody tr {
+    border-bottom: 1px solid var(--border-color);
+    transition: all 0.2s ease;
+    border-left: 4px solid transparent;
+}
+
+#table-wrapper tbody tr.tr_tabela:hover {
+    /* background: linear-gradient(90deg, #eaebed 0%, white 100%); */
+    border-left-color: var(--secondary-blue);
+    transform: translateX(4px);
+}
+
+#table-wrapper tbody tr.filtros_on_table:hover {
+    background: linear-gradient(90deg, #eaebed 0%, white 100%);
+    /* border-left-color: var(--secondary-blue); */
+    transform: translateX(0px);
+}
+
+#table-wrapper tbody tr:nth-child(even) {
+    background: #fafafa;
+}
+
+#table-wrapper tbody tr:nth-child(even):hover {
+    background: linear-gradient(90deg, #eaebed 0%, white 100%);
+}
+
+
+
+#table-wrapper tbody td.num_pedido,
+.table-wrapper tbody td.num_pedido {
+    color: var(--secondary-blue);
+    background-color: var(--tertiary-blue);
+    font-weight: 600;
+    cursor: pointer;
+    position: sticky;
+    left: 0;
+    transition: 0.2s ease;
+}
+
+#table-wrapper tbody td.num_pedido:hover,
+.table-wrapper tbody td.num_pedido:hover {
+    color: white;
+    background-color: var(--secondary-blue);
+}
+
+.num_pedido_head {
+    position: sticky;
+    left: 0;
+    z-index: 17;
+}
+td.num_pedido_head{
+    background: #e0e1e1 !important;
+}
+th.num_pedido_head{
+    background: var(--primary-blue);
+   
+}
+
+.filtros_on_table {
+    background: #e0e1e1 !important;
+    position: sticky;
+    top: 70px;
+    z-index: 15;
+    /* <-- DEFINA O 'top' (ex: 50px, que é a altura do seu thead) */
+
+}
+
+.filtros_on_table .table_f_in {
+    margin: 0;
+}
+
+
+/* ============================================
+   TABLE WRAPPER GERAL
+   ============================================ */
+
+.tabela-base {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    margin-bottom: 32px;
+    width: 100%;
+}
+
+/* Container com scroll */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    /* Scroll horizontal se necessário */
+    overflow-y: scroll;
+    max-height: 80vh;
+    position: relative;
+    -webkit-overflow-scrolling: touch;
+}
+
+
+
+.table-wrapper table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    table-layout: auto;
+    /* O SEGREDO: Distribui as colunas de forma inteligente */
+}
+
+/* --- CABEÇALHO (THEAD) --- */
+.table-wrapper thead {
+    background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+    position: sticky;
+    top: 0;
+    /* z-index: 10; */
+}
+
+
+
+/* --- CORPO (TBODY) --- */
+.table-wrapper tbody tr {
+    border-bottom: 1px solid var(--border-color);
+    transition: all 0.2s ease;
+    border-left: 4px solid transparent;
+}
+
+/* Efeitos de Hover */
+.table-wrapper tbody tr:hover {
+    background: #f1f5f9;
+    /* Cor de hover mais suave */
+    border-left-color: var(--secondary-blue);
+    transform: translateX(2px);
+}
+
+.table-wrapper tbody tr:nth-child(even) {
+    background: #fafafa;
+}
+
+.table-wrapper tbody tr:nth-child(even):hover {
+    background: #e2e8f0;
+}
+
+#table-wrapper td,
+.table-wrapper td {
+    padding: 16px;
+    color: var(--text-secondary);
+    text-align: start;
+    font-weight: 500;
+}
+
+#table-wrapper thead th,
+.table-wrapper th {
+    padding: 18px 16px;
+    color: white;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.8px;
+
+}
+
+.table-wrapper th,
+.table-wrapper td,
+#table-wrapper td,
+#table-wrapper thead th {
+
+    /* O SEGREDO DO TAMANHO EXATO: */
+    white-space: wrap;
+    /* Obriga o texto a ficar em uma linha só */
+    width: 1%;
+    /* Truque CSS: Tenta ser o menor possível, mas o white-space força a abrir */
+
+    /* Removemos max-width, overflow e text-overflow */
+}
+
+.table-wrapper thead th {
+    padding: 18px 16px;
+    color: white;
+    font-weight: 700;
+    text-align: left;
+    /* Alinhado a esquerda fica mais limpo visualmente */
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.8px;
+}
+
+
+/* Células Padrão */
+/* .table-wrapper tbody td {
+    padding: 16px;
+    color: var(--text-secondary);
+    text-align: left;
+    font-weight: 500;
+
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+} */
+
+/* --- CLASSES AUXILIARES DE LARGURA --- */
+
+.td_small,
+.th_small {
+    width: 60px;
+    text-align: center !important;
+    min-width: 50px;
+    max-width: 100px;
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+
+/* 
+.td_medium,
+.th_medium {
+    min-width: 100px;
+    width: 120px;
+    max-width: 150px;
+}
+
+.td_big,
+.th_big {
+
+    max-width: 300px;
+    width: auto;
+
+    min-width: 200px;
+  
+} */
+
+.td_money {
+    text-align: right !important;
+    font-family: 'Courier New', monospace;
+    /* Opcional: fonte monoespaçada para números */
+    width: 140px;
+}
+
+
+
+
+
+
+.box_table {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    overflow-y: auto;
+    /* Melhor que scroll */
+    transition: all 0.3s ease;
+    max-height: 80vh;
+    position: relative;
+    /* Importante para contexto */
+}
+
+/* 1. O Título fica fixo no topo absoluto (0px) */
+.box_table .titulo-box {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    /* Z-index maior para ficar acima de tudo */
+    background: white;
+    /* ESSENCIAL: senão o conteúdo da tabela aparece por trás */
+    padding-bottom: 1px;
+    /* Um pequeno respiro */
+}
+
+.box_table h3 {
+    padding: 20px 24px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary-blue);
+    margin: 0;
+    background: white;
+}
+
+.box_table h4 {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--primary-blue);
+    margin: 0;
+    background: white;
+}
+
+
+.box_table .table-wrapper {
+    box-shadow: none;
+}
+
+/* 2. Os THs ficam fixos logo ABAIXO do título */
+.box_table .table-wrapper thead {
+
+    top: 78px;
+
+
+}
+
+.box_table table {
+    margin: 0;
+}
+
+/* ============================================
+   CATEGORY TABLES SECTION
+   ============================================ */
+
+.tables_Cats_div {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+
+
+.hr_ {
+    height: 3px;
+    background: linear-gradient(90deg, var(--secondary-blue), var(--primary-blue));
+    margin: 0;
+}
+
+.delete_btn {
+    padding: 8px 12px;
+    background: var(--danger);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.9rem;
+}
+
+.delete_btn:hover {
+    background: #dc2626;
+    transform: scale(1.05);
+}
+
+.delete_btn i {
+    font-size: 1rem;
+}
+
+
+
+
+
+.dashboard-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin: 32px 0px;
+}
+
+
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 768px) {
+    html {
+        /* Define a base como 80% do padrão do navegador (aprox 12.8px) */
+        font-size: 85%;
+    }
+
+
+    form[name="select-multiple"] {
+        padding: 20px 24px;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    form[name="select-multiple"] input[type="text"],
+    form[name="select-multiple"] input {
+        min-width: 100%;
+    }
+
+    form[name="select-multiple"] button {
+        width: 100%;
+    }
+
+    .header_div {
+        flex-direction: column;
+    }
+
+    .dashboard-header {
+        margin-top: 2rem;
+    }
+
+    .forms__ {
+        grid-template-columns: 1fr;
+    }
+
+    .Conteudo-Dashbord {
+        padding: 1rem;
+    }
+
+    .h1_title {
+        font-size: 1.5rem;
+    }
+
+    .tabela-base {
+        overflow-x: auto;
+    }
+
+    .table-wrapper {
+        min-width: 120px;
+        font-size: 0.80rem;
+    }
+
+    .acoes_tabela_ {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px;
+    }
+
+    /* 
+    .header-left .page-title {
+        font-size: 1.5rem;
+    } */
+
+    .header-controls {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-dropdown,
+    .btn-export,
+    .btn-add-order {
+        width: 100%;
+    }
+
+    /* 
+    .big-number {
+        font-size: 2.5rem;
+    } */
+
+
+    .search-section {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    .search-wrapper {
+        max-width: 100%;
+    }
+
+    .quick-filters {
+        flex-wrap: wrap;
+    }
+
+/* 
+    .filtros_on_table {
+        top: 48px;
+    } */
+}
+
+@media (max-width: 480px) {
+    form[name="select-multiple"] {
+        padding: 16px;
+    }
+
+    form[name="select-multiple"] button {
+        padding: 10px 20px;
+        font-size: 0.80rem;
+    }
+}
+
+
+@media (max-width: 1024px) {
+    .Conteudo-Dashbord {
+        margin-left: 0;
+        padding: 1.5rem;
+        padding-top: 80px;
+    }
+
+    .dashboard-summary {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 10px;
+        margin-bottom: 10px 0px;
+    }
+}
+
+
+@media (max-width: 480px) {
+    .dashboard-header {
+        padding: 12px;
+    }
+
+    .header-left .page-title {
+        font-size: 1.25rem;
+    }
+
+    .summary-card {
+        /* padding: 16px; */
+    }
+
+    .big-number {
+        font-size: 2rem;
+    }
+
+    .table-wrapper thead th,
+    .table-wrapper tbody td {
+        padding: 8px;
+        font-size: 0.8rem;
+    }
+}

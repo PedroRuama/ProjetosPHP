@@ -1,0 +1,14 @@
+:root {
+  --cor-primaria: #2e7d32;
+  --cor-secundaria: #388e3c;
+  --cor-fundo: #f4f7f6;
+  --cor-texto: #333;
+  --cor-card: #ffffff;
+  --cor-borda: #e0e0e0;
+  --cor-hover: #dcedc8;
+  --cor-sucesso: #4caf50;
+  --cor-aviso: #ffb300;
+  --cor-erro: #e53935;
+  --cor-icone: #a5d6a7;
+  --cor-titulo: #1b5e20;
+}

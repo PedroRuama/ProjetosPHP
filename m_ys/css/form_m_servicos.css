@@ -1,0 +1,790 @@
+/* ============================================
+   MODERN DASHBOARD - MOTORISTAS SERVIÇOS (NEW VERSION)
+   ============================================ */
+@import url('_variaveis.css');
+
+/* ============================================
+   PAGE HEADER
+   ============================================ */
+
+.header-left {
+    flex: 1;
+}
+
+.page-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0 0 8px 0;
+}
+
+.page-subtitle {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin: 0;
+}
+
+/* ============================================
+   FILTERS & DATE PICKER
+   ============================================ */
+
+.calendario-servico {
+    display: flex;
+    position: relative;
+}
+
+.calendario-servico h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #475569;
+    margin: 0 0 16px 0;
+}
+
+.calendario-servico form {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.calendario-servico .inputGroup {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex: 1;
+}
+
+.calendario-servico input[type="date"] {
+    /* padding: 12px 16px; */
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    min-width: 200px;
+    transition: all 0.2s ease;
+}
+
+.calendario-servico input[type="date"]:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.calendario-servico button {
+    padding: 12px 24px;
+    background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.calendario-servico button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+/* ============================================
+   BRANCH TOGGLE (MUNDIAL/FORMIGA)
+   ============================================ */
+
+.mydict {
+    display: flex;
+    gap: 12px;
+}
+
+.mydict_div_servic {
+    display: flex;
+    gap: 8px;
+    background: white;
+    padding: 6px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.mydict_div_servic label {
+    cursor: pointer;
+    user-select: none;
+}
+
+.mydict_div_servic input[type="radio"] {
+    display: none;
+}
+
+.mydict_div_servic span {
+    display: inline-block;
+    padding: 10px 24px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #64748b;
+    transition: all 0.2s ease;
+    background: transparent;
+}
+
+.mydict_div_servic input[type="radio"]:checked+span {
+    background: linear-gradient(135deg, var(--primary-blue), var());
+    color: white;
+    box-shadow: 0 4px 8px rgba(59, 130, 246, 0.25);
+}
+
+/* ============================================
+   SUMMARY CARDS SECTION
+   ============================================ */
+
+
+
+.summary-card {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.summary-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--primary-blue), var(--secondary-blue));
+}
+
+.summary-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.summary-card h3 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #64748b;
+    margin: 0 0 16px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.big-number {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 12px 0;
+    line-height: 1;
+}
+
+.card-info {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin: 12px 0 0 0;
+}
+
+.card-info strong {
+    color: #1e293b;
+    font-weight: 600;
+}
+
+.card_status_by_m {
+    display: flex;
+    gap: 1rem;
+}
+
+#status_motorista {
+    display: flex;
+    flex-direction: column;
+    overflow-x: scroll;
+}
+
+#status_motorista .inputGroup {
+    min-width: 8rem;
+}
+
+
+/* ============================================
+   SUMMARY TABLE (Resumo Motoristas)
+   ============================================ */
+
+.tabela-resumo {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin-bottom: 28px;
+}
+
+.h1_title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 1rem;
+}
+
+
+.container_tabelas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 24px;
+}
+
+.alingV {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#tabela-resumo,
+.table-wrapper {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+#tabela-resumo thead,
+.table-wrapper thead {
+    background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+}
+
+#tabela-resumo thead th,
+.table-wrapper thead th {
+    padding: 14px 3px;
+    color: white;
+    font-weight: 600;
+    text-align: left;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+}
+
+#tabela-resumo tbody tr,
+.table-wrapper tbody tr {
+    border-bottom: 1px solid #e2e8f0;
+    transition: background 0.15s ease;
+}
+
+#tabela-resumo tbody tr:hover,
+.table-wrapper tbody tr:hover {
+    background: #f8fafc;
+}
+
+#tabela-resumo tbody tr:nth-child(even),
+.table-wrapper tbody tr:nth-child(even) {
+    background: #fafafa;
+}
+
+#tabela-resumo tbody td,
+.table-wrapper tbody td {
+    padding: 12px;
+    color: #475569;
+}
+
+#tr_totais {
+    background: linear-gradient(135deg, #f1f5f9, #e2e8f0) !important;
+    font-weight: 700;
+    color: #1e293b !important;
+}
+
+#tr_totais td {
+    color: #1e293b !important;
+    font-weight: 700;
+}
+
+/* ============================================
+   LEGEND (Color Key)
+   ============================================ */
+
+.legenda {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    padding: 20px 24px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+}
+
+.legenda2 {
+    display: none;
+    gap: 24px;
+    align-items: center;
+    padding: 20px 24px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+}
+
+.topico {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.topico-C {
+    width: 20px;
+    height: 20px;
+    background: #485468;
+    border-radius: 4px;
+}
+
+.topico-R {
+    width: 20px;
+    height: 20px;
+    background: #882b2b;
+    border-radius: 4px;
+}
+
+.topico-TR {
+    width: 20px;
+    height: 20px;
+    background: #b3940c;
+    border-radius: 4px;
+}
+
+.topico-OK {
+    width: 20px;
+    height: 20px;
+    background: #278327;
+    border-radius: 4px;
+}
+
+/* ============================================
+   DRIVER SERVICE PANELS (Cards Motoristas)
+   ============================================ */
+
+.quadro {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 28px;
+}
+
+.tabela-resumo1 {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.tabela-resumo-motorista {
+    width: 100%;
+}
+
+.tabela-resumo-motorista th {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #1e293b;
+    padding: 0 0 20px 0;
+    text-align: left;
+    border-bottom: 3px solid #3b82f6;
+    margin-bottom: 20px;
+}
+
+.hr {
+    height: 2px;
+    background: linear-gradient(90deg, #3b82f6, transparent);
+    margin-bottom: 20px;
+}
+
+/* ============================================
+   SERVICE CARDS (Individual Cards)
+   ============================================ */
+
+.Card {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+    /* max-width: 40rem; */
+}
+
+/* Card Base Styles */
+.card_colocacao,
+.card_retirar,
+.card_trocas,
+.servico_OK {
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border-left: 5px solid;
+}
+
+.card_colocacao:hover,
+.card_retirar:hover,
+.card_trocas:hover,
+.servico_OK:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Card Colocação (Blue) */
+.card_colocacao {
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    border-left-color: #485468;
+}
+
+.h3_colocacao {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #485468;
+    margin: 0 0 16px 0;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #485468;
+}
+
+/* Card Retirar (Red) */
+.card_retirar {
+    background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+    border-left-color: #882b2b;
+}
+
+.h3_retirar {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #882b2b;
+    margin: 0 0 16px 0;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #882b2b;
+}
+
+/* Card Trocas (Yellow) */
+.card_trocas {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border-left-color: #b3940c;
+}
+
+.h3_trocas {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #b3940c;
+    margin: 0 0 16px 0;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #b3940c;
+}
+
+/* .aviso_troca {
+    display: inline-block;
+    background: #b3940c;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+} */
+
+/* Serviço OK (Green) */
+.servico_OK {
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+    border-left-color: #278327;
+}
+
+.h3_ok {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #278327;
+    margin: 0 0 16px 0;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #278327;
+}
+
+/* ============================================
+   CARD CONTENT
+   ============================================ */
+
+.conteudo_card {
+    font-size: 0.9rem;
+    color: #475569;
+    line-height: 1.8;
+}
+
+.conteudo_card strong {
+    color: #1e293b;
+    font-weight: 600;
+}
+
+.num_ped {
+    display: inline-block;
+    background: var(--secondary-blue);
+    color: white;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.ende {
+    display: inline-block;
+    color: white;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.colocacaoColor {
+    background: #485468;
+}
+
+.retiradaColor {
+    background: #882b2b;
+}
+
+.trocaColor {
+    background: #b3940c;
+}
+
+.okColor {
+    background: #278327;
+}
+
+
+
+
+/* ============================================
+   FORM INPUTS IN CARDS
+   ============================================ */
+
+.conteudo_card form {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.conteudo_card input[type="text"],
+.conteudo_card select {
+    width: 100%;
+    max-width: 200px;
+    padding: 10px 12px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    margin: 8px 0;
+    transition: all 0.2s ease;
+}
+
+.conteudo_card input[type="text"]:focus,
+.conteudo_card select:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.conteudo_card button {
+    padding: 10px 20px;
+    background: #22c55e;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 12px;
+    text-transform: uppercase;
+}
+
+.conteudo_card button:hover {
+    background: #16a34a;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+}
+
+.conteudo_card button[type="button"] {
+    background: #3b82f6;
+}
+
+.conteudo_card button[type="button"]:hover {
+    background: #1e3a8a;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+/* ============================================
+   EDIT/REVERT BUTTONS
+   ============================================ */
+
+.alteracao {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+    margin-top: 12px;
+}
+
+.inputs_form_cad {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.label_select {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 4px;
+}
+
+/* ============================================
+   MULTI-SUBMIT BUTTON
+   ============================================ */
+
+.tabela-resumo-motorista button[onclick*="multi_baixa"] {
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #8b5cf6, #6366f1);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.tabela-resumo-motorista button[onclick*="multi_baixa"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(139, 92, 246, 0.4);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 1200px) {
+    .quadro {
+        gap: 10px;
+        display: flex;
+        overflow: scroll;
+        margin-bottom: 5rem;
+    }
+
+}
+
+@media (max-width: 1024px) {
+    .Conteudo-Dashbord {
+        margin-left: 0;
+        padding: 1.5rem;
+    }
+
+    .container_tabelas {
+        grid-template-columns: 1fr;
+    }
+
+    .Card {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    .page-title {
+        font-size: 1.5rem;
+    }
+
+    .calendario-servico {
+        padding: 16px;
+    }
+
+    .calendario-servico form {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+    }
+
+    .calendario-servico input[type="date"] {
+        min-width: 100%;
+    }
+
+    .calendario-servico button {
+        width: 100%;
+    }
+
+    .big-number {
+        font-size: 2.5rem;
+    }
+
+    .Card {
+        gap: 12px;
+    }
+
+    .tabela-resumo1 {
+        padding: 16px;
+        min-width: 90%;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .page-title {
+        font-size: 1.25rem;
+    }
+
+    .big-number {
+        font-size: 2rem;
+    }
+
+    .summary-card {
+        padding: 16px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .legenda {
+        display: none;
+    }
+
+    .legenda2 {
+        /* flex-direction: column; */
+        display: flex;
+        align-items: flex-start;
+        gap: 5px;
+        white-space: wrap;
+        justify-content: space-between;
+
+    }
+
+}
+
+/* ============================================
+   PRINT STYLES
+   ============================================ */
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+
+    .Card {
+        break-inside: avoid;
+    }
+
+    .summary-card {
+        break-inside: avoid;
+    }
+
+    .dashboard-header {
+        break-inside: avoid;
+    }
+}

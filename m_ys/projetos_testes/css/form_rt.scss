@@ -1,0 +1,256 @@
+@import 'variaveis';
+
+// ==============================================
+// 🌿 Estilos Modernos para o Dashboard
+// ==============================================
+
+// ==========================
+// Layout Geral
+// ==========================
+
+body {
+  font-family: $fonte-base;
+  font-size: $fonte-tamanho-base;
+  background-color: $cor-fundo;
+  color: $cor-texto;
+  margin: 0;
+  display: flex;
+  background-color: aqua;
+  min-height: 100vh;
+}
+
+// ==========================
+// Barra Lateral (Sidebar)
+// ==========================
+
+.sidebar {
+  width: 230px;
+  background-color: $cor-sidebar-bg;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+  box-shadow: $sombra-card;
+
+  .logo {
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      display: flex;
+      align-items: center;
+      padding: 12px 20px;
+      cursor: pointer;
+      border-radius: $raio-borda;
+      transition: background 0.3s;
+
+      &:hover {
+        background-color: $cor-sidebar-hover;
+      }
+
+      i {
+        margin-right: 10px;
+        font-size: 1.2rem;
+      }
+    }
+
+    .ativo {
+      background-color: lighten($cor-sidebar-bg, 5%);
+    }
+  }
+
+  .usuario-logado {
+    margin-top: auto;
+    padding: 15px 20px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: $raio-borda;
+    text-align: center;
+    font-size: 0.9rem;
+  }
+}
+
+// ==========================
+// Cabeçalho (Navbar)
+// ==========================
+
+.navbar {
+  background-color: $cor-navbar-bg;
+  padding: 15px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: $sombra-card;
+
+  h1 {
+    font-size: 1.4rem;
+    color: $cor-primaria;
+  }
+
+  .acoes {
+    display: flex;
+    gap: 10px;
+
+    button, .btn {
+      background-color: $cor-botao-primario;
+      border: none;
+      color: white;
+      padding: 8px 14px;
+      border-radius: $raio-borda;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+
+      &:hover {
+        background-color: darken($cor-botao-primario, 7%);
+      }
+    }
+
+    select, input {
+      padding: 6px 10px;
+      border-radius: $raio-borda;
+      border: 1px solid $cor-borda;
+      font-size: 0.9rem;
+    }
+  }
+}
+
+// ==========================
+// Cards e Painéis
+// ==========================
+
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 20px;
+}
+
+.card {
+  background-color: $cor-card;
+  border-radius: $raio-borda;
+  box-shadow: $sombra-card;
+  padding: 20px;
+  flex: 1 1 300px;
+  min-width: 280px;
+  transition: transform 0.2s;
+
+  &:hover {
+    transform: translateY(-3px);
+  }
+
+  h3 {
+    color: $cor-primaria;
+    font-size: 1rem;
+    margin-bottom: 10px;
+  }
+
+  .valor {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: $cor-secundaria;
+  }
+}
+
+// ==========================
+// Tabela de Dados
+// ==========================
+
+.tabela {
+  background-color: $cor-card;
+  border-radius: $raio-borda;
+  box-shadow: $sombra-card;
+  padding: 20px;
+  margin: 20px;
+  overflow-x: auto;
+
+  .tabela-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+
+    input[type="search"] {
+      width: 250px;
+      padding: 8px 12px;
+      border-radius: $raio-borda;
+      border: 1px solid $cor-borda;
+      background-color: $cor-fundo;
+    }
+
+    .filtros button {
+      background-color: $cor-botao-primario;
+      color: white;
+      border: none;
+      border-radius: $raio-borda;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 0.9rem;
+
+      &:hover {
+        background-color: darken($cor-botao-primario, 8%);
+      }
+    }
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th {
+      background-color: $cor-fundo;
+      text-align: left;
+      padding: 10px;
+      font-weight: 600;
+      border-bottom: 1px solid $cor-borda;
+    }
+
+    td {
+      padding: 10px;
+      border-bottom: 1px solid $cor-borda;
+      color: $cor-texto-secundario;
+    }
+
+    tr:nth-child(even) {
+      background-color: $cor-hover;
+    }
+
+    .badge {
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      &.entregue { background: $cor-sucesso; color: white; }
+      &.andamento { background: $cor-info; color: white; }
+      &.pendente { background: $cor-alerta; color: white; }
+      &.reprovado { background: $cor-erro; color: white; }
+    }
+  }
+}
+
+// ==========================
+// Responsividade
+// ==========================
+
+@media (max-width: 900px) {
+  .cards-container {
+    flex-direction: column;
+  }
+
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .sidebar {
+    width: 200px;
+  }
+}

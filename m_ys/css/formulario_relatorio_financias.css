@@ -1,0 +1,432 @@
+/* ============================================
+   MODERN DASHBOARD - FORMULARIO RELATORIO FINANCIAS
+   ============================================ */
+@import url('_variaveis.css');
+
+/* ============================================
+   CASH FLOW TABLE
+   ============================================ */
+
+.Quadro_resumo_dados {
+    display: flex;
+    flex-wrap: wrap; /* Permite quebrar linha em telas menores */
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.resumo11 {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    flex: 1 1 450px; /* Cresce, encolhe, largura base de 450px */
+    width: 100%;
+    min-width: 300px; /* Evita ficar muito espremido no mobile */
+}
+
+.resumo11:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.info_mes_fluxo {
+    padding: 24px 32px;
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+    color: white;
+}
+
+.info_mes_fluxo h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+}
+
+.info_mes_fluxo h4 {
+    font-size: 0.95rem;
+    font-weight: 400;
+    margin: 0;
+    opacity: 0.9;
+}
+
+.resumo11 hr {
+    margin: 0;
+    border: none;
+    border-top: 2px solid #e2e8f0;
+}
+
+.div_table .fluxo_caixa {
+    padding: 0;
+}
+/* 3. Tabela - A Mágica do Layout */
+.fluxo_caixa table {
+    width: 100%;
+    table-layout: fixed; /* OBRIGATÓRIO: Respeita larguras e divide o resto igual */
+    border-collapse: collapse;
+}
+
+
+
+/* ============================================
+   FINANCIAL STATEMENT (DRE)
+   ============================================ */
+.container_faturamento {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    margin-bottom: 32px;
+    transition: all 0.3s ease;
+}
+
+.container_faturamento:hover {
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.container_faturamento table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.container_faturamento thead {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+    position: sticky;
+    
+    top: 0;
+    /* z-index: 10; */
+}
+
+.container_faturamento th {
+    padding: 24px 28px;
+    color: white;
+    font-weight: 700;
+    font-size: 1.4rem;
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    width: 20vw;
+}
+
+.container_faturamento tbody tr {
+    transition: all 0.2s ease;
+    border-left: 4px solid transparent;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.container_faturamento tbody tr:hover {
+    background: linear-gradient(90deg, #e6e7e8 0%, white 100%);
+    border-left-color: var(--secondary-blue);
+    transform: translateX(4px);
+}
+
+.container_faturamento td {
+    padding: 5px 10px;
+    font-size: 1.05rem;
+    color: #1f2937;
+    position: relative;
+    vertical-align: middle;
+    text-align: start;
+    width: 20vw;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.container_faturamento td.title,
+th.title {
+    width: 28vw;
+    text-align: left;
+    font-weight: 600;
+}
+
+.container_faturamento td.graficos_rosquinha,
+th.graficos_rosquinha {
+    width: 10vw;
+    text-align: center;
+}
+
+.container_faturamento td.black-bold {
+    font-weight: 700;
+    color: #111827;
+}
+
+.container_faturamento td.black-normal {
+    font-weight: 400;
+    color: #1f2937;
+}
+
+.container_faturamento td.red-bold {
+    font-weight: 700;
+    color: var(--danger);
+}
+
+.container_faturamento td.green-bold {
+    font-weight: 700;
+    color: var(--success);
+}
+
+/* ============================================
+   CHART WRAPPER (Mini Donut Charts)
+   ============================================ */
+
+.chart-wrapper {
+    position: relative;
+    width: 8vw;
+    height: 100px;
+    margin: 0 auto;
+}
+
+.porcent_fat {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+/* ============================================
+   DROPDOWN TOGGLE BUTTONS
+   ============================================ */
+
+.container_faturamento button.toggle-btn {
+    all: unset;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    width: 80%;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 14px 24px;
+    border-radius: 6px;
+    background: #f8fafc;
+    transition: all 0.2s ease;
+    border: 1px solid #e2e8f0;
+}
+
+.container_faturamento button.toggle-btn:hover,
+.container_faturamento button.toggle-btn:focus {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    outline: none;
+}
+
+.container_faturamento button.red-bold {
+    color: var(--danger);
+}
+
+.container_faturamento button.green-bold {
+    color: var(--success);
+}
+
+.container_faturamento button.black-bold {
+    color: var(--text-primary);
+}
+
+.container_faturamento button.toggle-btn svg {
+    margin-left: auto;
+    height: 1rem;
+    width: 1rem;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    fill: none;
+    transition: transform 0.3s ease;
+}
+
+.container_faturamento button.toggle-btn[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+}
+
+/* ============================================
+   DROPDOWN CONTENT
+   ============================================ */
+
+.container_faturamento .dropdown {
+    display: none;
+    background: #fafafa;
+    border-top: 1px solid #e2e8f0;
+}
+
+.container_faturamento .dropdown table {
+    margin: 0;
+}
+
+.container_faturamento .dropdown td {
+    padding: 5px 10px;
+    font-size: 0.95rem;
+    background: transparent;
+}
+
+/* ============================================
+   FOOTER (SALDO FINAL)
+   ============================================ */
+
+.container_faturamento .footer_fat {
+    border-top: 3px solid #e2e8f0;
+    background: #f8fafc;
+}
+
+.container_faturamento .footer_fat.Red_back {
+    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+    border-top-color: var(--danger);
+}
+
+.container_faturamento .footer_fat.Green_back {
+    background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+    border-top-color: var(--success);
+}
+
+.saldo_final td {
+    padding: 24px;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.saldo_final .title {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.saldo_final h2 {
+    font-size: 2rem;
+    margin: 0;
+}
+
+.atualizarMes{
+     
+}
+
+.titulo_mes_fluxo{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.titulo_mes_fluxo i{
+   font-size: 1.5rem;
+   transition: 0.2s;
+}
+.titulo_mes_fluxo i:hover{
+   cursor: pointer;
+   transform: scale(1.3);
+}
+
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 1200px) {
+    .container_faturamento td.title {
+        width: 45%;
+    }
+}
+
+@media (max-width: 768px) {
+    .Conteudo-Dashbord {
+        padding: 1rem;
+    }
+
+    .info_mes_fluxo {
+        padding: 20px 24px;
+    }
+
+    .info_mes_fluxo h1 {
+        font-size: 1.5rem;
+    }
+
+    .info_mes_fluxo h4 {
+        font-size: 0.85rem;
+    }
+
+    .fluxo_caixa th,
+    .fluxo_caixa td {
+        padding: 12px 8px;
+        font-size: 0.85rem;
+    }
+
+    .container_faturamento {
+        overflow-x: auto;
+    }
+
+    .container_faturamento table {
+        min-width: 600px;
+    }
+
+    .container_faturamento th {
+        padding: 16px 20px;
+        font-size: 1.1rem;
+    }
+
+    .container_faturamento td {
+        padding: 12px 20px;
+        font-size: 0.9rem;
+    }
+
+    .container_faturamento button.toggle-btn {
+        padding: 12px 20px;
+        font-size: 0.9rem;
+    }
+
+    .chart-wrapper {
+        width: 80px;
+        height: 80px;
+    }
+
+    .porcent_fat {
+        font-size: 0.75rem;
+    }
+
+    .saldo_final td {
+        padding: 20px;
+        font-size: 1.25rem;
+    }
+
+    .saldo_final h2 {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .info_mes_fluxo {
+        padding: 16px 20px;
+    }
+
+    .info_mes_fluxo h1 {
+        font-size: 1.25rem;
+    }
+
+    .container_faturamento th {
+        padding: 12px 16px;
+        font-size: 1rem;
+    }
+
+    .container_faturamento td {
+        padding: 10px 16px;
+        font-size: 0.85rem;
+    }
+
+    .container_faturamento td.title {
+        width: 40%;
+    }
+
+    .chart-wrapper {
+        width: 70px;
+        height: 70px;
+    }
+
+    .saldo_final td {
+        padding: 16px;
+        font-size: 1.1rem;
+    }
+
+    .saldo_final h2 {
+        font-size: 1.25rem;
+    }
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+}

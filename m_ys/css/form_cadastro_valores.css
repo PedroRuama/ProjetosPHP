@@ -1,0 +1,359 @@
+/* ============================================
+   MODERN DASHBOARD - CADASTRO DE VALORES
+   ============================================ */
+@import url('_variaveis.css');
+
+/* ============================================
+   BLACKOUT OVERLAY
+   ============================================ */
+
+
+/* ============================================
+   MAIN FORM CONTAINER
+   ============================================ */
+
+.quadro-pedidos {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    margin-bottom: 32px;
+}
+
+.quadro-pedidos:hover {
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.div_forms {
+    padding: 32px;
+}
+
+.div_forms h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--primary-blue);
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 3px solid var(--secondary-blue);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ============================================
+   INPUT GROUPS
+   ============================================ */
+
+.forms__ {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    align-items: end;
+}
+
+.inputGroup {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.inputGroup input,
+.inputGroup select {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: #fafafa;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.inputGroup input:focus,
+.inputGroup select:focus {
+    outline: none;
+    border-color: var(--secondary-blue);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+    transform: translateY(-2px);
+}
+
+.inputGroup input.disabled {
+    background: #e2e8f0;
+    cursor: not-allowed;
+    color: var(--text-secondary);
+}
+
+.inputGroup label,
+.label_select {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.inputGroup select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 40px;
+}
+
+/* ============================================
+   SUBMIT BUTTON
+   ============================================ */
+
+.btn.consulta_block {
+    grid-column: span 2;
+    padding: 16px 40px;
+    background: linear-gradient(135deg, var(--secondary-blue), var(--primary-blue));
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+}
+
+.btn.consulta_block:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+    background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+}
+
+.btn.consulta_block:active {
+    transform: translateY(-1px);
+}
+
+/* ============================================
+   ACTION BUTTONS (NEW ITEMS)
+   ============================================ */
+
+.Add_div {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+/*==============================
+   STATUS COLORS
+   ============================================ */
+
+.red-bold {
+    color: var(--danger);
+    font-weight: 700;
+}
+
+.green-bold {
+    color: var(--success);
+    font-weight: 700;
+}
+
+
+
+
+
+
+
+
+
+
+.texto_resumo {
+    padding: 20px 24px;
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+}
+
+.texto_resumo h3 {
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+
+
+
+
+
+/* ============================================
+   RESPONSIVE DESIGN - TABLET
+   ============================================ */
+
+@media (max-width: 1200px) {
+    .forms__ {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tables_Cats_div {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================
+   RESPONSIVE DESIGN - MOBILE
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .Conteudo-Dashbord {
+        margin-left: 0;
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .div_forms {
+        padding: 24px;
+    }
+
+    /* .div_forms h2 {
+        font-size: 1.5rem;
+    } */
+
+    .forms__ {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .btn.consulta_block {
+        grid-column: span 1;
+        padding: 14px 32px;
+        font-size: 1rem;
+    }
+
+    .Add_div {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .new_btn {
+        width: 100%;
+        padding: 14px 20px;
+    }
+
+    /* .div_AdicionarNovo {
+        min-width: 90vw;
+        padding: 24px;
+    } */
+
+
+    .table-wrapper {
+        overflow-x: auto;
+    }
+
+    .table-wrapper table {
+        min-width: 1400px;
+    }
+
+    .table-wrapper thead th {
+        padding: 14px 12px;
+        font-size: 0.8rem;
+    }
+
+    .table-wrapper tbody td {
+        padding: 12px;
+        font-size: 0.9rem;
+    }
+
+    .tables_Cats_div {
+        grid-template-columns: 1fr;
+    }
+
+    .box_table h3 {
+        font-size: 1.1rem;
+        padding: 16px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .div_forms {
+        padding: 20px;
+    }
+
+    .div_forms h2 {
+        font-size: 1.3rem;
+        margin-bottom: 20px;
+    }
+
+    .inputGroup input,
+    .inputGroup select {
+        padding: 12px 14px;
+        font-size: 0.95rem;
+    }
+
+    .inputGroup label,
+    .label_select {
+        font-size: 0.85rem;
+    }
+
+    .btn.consulta_block {
+        padding: 12px 24px;
+        font-size: 0.95rem;
+    }
+
+    .new_btn {
+        padding: 12px 16px;
+        font-size: 0.9rem;
+    }
+
+    /* .div_AdicionarNovo {
+        padding: 20px;
+    } */
+
+    .table-wrapper table {
+        min-width: 1200px;
+    }
+
+    .table-wrapper thead th {
+        padding: 12px 10px;
+        font-size: 0.75rem;
+    }
+
+    .table-wrapper tbody td {
+        padding: 10px;
+        font-size: 0.85rem;
+    }
+
+    .table_f_in input,
+    .table_f_in select {
+        padding: 8px 10px;
+        font-size: 0.85rem;
+    }
+}
+
+/* ============================================
+   PRINT STYLES
+   ============================================ */
+
+@media print {
+    .no-print,
+    .Add_div,
+    .new_btn,
+    .div_AdicionarNovo,
+    .delete_btn {
+        display: none !important;
+    }
+
+    .tabela-base,
+    .box_table {
+        box-shadow: none;
+        border: 1px solid #000;
+    }
+
+    .table-wrapper tbody tr:hover {
+        background: transparent;
+        transform: none;
+        border-left-color: transparent;
+    }
+}

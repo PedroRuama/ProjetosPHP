@@ -1,40 +1,36 @@
 <?php
 
 $user = $_SESSION['usuario'];
+$current_page = basename($_SERVER['PHP_SELF']);
 
 ?>
 
 
 
 <link rel="stylesheet" type="text/css" href="https://code.jquery.com/ui/1.12.1/themes/pepper-grinder/jquery-ui.css">
-
 <link rel="stylesheet" type="text/css" href="https://cdn.rawgit.com/dubrox/Multiple-Dates-Picker-for-jQuery-UI/master/jquery-ui.multidatespicker.css">
-
-<script src="./js/jquery.min.js"></script>
-
-<script src="./js/jquery-ui.min.js"></script>
-
-<script src="./js/jquery-ui.multidatespicker.js"></script>
+<link rel="stylesheet" type="text/css" href="../css/datas.css">
+<script src="../../js/jquery.min.js"></script>
+<script src="../../js/jquery-ui.min.js"></script>
+<script src="../../js/jquery-ui.multidatespicker.js"></script>
 
 
 
 
 <div class="calendario-servico no-print">
-  <form name="select-multiple" action="gc.php" method="post" >
 
-  
-    <h2>Ecolher data:</h2>
+  <form name="select-multiple" action="../../controllers/<?php if ($current_page == 'form_m_servicos_NEW.php') { echo 'gc.php?f_m_s'; } else { echo 'gc.php'; } ?>" method="post">
     <div class="inputGroup">
-
-      <input id="multiple-date-select-r" autocomplete="off" name="data" size="5" value="<?php echo $DFM ?>">
-      
-      <button input type="submit" name="acao">Gravar data</button>
-      <button input type="" name="acao"><a href="./l_c_mot.php" class="botao1">LIMPAR</a></button>
+     <!-- <label for="">Ecolher datas Comissão:</label> -->
+     <input id="multiple-date-select-r" autocomplete="off" name="data" size="5" value="<?php echo $DFM ?>">
     </div>
-   
+    <button input type="submit" name="acao">Escolher data comissões</button>
 
-  </form>
+    <a href="../../datas/limpar/<?php echo ($current_page == 'form_m_servicos_NEW.php') ? "l_c_mot.php?f_m_s" : "l_c_mot.php" ?>" class="new_btn">LIMPAR</a>
+
 </div>
+</form>
+
 
 
 

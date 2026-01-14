@@ -1,0 +1,22 @@
+@import url('variaveis.css');
+
+.topbar {
+  background-color: var(--cor-card);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.topbar .titulo {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--cor-titulo);
+}
+
+.topbar .acoes {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}

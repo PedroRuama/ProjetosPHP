@@ -1,0 +1,154 @@
+.Add_div {
+    margin-top: 1rem;
+    margin-bottom: 2rem;
+}
+
+.new_btn {
+    background-color: var(--primary-color);
+}
+
+.new_btn:hover {
+    cursor: pointer;
+}
+
+.div_AdicionarNovo {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    height: auto;
+    width: auto;
+    background-color: var(--white-color);
+    top: 35%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 10px;
+    z-index: 50;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.6);
+    padding: 0.5rem;
+}
+
+.div_AdicionarNovo form {
+    padding: 0.5rem 1rem;
+    display: flex;
+    gap: 1rem;
+}
+
+#blackout {
+    display: none;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    filter: opacity(0.4);
+    background-color: black;
+    z-index: 49;
+}
+
+.tables_Cats_div {
+    display: flex;
+    gap: 1rem;
+}
+
+.tables_Cats_div th {
+    height: 1rem;
+}
+
+
+
+.table-wrapper .th_financeiro {
+    background-color: #185d3a;
+    height: 2.5rem;
+}
+
+.disabled {
+    /* Visual feedback */
+    background-color: var(--gray-color);
+    /* Lighter gray, common for disabled inputs */
+    color: #6c757d;
+    /* Muted text color */
+    opacity: 0.7;
+    /* Slightly reduce opacity for a softer look */
+
+    /* Prevent interaction */
+    pointer-events: none;
+    /* Disables all pointer events (clicks, hovers, etc.) */
+    cursor: not-allowed;
+    /* Explicitly set cursor for better UX, though pointer-events often handles it */
+
+    /* Ensure text selection is also prevented (optional, but good for truly disabled) */
+    -webkit-user-select: none;
+    /* For Safari */
+    -moz-user-select: none;
+    /* For Firefox */
+    -ms-user-select: none;
+    /* For Internet Explorer/Edge */
+    user-select: none;
+    /* Standard */
+}
+
+.delete-icon {
+    background-image: url('http://googleusercontent.com/image_collection/image_retrieval/10590392292099795420');
+    background-size: contain;
+    /* ou cover, dependendo do que você precisa */
+    background-repeat: no-repeat;
+    /* Adicione width e height conforme necessário */
+    width: 24px;
+    height: 24px;
+}
+
+.fa-trash-alt {
+    color: rgb(233, 4, 4);
+}
+
+.delete_btn {
+    background-color: transparent;
+    border: none;
+}
+
+.box_table {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.box_table h3 {
+    color: #9da1a8;
+}
+
+.hr_ {
+    background-color: #9da1a8;
+    height: 0.3rem;
+    width: 10rem;
+    transition: 0.5s;
+    border-radius: 100px;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+
+    /* Remove margens que podem ser adicionadas pelo navegador */
+}
+
+/* Esconde as setinhas para Firefox */
+input[type="number"] {
+    -moz-appearance: textfield;
+    /* Permite que o campo se comporte como um campo de texto */
+    appearance: textfield;
+    /* Propriedade padrão para conformidade */
+}
+
+
+.box_table td.red-bold {
+    font-weight: 700;
+    color: #dc2626;
+    /* red-600 */
+}
+.box_table td.green-bold {
+    font-weight: 700;
+    color: #18a921;
+    /* red-600 */
+}

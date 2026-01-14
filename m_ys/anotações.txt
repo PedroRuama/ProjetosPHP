@@ -1,0 +1,5 @@
+update base_clientes set tipo_valor = 'ATUAL' where tipo_valor != 'ATUAL' OR tipo_valor is NULL
+
+UPDATE base_os SET valor = 450 WHERE valor != 450 AND data_entrega >= '2025-08-01'
+
+alterar só agosto 

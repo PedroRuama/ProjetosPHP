@@ -1,0 +1,278 @@
+/* ============================================
+   MODERN DASHBOARD - CADASTRO ATERRO
+   ============================================ */
+@import url('_variaveis.css');
+
+/* ============================================
+   PAGE TITLE
+   ============================================ */
+
+h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+}
+
+h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 1.25rem;
+}
+
+/* ============================================
+   FORM CONTAINER
+   ============================================ */
+
+.quadro-pedidos {
+    width: 100%;
+    margin-bottom: 2rem;
+}
+
+.digitar-aterro,
+.div_forms {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 1.5rem;
+}
+
+/* ============================================
+   FORM INPUTS GRID
+   ============================================ */
+
+.forms__ {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.inputGroup {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.inputGroup input,
+.inputGroup select {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    background: #fafafa;
+    color: var(--text-primary);
+}
+
+.inputGroup input:focus,
+.inputGroup select:focus {
+    outline: none;
+    border-color: var(--secondary-blue);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.inputGroup label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+
+button,
+.btn,
+.consulta_block {
+    padding: 0.875rem 2rem;
+    background: linear-gradient(135deg, var(--secondary-blue), var(--primary-blue));
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+button:hover,
+.btn:hover,
+.consulta_block:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+}
+
+/* ============================================
+   TABLES SECTION
+   ============================================ */
+
+.formulario_pesquisa_aterro_ {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 2rem;
+}
+
+.table-wrapper-motorista {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: var(--shadow-md);
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+thead {
+    background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+}
+
+thead th {
+    padding: 1rem 0.875rem;
+    color: white;
+    font-weight: 600;
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+}
+
+tbody tr {
+    border-bottom: 1px solid var(--border-color);
+    transition: background 0.15s ease;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+tbody tr:nth-child(even) {
+    background: #fafafa;
+}
+
+tbody td {
+    padding: 0.875rem;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+tbody td a {
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+tbody td a:hover {
+    color: var(--secondary-blue);
+}
+
+tbody th a {
+    font-size: 1.2rem;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+    display: inline-block;
+}
+
+tbody th a:hover {
+    transform: scale(1.2);
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .forms__ {
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1rem;
+    }
+
+    .digitar-aterro,
+    .div_forms,
+    .formulario_pesquisa_aterro_,
+    .table-wrapper-motorista {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .forms__ {
+        grid-template-columns: 1fr;
+    }
+
+    .digitar-aterro,
+    .div_forms,
+    .formulario_pesquisa_aterro_,
+    .table-wrapper-motorista {
+        padding: 1.25rem;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    h2 {
+        font-size: 1.1rem;
+    }
+
+    table {
+        font-size: 0.85rem;
+        min-width: 600px;
+    }
+
+    thead th,
+    tbody td {
+        padding: 0.75rem 0.5rem;
+    }
+
+    button,
+    .btn,
+    .consulta_block {
+        width: 100%;
+        padding: 0.875rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .digitar-aterro,
+    .div_forms,
+    .formulario_pesquisa_aterro_,
+    .table-wrapper-motorista {
+        padding: 1rem;
+    }
+
+    h1 {
+        font-size: 1.35rem;
+    }
+
+    h2 {
+        font-size: 1rem;
+    }
+
+    table {
+        font-size: 0.8rem;
+        min-width: 500px;
+    }
+
+    thead th,
+    tbody td {
+        padding: 0.625rem 0.375rem;
+    }
+}

@@ -1,0 +1,22 @@
+:root {
+  /* Primary Palette */
+  --color-primary-dark: #145214;      /* Dark Green */
+  --color-primary: #2ecc40;           /* Bright Green */
+  --color-primary-light: #a0d995;     /* Light Green */
+
+  /* Neutral */
+  --color-bg: #f7f9fc;                /* Light Background */
+  --color-bg-dark: #1e2a1f;           /* Dark Background Sidebar */
+  --color-text: #333333;              /* Main Text */
+  --color-text-light: #ffffff;        /* Light Text */
+  --color-muted: #a6b1aa;             /* Soft Gray */
+
+  /* Alerts and Status */
+  --color-success: #27ae60;           /* Success Green */
+  --color-warning: #f39c12;           /* Orange */
+  --color-danger: #e74c3c;            /* Red */
+
+  /* Shadows */
+  --shadow-light: rgba(0, 0, 0, 0.1);
+  --shadow-medium: rgba(0, 0, 0, 0.15);
+}

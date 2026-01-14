@@ -1,9 +1,8 @@
 * {
-    --primary-color: #1f293b;
-    --secondary-color: #8997b7;
-    --terciary-color: #e8491d;
+    --primary-color: #2e7d32;
+    --secondary-color: #004b06;
+    --terciary-color: #3da342;
     --gray-color: #c4c4c8;
-    --lightgray-color: #d3d3d4;
     --darkgray-color: #8d8d8d;
     --hover-color: #fff;
     --white-color: #f5f5f5;
@@ -13,15 +12,9 @@
     --blue-color: #021954;
     padding: 0;
     margin: 0;
-    
-    font-weight: 300;
-    font-style: normal;
-    font-size: 14px;
+    font-family: 'Roboto', sans-serif;
     --arrow-width: 10px;
     --arrow-stroke: 2px;
-    padding: 0;
-    margin: 0;
-
 }
 
 
@@ -97,7 +90,7 @@ body {
 }
 
 .sidebar a:hover {
-    background-color: #d2765c;
+    background-color: #1b5e20;
 }
 
 
@@ -411,7 +404,7 @@ header h1 {
 }
 
 .box_nav li:hover {
-    background-color: #d2765c;
+    background-color: #1b5e20;
 
 }
 
@@ -454,7 +447,7 @@ hr {
 #close-btn2 {
     background-color: #f5f5f5;
     margin: 1rem;
-    color: #e8491d;
+    color: #004b06;
     text-transform: uppercase;
     border-radius: 15px;
 }
@@ -526,7 +519,7 @@ nav .alingH {
 
 .dropdown_servicos a:hover {
     color: var(--white-color);
-    background-color: #1f293b;
+    background-color: #004b06;
 }
 
 #li_servicos:hover #drop_service {
@@ -703,10 +696,10 @@ nav .alingH {
 
 
 #logo_mobile {
-    /* background-color: #ececec; */
+    background-color: #ececec;
     border-radius: 40px;
     height: 16vw;
-    /* border: solid #ececec 0.3rem; */
+    border: solid #ececec 0.3rem;
 
 
 }
@@ -724,7 +717,7 @@ nav .alingH {
     height: 100%;
     padding: 0.5rem;
     display: flex;
-    align-items: end;
+    align-items: center;
     justify-content: space-between;
 
 }
@@ -747,10 +740,10 @@ nav .alingH {
 }
 
 .logo_div {
-    /* background-color: #ececec; */
+    background-color: #ececec;
     border-radius: 20px;
     height: 15vw;
-    /* border: solid #ececec 0.5rem; */
+    border: solid #ececec 0.5rem;
 
 }
 
@@ -796,7 +789,7 @@ nav .alingH {
         align-items: center;
         height: 90%;
         width: 100%;
-        background-color: var(--primary-color);
+        background-color: #3aa320;
         border-top-left-radius: 20px;
         border-bottom-left-radius: 20px;
 
@@ -875,7 +868,7 @@ nav .alingH {
         bottom: 0;
         height: 0;
         width: 100%;
-        background-color: #021954;
+        background-color: #004b06;
         border-top-left-radius: 10px;
         border-top-right-radius: 10px;
         transition: 0.4s ease;
@@ -964,7 +957,7 @@ nav .alingH {
     }
 
     .Conteudo-Dashbord {
-        width: 82vw;
+        width: 84.5vw;
         padding: 1rem;
         position: relative;
 

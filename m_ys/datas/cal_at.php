@@ -5,40 +5,37 @@ $user = $_SESSION['usuario'];
 ?>
 
 
-
 <link rel="stylesheet" type="text/css" href="https://code.jquery.com/ui/1.12.1/themes/pepper-grinder/jquery-ui.css">
-
 <link rel="stylesheet" type="text/css" href="https://cdn.rawgit.com/dubrox/Multiple-Dates-Picker-for-jQuery-UI/master/jquery-ui.multidatespicker.css">
-
-<script src="./js/jquery.min.js"></script>
-
-<script src="./js/jquery-ui.min.js"></script>
-
-<script src="./js/jquery-ui.multidatespicker.js"></script>
+<link rel="stylesheet" type="text/css" href="../css/datas.css">
+<script src="../../js/jquery.min.js"></script>
+<script src="../../js/jquery-ui.min.js"></script>
+<script src="../../js/jquery-ui.multidatespicker.js"></script>
 
 
 
 
 
-<form name="select-multiple" action="g_c_at.php" method="post" style="background: white;">
-
-  <br>&nbsp;
 
 
 
-  <label>Data:</label>
+<div class="calendario-servico no-print">
+  <form name="select-multiple" action="../../controllers/g_c_at.php" method="post" style="background: white;">
 
-  &nbsp;&nbsp;
+    <div class="inputGroup">
+      <!-- <label for="">Ecolher datas Comissão:</label> -->
+      <input id="multiple-date-select-r" autocomplete="off" name="data" size="5" value="<?php echo $DFAT ?>">
+    </div>
+    <button input type="submit" name="acao">Escolher Datas</button>
+    <a href="../../datas/limpar/l_c_at.php" class="new_btn">LIMPAR</a>
 
-  <input id="multiple-date-select-r" name="data" size="5" autocomplete="off" value="<?php echo $DFAT ?>">
-
-  <button input type="submit" name="acao">Gravar data</button>&nbsp;&nbsp;&nbsp;&nbsp;<button><a href="datas/limpar/l_c_at.php" class="botao1">LIMPAR</a></button>&nbsp;&nbsp;
-
-</form>
+  </form>
+</div>
 
 
 
 <!-- <table id="table-data" border="1"></table> -->
+
 
 
 

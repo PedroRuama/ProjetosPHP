@@ -1,181 +1,189 @@
+/* From Uiverse.io by micaelgomestavares */
+
 * {
-  padding: 0;
-  margin: 0;
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-
+    --primary-color: #1f293b;
+    --secondary-color: #e8491d;
+    --terciary-color: #8997b7;
+    --gray-color: #c4c4c8;
+    --lightgray-color: #d3d3d4;
+    --darkgray-color: #8d8d8d;
+    --hover-color: #fff;
+    --white-color: #f5f5f5;
+    --backColor: #1f293b;
+    /* --backColor: #384972; */
+    /* --backColor: #021954; */
+    --blue-color: #021954;
+    padding: 0;
+    margin: 0;
+    font-family: "Poppins", serif;
+    font-weight: 300;
+    font-style: normal;
+    font-size: 14px;
+    --arrow-width: 10px;
+    --arrow-stroke: 2px;
+    padding: 0;
+    margin: 0;
+    font-family: "Poppins", serif;
 }
 
-body{
-  background-color: #f5f5f5;
+body {
+    background-color: var(--lightgray-color);
 }
 
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-.img {
-  height: 100%;
-  -webkit-height: 100%;
-  -moz-height: 100%;
-  -ms-height: 100%;
-  display: flex;
- 
-}
-
-.alingLogin {
-
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-}
-
-.divLogo {
-  height: 8rem;
-  width: 8rem;
-  position: absolute;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  top: -4rem;
-  padding: 0.5rem;
-  background-color: #f5f5f5;
-  border-radius: 100px;
-  box-shadow: 0px -10px 20px -18px rgba(0, 0, 0, 0.5);
-
+.center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100vw;
 }
 
 
-.Allinputs_div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  justify-content: center;
-  position: relative;
-  flex-direction: column;
-  width: 100%;
 
-}
 
 .form {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  padding: 1rem;
-  justify-content: center;
-  align-items: center;
-  height: auto;
-  width: 30%;
-  background-color: #f5f5f5;
-  padding: 5rem 1rem;
-  border-radius: 0.5rem;
-  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.5);
-}
-
-
-
-.form-title {
-  font-size: 1.1rem;
-  line-height: 1.75rem;
-  font-weight: 600;
-  text-align: center;
-  color: #000;
-}
-
-.input-container {
-  position: relative;
-  display: flex;
-  justify-content: center;
-}
-
-.input-container2 {
-  position: relative;
-}
-
-.input-container input,
-.form button {
-  outline: none;
-  border: 1px solid #e5e7eb;
-  margin: 0.25rem 0;
-}
-
-.input-container input {
-  background-color: #fff;
-  padding: 0.7rem;
-  font-size: 0.875rem;
-  border-radius: 0.5rem;
-  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
-}
-
-.input-container input:hover {
-  border: #6B7280 solid 2px;
-}
-
-.submit {
-  display: block;
-  padding-top: 0.75rem;
-  padding-bottom: 0.75rem;
-  padding-left: 1rem;
-  padding-right: 1rem;
-  background-color: #1f293b;
-  color: #ffffff;
-  font-size: 0.875rem;
-  line-height: 1.25rem;
-  font-weight: 500;
-  width: 70%;
-  border-radius: 0.5rem;
-  transition: 0.3s;
-  text-transform: uppercase;
-}
-
-
-.submit:hover {
-  background-color: #8997b7;
-}
-
-
-/* #addToHomeScreen{
-  display: block;
-  padding-top: 0.75rem;
-  padding-bottom: 0.75rem;
-  padding-left: 1rem;
-  padding-right: 1rem;
-  background-color: #e38935;
-  color: #ffffff;
-  font-size: 0.875rem;
-  line-height: 1.25rem;
-  font-weight: 500;
-  width: 80%;
-  height: 4rem;
-  border-radius: 0.5rem;
-  transition: 0.3s;
-  
-  text-transform: uppercase;
-
-}
-
-.boxBody{
-  width: 100%;
- 
-  padding: 2rem;
- 
-  display: flex;
-  justify-content: center;
-} */
-
-@media only screen and (max-width: 900px) {
-  .form {
-    width: 70%;
-  }
-
-  #div_atualizar{
     display: flex;
-  }
-  
-  .submit {
+    flex-direction: column;
+    gap: 10px;
+    background-color: #ffffff;
+    padding: 30px;
+    width: 450px;
+    border-radius: 20px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.div_logo {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    height: 11rem;
+}
+
+.form img {
+    object-fit: contain;
+    height: 100%;
+}
+
+::placeholder {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.form button {
+    align-self: flex-end;
+}
+
+.flex-column>label {
+    color: #151717;
+    font-weight: 600;
+}
+
+.inputForm {
+    border: 1.5px solid #ecedec;
+    border-radius: 10px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    padding-left: 10px;
+    transition: 0.2s ease-in-out;
+}
+
+.input {
+    margin-left: 10px;
+    border-radius: 10px;
+    border: none;
+    width: 85%;
+    height: 100%;
+}
+
+.input:focus {
+    outline: none;
+}
+
+.inputForm:focus-within {
+    border: 1.5px solid #2d79f3;
+}
+
+.flex-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    justify-content: space-between;
+}
+
+.flex-row svg {
+    height: 70%;
+}
+
+.flex-row>div>label {
+    font-size: 14px;
+    color: black;
+    font-weight: 400;
+}
+
+.span {
+    font-size: 14px;
+    margin-left: 5px;
+    color: #2d79f3;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.button-submit {
+    margin: 20px 0 10px 0;
+    background-color: var(--primary-color);
+    border: none;
+    color: white;
+    font-size: 15px;
+    font-weight: 500;
+    border-radius: 10px;
+    height: 50px;
     width: 100%;
-  }
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.button-submit:hover {
+    background-color: var(--blue-color);
+}
+
+.p {
+    text-align: center;
+    color: black;
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+.btn {
+    margin-top: 10px;
+    width: 100%;
+    height: 50px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 500;
+    gap: 10px;
+    border: 1px solid #ededef;
+    background-color: white;
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
+}
+
+.btn:hover {
+    border: 1px solid #2d79f3;
+    ;
+}
+
+@media (max-width: 768px) {
+    .form {
+
+        transform: scale(0.8);
+
+    }
+
+    .div_logo {
+        transform: scale(0.9);
+    }
 }

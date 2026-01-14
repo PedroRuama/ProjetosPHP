@@ -1,0 +1,47 @@
+@import url('variaveis.css');
+
+.tabela-container {
+  background-color: var(--cor-card);
+  border-radius: 10px;
+  margin: 20px;
+  padding: 20px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabela th, .tabela td {
+  text-align: left;
+  padding: 12px 15px;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.tabela tr:nth-child(even) {
+  background-color: var(--cor-fundo);
+}
+
+.tabela tr:hover {
+  background-color: var(--cor-hover);
+}
+
+.status {
+  padding: 5px 10px;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 500;
+}
+
+.status.entregue {
+  background-color: var(--cor-sucesso);
+}
+
+.status.pendente {
+  background-color: var(--cor-aviso);
+}
+
+.status.cancelado {
+  background-color: var(--cor-erro);
+}

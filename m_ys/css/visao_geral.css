@@ -1,0 +1,559 @@
+/* ============================================
+   MODERN DASHBOARD - VISAO GERAL (OVERVIEW)
+   ============================================ */
+@import url('_variaveis.css');
+
+/* ============================================
+   PAGE TITLE
+   ============================================ */
+
+.h1_title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--secondary-blue);
+    margin-bottom: 1rem;
+}
+
+/* ============================================
+   DATE PICKER SECTION
+   ============================================ */
+
+.calendario-servico {
+  display: flex;
+  position: relative;
+}
+
+.calendario-servico h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #475569;
+    margin: 0 0 16px 0;
+}
+
+.calendario-servico form {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    
+}
+
+.calendario-servico .inputGroup {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex: 1;
+}
+
+.calendario-servico input[type="date"] {
+    padding: 12px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    min-width: 200px;
+    transition: all 0.2s ease;
+}
+
+.calendario-servico input[type="date"]:focus {
+    outline: none;
+    border-color: var(--secondary-blue);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.calendario-servico button {
+    padding: 12px 24px;
+    background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.calendario-servico button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+/* ============================================
+   SUMMARY TABLE & FILTERS CONTAINER
+   ============================================ */
+
+.container_ {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+/* ============================================
+   SUMMARY TABLE (Resumo Motoristas)
+   ============================================ */
+
+.tabela-resumo {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin-bottom: 32px;
+}
+
+
+.container_tabelas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 24px;
+}
+
+.alingV {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#tabela-resumo,
+.table-wrapper {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+#tabela-resumo thead,
+.table-wrapper thead {
+    background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+    /* background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue)); */
+}
+
+#tabela-resumo thead th,
+.table-wrapper thead th {
+    padding: 14px 12px;
+    color: white;
+    font-weight: 600;
+    text-align: left;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+}
+
+#tabela-resumo tbody tr,
+.table-wrapper tbody tr {
+    border-bottom: 1px solid #e2e8f0;
+    transition: background 0.15s ease;
+}
+
+#tabela-resumo tbody tr:hover,
+.table-wrapper tbody tr:hover {
+    background: #f8fafc;
+}
+
+#tabela-resumo tbody tr:nth-child(even),
+.table-wrapper tbody tr:nth-child(even) {
+    background: #fafafa;
+}
+
+#tabela-resumo tbody td,
+.table-wrapper tbody td {
+    padding: 12px;
+    color: #475569;
+}
+
+#tr_totais {
+    background: linear-gradient(135deg, #f1f5f9, #e2e8f0) !important;
+    font-weight: 700;
+    color: #1e293b !important;
+}
+
+#tr_totais td {
+    color: #1e293b !important;
+    font-weight: 700;
+}
+
+
+
+@media (max-width: 1024px) {
+    .Conteudo-Dashbord {
+        margin-left: 0;
+        padding: 1.5rem;
+    }
+
+    .container_tabelas {
+        grid-template-columns: 1fr;
+    }
+
+    .Card {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+/* ============================================
+   SUMMARY CARDS SECTION
+   ============================================ */
+
+.dashboard-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.summary-card {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.summary-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--primary-blue), var(--secondary-blue));
+}
+
+.summary-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.summary-card h3 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #64748b;
+    margin: 0 0 16px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.big-number {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 12px 0;
+    line-height: 1;
+}
+
+.card-info {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin: 12px 0 0 0;
+}
+
+.card-info strong {
+    color: #1e293b;
+    font-weight: 600;
+}
+
+.card_status_by_m {
+    display: flex;
+    gap: 1rem;
+}
+
+#status_motorista {
+    display: flex;
+    flex-direction: column;
+    overflow-x: scroll;
+}
+
+#status_motorista .inputGroup {
+    min-width: 8rem;
+}
+
+
+/* ============================================
+   FILTER FORM
+   ============================================ */
+
+.div_forms {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.h2filtro_form {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #475569;
+    margin: 0 0 20px 0;
+}
+
+.forms__ {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.inputGroup {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.inputGroup input,
+.inputGroup select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+    background: #fafafa;
+}
+
+.inputGroup input:focus,
+.inputGroup select:focus {
+    outline: none;
+    border-color: #467a5e;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.inputGroup label,
+.label_select {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #64748b;
+    margin-bottom: 0.375rem;
+}
+
+.btn_filtro {
+    padding: 10px 20px;
+    background: #467a5e;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+.btn_filtro:hover {
+    background: #1e3a8a;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+
+.status_tipo_td{
+    
+    min-width: 35px;
+}
+/* ============================================
+   LEGEND (Color Key)
+   ============================================ */
+
+.legenda {
+    display: flex;
+}
+
+.legenda_div {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    padding: 20px 24px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    
+}
+
+.topico {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.topico-C {
+    width: 20px;
+    height: 20px;
+    background: #485468;
+    border-radius: 4px;
+}
+
+.topico-R {
+    width: 20px;
+    height: 20px;
+    background: #882b2b;
+    border-radius: 4px;
+}
+
+.topico-TR {
+    width: 20px;
+    height: 20px;
+    background: #b3940c;
+    border-radius: 4px;
+}
+
+.topico-OK {
+    width: 20px;
+    height: 20px;
+    background: #278327;
+    border-radius: 4px;
+}
+
+/* ============================================
+   MAIN TABLE (Services Table)
+   ============================================ */
+
+.tabela-base {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.table-wrapper {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+.table-wrapper thead {
+    background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+}
+
+.table-wrapper thead th {
+    padding: 14px 12px;
+    color: white;
+    font-weight: 600;
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+}
+
+.table-wrapper tbody tr {
+    border-bottom: 1px solid #e2e8f0;
+    transition: background 0.15s ease;
+}
+
+.table-wrapper tbody tr:hover {
+    background: #f8fafc;
+}
+
+.table-wrapper tbody td {
+    padding: 12px;
+    color: #475569;
+    text-align: center;
+}
+
+/* Card Status Colors */
+.card_colocacao {
+    background: linear-gradient(90deg, rgba(72, 84, 104, 0.1) 0%, transparent 100%);
+}
+
+.card_retirar {
+    background: linear-gradient(90deg, rgba(136, 43, 43, 0.1) 0%, transparent 100%);
+}
+
+.card_trocas {
+    background: linear-gradient(90deg, rgba(179, 148, 12, 0.1) 0%, transparent 100%);
+}
+
+.servico_OK {
+    background: linear-gradient(90deg, rgba(39, 131, 39, 0.1) 0%, transparent 100%);
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 1200px) {
+    .container_ {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 1024px) {
+    .Conteudo-Dashbord {
+        margin-left: 0;
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .calendario-servico {
+        padding: 16px;
+    }
+
+    .calendario-servico form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .calendario-servico input[type="date"] {
+        min-width: 100%;
+    }
+
+    .calendario-servico button {
+        width: 100%;
+    }
+
+    .forms__ {
+        grid-template-columns: 1fr;
+    }
+
+    .legenda {
+        flex-direction: column;
+        align-items: flex-start;
+        /* gap: 16px; */
+    }
+
+    .tabela-base {
+        overflow-x: auto;
+    }
+
+    .table-wrapper {
+        min-width: 900px;
+    }
+
+    .calendario-servico form{
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .div_forms {
+        padding: 16px;
+    }
+
+    .calendario-servico {
+        padding: 12px;
+    }
+
+    .table-wrapper {
+        font-size: 0.8rem;
+    }
+
+    .table-wrapper thead th,
+    .table-wrapper tbody td {
+        padding: 8px;
+    }
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+}
