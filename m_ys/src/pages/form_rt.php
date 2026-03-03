@@ -1,17 +1,31 @@
 <!DOCTYPE html>
 
 
+<div id="div_menu">
+    <?php
+    // error_reporting(E_ALL);
+    // ini_set('display_errors', 1);
+
+    // style="display:none"
+    include_once __DIR__ . ('/../../BD/conexao.php');
+    include_once __DIR__ . ('/../Elements/menu.php');
+
+
+    require_once __DIR__ . '/../../security/acesso.php';
+    if (!temAcesso('BasePedidos')) {
+        erro_acesso('Acesso Negado', 'Você não tem acesso permitido à essa página! Deslogado por motivos de segurança.');
+    }
+
+
+    ?>
+</div>
 
 <?php
-
-// error_reporting(E_ALL);
-// ini_set('display_errors', 1);
-echo "<script> console.log('form_rt'); </script>";
-
-include_once __DIR__ . ('/../../BD/conexao.php');
-include_once __DIR__ . ('/../Elements/menu.php');
 include_once __DIR__ . ('/../../chamadas_sql/chamadas_sql.php');
 include_once __DIR__ . '/../../chamadas_sql/chamadas_os.php';
+
+echo "<script> console.log('form_rt'); </script>";
+
 
 ?>
 <html lang="pt-br">
@@ -51,10 +65,7 @@ include_once __DIR__ . '/../../chamadas_sql/chamadas_os.php';
 
 
 <?php
-// error_reporting(E_ALL & ~E_WARNING);
 $user = $_SESSION['usuario'];
-
-// VISÃO consulta pedido em aberto
 
 $sessin_tabela =  mysqli_query($conexao, "select * from cadastro where USUARIO = '$user' and (sessao = 'PEDIDO' or sessao = 'ADMINISTRADOR')") or die($mysqli_error);
 
@@ -120,7 +131,7 @@ while ($R_S_M = $sql_serv_mot_resumo->fetch_assoc()) {
                 
                 <p><strong>O sistema recebeu atualizações!</strong></p>
                 <br>
-                <p>Recomendamos pressionar <strong>Ctrl + Shift + R (recarregar página sem a cache)</strong> se você estiver no computador, para garantir que todas as atualizações sejam carregadas corretamente.</p>
+                <p>Recomendamos pressionar <strong>Ctrl + Shift + F5 (recarregar página sem a cache)</strong> se você estiver no computador, para garantir que todas as atualizações sejam carregadas corretamente.</p>
                 <button onclick="closePopup('${versao}')">OK</button>
             </div>
         `;
@@ -212,8 +223,10 @@ while ($R_S_M = $sql_serv_mot_resumo->fetch_assoc()) {
 
 
     <div class="Box-Dashbord">
+
         <div class="Conteudo-Dashbord">
-            <br>
+
+            <br>    
             <!-- Dashboard Header -->
             <div class="dashboard-header" id="header_dash">
                 <div class="header_div">
@@ -222,7 +235,7 @@ while ($R_S_M = $sql_serv_mot_resumo->fetch_assoc()) {
                         <p class="page-subtitle">Visão geral das operações</p>
                     </div>
                     <div class="header-controls">
-                        <select class="filter-dropdown">
+                        <!-- <select class="filter-dropdown">
 
                             <option name="MUNDIAL"
                                 onclick="window.location.href='../../controllers/tipo_se_select.php?MUNDIAL'"
@@ -230,7 +243,7 @@ while ($R_S_M = $sql_serv_mot_resumo->fetch_assoc()) {
                             <option name="FORMIGA"
                                 onclick="window.location.href='../../controllers/tipo_se_select.php?FORMIGA'"
                                 <?php if ($_SESSION['TIPO_SE'] == 'FORMIGA') echo "checked"; ?>>Filial: Formiga</option>
-                        </select>
+                        </select> -->
                         <!-- <select class="filter-dropdown">
                         <option>Período: Últimos 7 dias</option>
                         <option>Período: Últimos 30 dias</option>
@@ -545,7 +558,7 @@ while ($R_S_M = $sql_serv_mot_resumo->fetch_assoc()) {
 
                             <div class="inputGroup big_inpGroup">
                                 <label for="" class="big_label">Telefone contato</label>
-                                <input size="10" minlength="11" maxlength="11" type="numero" disabled="disabled" name="telefone_cliente_pedido" id="telefone_cliente_pedido" value="" placeholder="Telefone" require>
+                                <input size="10" minlength="11" maxlength="11" type="numero" disabled="disabled" name="telefone_cliente_pedido" id="telefone_cliente_pedido" value="" placeholder="Telefone" required>
                             </div>
 
                             <div class="inputGroup big_inpGroup">
@@ -585,7 +598,7 @@ while ($R_S_M = $sql_serv_mot_resumo->fetch_assoc()) {
                             </div>
                             <div class="inputGroup">
                                 <p class="label_select">Tipo Caçamba</p>
-                                <select id="motorista" name="tipo_c" require>
+                                <select id="motorista" name="tipo_c" required>
                                     <option value='EM_BRANCO'>EM BRANCO</option>
                                     <option value='MUNDIAL'>MUNDIAL</option>
                                     <option value='FORMIGA'>FORMIGA</option>
@@ -594,7 +607,7 @@ while ($R_S_M = $sql_serv_mot_resumo->fetch_assoc()) {
 
                             <div class="inputGroup">
                                 <label>F.Pagamento</label>
-                                <input size="5" minlength="0" maxlength="45" type="varchar" disabled="disabled" name="for_pag" id="for_pag" value="" placeholder="" require>
+                                <input size="5" minlength="0" maxlength="45" type="varchar" disabled="disabled" name="for_pag" id="for_pag" value="" placeholder="" required>
                             </div>
                             <div class="inputGroup">
                                 <label>VALOR</label>
@@ -603,12 +616,12 @@ while ($R_S_M = $sql_serv_mot_resumo->fetch_assoc()) {
 
                             <div class="inputGroup">
                                 <label for="">Entrega</label>
-                                <input size="15" minlength="0" maxlength="45" type="date" name="d_entrega" id="d_entrega" value="<?php echo $de ?>" require>
+                                <input size="15" minlength="0" maxlength="45" type="date" name="d_entrega" id="d_entrega" value="<?php echo $de ?>" required>
                             </div>
 
                             <div class="inputGroup">
                                 <p class="label_select">Motorista</p>
-                                <select id="motorista" name="motorista" required>
+                                <select id="motorista" name="motorista" required >
                                     <option value=""></option>
                                     <?php
                                     $sql_c_motorista->data_seek(0);
@@ -786,10 +799,31 @@ while ($R_S_M = $sql_serv_mot_resumo->fetch_assoc()) {
             </div> -->
 
             <!-- modetable-wrapperrn-table -->
-            <br>
+
+
+            <!-- Limite de linhas -->
+            <!-- <div style="display:flex; justify-content: flex-end; padding: 10px;">
+                <label style="margin-right: 10px; align-self: center;">Exibir por página:</label>
+                <select
+                    style="text-align:center; width:150px; padding: 5px;"
+                    class="input"
+                    onchange="window.location.href='?limit=' + this.value + '#header_dash'">
+                    <option value="10" <?php echo ($limit_sql == 10) ? 'selected' : ''; ?>>10 linhas</option>
+                    <option value="50" <?php echo ($limit_sql == 50) ? 'selected' : ''; ?>>50 linhas</option>
+                    <option value="500" <?php echo ($limit_sql == 500) ? 'selected' : ''; ?>>500 linhas</option>
+                    <option value="1000" <?php echo ($limit_sql == 1000) ? 'selected' : ''; ?>>1000 linhas</option>
+                    <option value="1500" <?php echo ($limit_sql == 1500) ? 'selected' : ''; ?>>1500 linhas</option>
+                </select>
+            </div> 
+
+            <br>-->
             <div id="top-scrollbar-container">
                 <div id="top-scrollbar-content"></div>
             </div>
+
+
+
+
             <div class="tabela-base">
                 <!-- table-orders -->
                 <div id="table-wrapper">
@@ -798,6 +832,7 @@ while ($R_S_M = $sql_serv_mot_resumo->fetch_assoc()) {
                         <thead>
 
                             <tr>
+
 
                                 <th style="text-align:center" class="td_small num_pedido_head">
                                     Nº</th>
@@ -863,6 +898,7 @@ while ($R_S_M = $sql_serv_mot_resumo->fetch_assoc()) {
                                 <th style="text-align:center" class="th_financeiro">Data<br>Pagamento</th>
 
                                 <th style="text-align:center">Tipo Serviço</th>
+
 
                             </tr>
 
@@ -1938,6 +1974,9 @@ while ($R_S_M = $sql_serv_mot_resumo->fetch_assoc()) {
             'f_banco': 'banco',
             'f_periodo': 'periodo'
         };
+
+
+
 
         // --- OTIMIZAÇÃO 1: CACHE DA TABELA ---
         // Armazenaremos o conteúdo da tabela aqui para não ler o HTML toda hora

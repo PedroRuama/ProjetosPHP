@@ -13,15 +13,14 @@
  * * @return bool Retorna true em sucesso, false em caso de erro.
  */
 
-// include_once './conexao.php';
-// include_once './controllers/conexao_pdo.php';
+
 
 include_once __DIR__ .  '/../BD/conexao.php';
 include_once __DIR__ .  '/../BD/conexao_pdo.php';
 
 
-// error_reporting(E_ALL);
-// ini_set('display_errors', 1);
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
 
 if (!isset($_SESSION)) {
     session_start();
@@ -49,7 +48,7 @@ if (isset($_POST['updateMes'])) {
     $saldoFinal_i = $_POST['saldo_final_i'];
 
 
-    
+
 
     $E_S_banco = calculo_Conta_banco_especifico($pdo, $mes_config, $ano_config, $banco_config);
 
@@ -78,71 +77,137 @@ if (isset($_POST['updateMes'])) {
     }
     update_FinacasMes($pdo, $E_S_banco, $mes_config, $ano_config, $mes_anterior_config, $ano_anterior_config, $user, $saldoFinal_i);
 
-  
+
     echo "<script>location.href='../src/pages/formulario_relatorio_financias.php';</script>";
 }
 
 
 
-function autoVerificationFinancias($conexao, PDO $pdo, $user)
-{
+// function autoVerificationFinancias($conexao, PDO $pdo, $user)
+// {
 
-    include_once __DIR__ .  '/../BD/conexao.php';
-    include_once __DIR__ .  '/../BD/conexao_pdo.php';
+//     // error_reporting(E_ALL);
+//     // ini_set('display_errors', 1);
+//     include_once __DIR__ .  '/../BD/conexao.php';
+//     include_once __DIR__ .  '/../BD/conexao_pdo.php';
 
 
+//     ini_set('date.timezone', 'America/Sao_Paulo');
+
+
+
+//     $ano = date('Y');
+//     $mes = date('m');
+//     $date = $hoje = date('Y-m-d');
+//     $mes_anterior = $mes - 1;
+//     $ano_anterior = $ano_anterior_anterior = $ano;
+
+//     if ($mes_anterior == 0) {
+//         $mes_anterior = 12;
+//         $ano_anterior = $ano - 1;
+//     }
+
+//     $mes_anterior_anterior = $mes_anterior - 1;
+
+
+//     if ($mes_anterior_anterior == 0) {
+//         $mes_anterior_anterior = 12;
+//         $ano_anterior_anterior = $ano - 1;
+//     }
+//     echo "<script> console.log('controle finanças autoverification') </script>";
+
+
+
+
+//     $s_financas = mysqli_query($conexao, "SELECT * FROM financas_mes WHERE mes = $mes and ano = $ano") or die("MySQL Error: " . $mysqli->Error);
+//     $u_financas = $s_financas->fetch_assoc();
+//     $rows = mysqli_num_rows($s_financas);
+
+
+//     if ($rows == 0) {
+//         // echo '0 linhas, mes não cadastrado';
+//         // echo '<br>';
+
+//         $calculo_contas_ant = calculo_Contas($pdo, $mes_anterior, $ano_anterior);
+
+//         update_FinacasMes($pdo, $calculo_contas_ant, $mes_anterior, $ano_anterior, $mes_anterior_anterior, $ano_anterior, $user, null); //? "update realizado com sucesso: $mes_anterior" : "update FALHOU: $mes_anterior"; //atualizei os dados do mes aterior
+//         // echo '<br>';
+//         create_FinacasMes($pdo, $calculo_contas_ant, $mes, $ano, $mes_anterior, $ano_anterior, $user); // ? "insert realizado com sucesso: $mes" : "insert FALHOU: $mes";;
+
+//         $calculo_contas_atual = calculo_Contas($pdo, $mes, $ano);
+//         update_FinacasMes($pdo, $calculo_contas_atual, $mes, $ano, $mes_anterior, $ano_anterior, $user, null); // ? "update realizado com sucesso: $mes" : "update FALHOU: $mes"; //atualizei os dados do mes aterior
+
+
+
+
+//         echo "<script> console.log('controle finanças CRIACAO MES executado') </script>";
+       
+//     } else {
+//         $calculo_contas_r = calculo_Contas($pdo, $mes, $ano); //calculo contas mes atual
+//         update_FinacasMes($pdo, $calculo_contas_r, $mes, $ano, $mes_anterior, $ano_anterior, $user, null); //salvamento dados mes atual
+//         // echo "<script> console.log('update auto finalizado') </script>";
+
+//         echo "<script> console.log('controle finanças executado') </script>";
+//     }
+// }
+
+function autoVerificationFinancias($conexao, PDO $pdo, $user) {
     ini_set('date.timezone', 'America/Sao_Paulo');
 
+    $ano = (int)date('Y');
+    $mes = (int)date('m');
+    
+    // Calcula datas anteriores apenas para o update final
+    $mes_anterior = ($mes == 1) ? 12 : $mes - 1;
+    $ano_anterior = ($mes == 1) ? $ano - 1 : $ano;
 
+    // Chama a função recursiva para garantir que não existam buracos no histórico
+    garantirRegistroMes($pdo, $mes, $ano, $user);
 
-    $ano = date('Y');
-    $mes = date('m');
-    $date = $hoje = date('Y-m-d');
-    $mes_anterior = $mes - 1;
-    $ano_anterior = $ano_anterior_anterior = $ano;
+    // Após garantir a existência, fazemos o update de rotina do mês atual
+    $calculo_contas_atual = calculo_Contas($pdo, $mes, $ano);
+    update_FinacasMes($pdo, $calculo_contas_atual, $mes, $ano, $mes_anterior, $ano_anterior, $user, null);
 
-    if ($mes_anterior == 0) {
-        $mes_anterior = 12;
-        $ano_anterior = $ano - 1;
+    echo "<script> console.log('controle finanças autoverification concluído') </script>";
+}
+
+function garantirRegistroMes($pdo, $mes, $ano, $user) {
+    // 1. Verifica se o registro já existe
+    $stmt = $pdo->prepare("SELECT mes_id FROM financas_mes WHERE mes = ? AND ano = ?");
+    $stmt->execute([$mes, $ano]);
+    
+    if ($stmt->fetch()) {
+        return true; // Registro já existe, podemos parar a recursão aqui
     }
 
-    $mes_anterior_anterior = $mes_anterior - 1;
-
-
-    if ($mes_anterior_anterior == 0) {
-        $mes_anterior_anterior = 12;
-        $ano_anterior_anterior = $ano - 1;
+    // 2. Se não existe, precisamos calcular o mês anterior para basear a criação
+    $mes_ant = $mes - 1;
+    $ano_ant = $ano;
+    if ($mes_ant == 0) {
+        $mes_ant = 12;
+        $ano_ant = $ano - 1;
     }
 
-    echo "<script> console.log('controle finanças autoverification') </script>";
+    // 3. RECURSÃO: Garante que o mês anterior existe antes de prosseguir
+    // Se o sistema ficou parado por 3 meses, isso vai rodar 3 vezes
+    garantirRegistroMes($pdo, $mes_ant, $ano_ant, $user);
 
-    $s_financas = mysqli_query($conexao, "SELECT * FROM financas_mes WHERE mes = $mes and ano = $ano") or die("MySQL Error: " . $mysqli->Error);
-    $u_financas = $s_financas->fetch_assoc();
-    $rows = mysqli_num_rows($s_financas);
-
-    if ($rows == 0) {
-        // echo '0 linhas, mes não cadastrado';
-        // echo '<br>';
-
-        $calculo_contas_ant = calculo_Contas($pdo, $mes_anterior, $ano_anterior);
-        update_FinacasMes($pdo, $calculo_contas_ant, $mes_anterior, $ano_anterior, $mes_anterior_anterior, $ano_anterior_anterior, $user, null); //? "update realizado com sucesso: $mes_anterior" : "update FALHOU: $mes_anterior"; //atualizei os dados do mes aterior
-        // echo '<br>';
-        create_FinacasMes($pdo, $calculo_contas_ant, $mes, $ano, $mes_anterior, $ano_anterior, $user); // ? "insert realizado com sucesso: $mes" : "insert FALHOU: $mes";;
-
-        $calculo_contas_atual = calculo_Contas($pdo, $mes, $ano);
-        update_FinacasMes($pdo, $calculo_contas_atual, $mes, $ano, $mes_anterior, $ano_anterior, $user, null); // ? "update realizado com sucesso: $mes" : "update FALHOU: $mes"; //atualizei os dados do mes aterior
-
-
-
-
-        echo "<script> console.log('controle finanças CRIACAO MES executado') </script>";
-    } else {
-        $calculo_contas_r = calculo_Contas($pdo, $mes, $ano); //calculo contas mes atual
-        update_FinacasMes($pdo, $calculo_contas_r, $mes, $ano, $mes_anterior, $ano_anterior, $user, null); //salvamento dados mes atual
-        // echo "<script> console.log('update auto finalizado') </script>";
-
-        echo "<script> console.log('controle finanças executado') </script>";
+    // 4. Agora que garantimos que o anterior existe, criamos o mês atual
+    // Primeiro calculamos os saldos do anterior para transpor para o novo
+    $mes_ant_do_ant = $mes_ant - 1;
+    $ano_ant_do_ant = $ano_ant;
+    if ($mes_ant_do_ant == 0) {
+        $mes_ant_do_ant = 12;
+        $ano_ant_do_ant = $ano_ant - 1;
     }
+
+    $dados_ant = calculo_Contas($pdo, $mes_ant, $ano_ant);
+    
+    // Atualiza o anterior (fechamento) e cria o atual
+    update_FinacasMes($pdo, $dados_ant, $mes_ant, $ano_ant, $mes_ant_do_ant, $ano_ant_do_ant, $user, null);
+    create_FinacasMes($pdo, $dados_ant, $mes, $ano, $mes_ant, $ano_ant, $user);
+
+    return true;
 }
 
 function calculo_Contas(PDO $pdo, $mes_up, $ano_up)
@@ -167,7 +232,7 @@ function calculo_Contas(PDO $pdo, $mes_up, $ano_up)
         EXTRACT(MONTH FROM data_pagamento) = :mes_up
         AND EXTRACT(YEAR FROM data_pagamento) = :ano_up
     GROUP BY
-            banco
+        banco
     ),
     saidas AS (
         SELECT
@@ -192,37 +257,27 @@ function calculo_Contas(PDO $pdo, $mes_up, $ano_up)
         GROUP BY
             cp.banco
     ),
-    juncao_completa AS (
-        SELECT 
-            e.banco, 
-            e.total_entrada, 
-            s.total_saida
+    bancos_do_mes AS (
+        SELECT DISTINCT 
+            banco 
         FROM 
-            entradas e
-        LEFT JOIN 
-            saidas s ON e.banco = s.banco
-        
-        UNION
-
-        SELECT 
-            s.banco, 
-            e.total_entrada, 
-            s.total_saida
-        FROM 
-            entradas e
-        RIGHT JOIN 
-            saidas s ON e.banco = s.banco
+            financas_mes 
+        WHERE 
+            mes = :mes_up 
+            AND ano = :ano_up
     ),
     saldos_bancos AS (
         SELECT
-            banco,
-            ROUND(COALESCE(total_entrada, 0), 2) AS entrada,
-            ROUND(COALESCE(total_saida, 0), 2) AS saida,
-            ROUND(COALESCE(total_entrada, 0) - COALESCE(total_saida, 0), 2) AS saldo
+            bm.banco,
+            ROUND(COALESCE(e.total_entrada, 0), 2) AS entrada,
+            ROUND(COALESCE(s.total_saida, 0), 2) AS saida,
+            ROUND(COALESCE(e.total_entrada, 0) - COALESCE(s.total_saida, 0), 2) AS saldo
         FROM
-            juncao_completa
-        WHERE
-            banco IS NOT NULL
+            bancos_do_mes bm
+        LEFT JOIN
+            entradas e ON bm.banco = e.banco
+        LEFT JOIN
+            saidas s ON bm.banco = s.banco
     )
     SELECT
         CAST(banco AS VARCHAR(255)) AS banco,
@@ -231,16 +286,8 @@ function calculo_Contas(PDO $pdo, $mes_up, $ano_up)
         saldo
     FROM
         saldos_bancos
-    UNION ALL
-    SELECT
-        'Total Geral' AS banco, 
-        SUM(entrada) AS entrada,
-        SUM(saida) AS saida,
-        SUM(saldo) AS saldo
-    FROM
-        saldos_bancos
     ORDER BY
-        CASE WHEN banco = 'Total Geral' THEN 1 ELSE 0 END, banco;
+        banco;
     ";
 
     // 2. Bloco try...catch para tratar erros (substitui o "or die()")
@@ -373,8 +420,6 @@ function update_FinacasMes(PDO $pdo, $contabilidade_contas, $mes_upFin, $ano_upF
 
                         echo "<script> alert('Saldo Inicial do mês seguinte atualizado para $novo_saldo') </script>";
                     }
-
-             
                 }
             } else {
                 // --- REGISTRO NÃO EXISTE (INSERT) ---

@@ -1,7 +1,14 @@
 <?php
 
-include_once __DIR__ .('/../Elements/menu.php');
+include_once __DIR__ . ('/../Elements/menu.php');
 include_once __DIR__ . ('/../../chamadas_sql/chamadas_sql.php');
+
+
+require_once __DIR__ . '/../../security/acesso.php';
+if (!temAcesso('CadCacambas')) {
+    erro_acesso('Acesso Negado', 'Você não tem acesso permitido à essa página! Deslogado por motivos de segurança.');
+}
+
 $hoje = date('Y,m,d');
 
 ?>
@@ -36,7 +43,7 @@ while ($pagina = $sessin_tabela->fetch_assoc()) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=0.9">
-    <link rel="stylesheet" href="../../css/form_cadastro_cacamba.css"> 
+    <link rel="stylesheet" href="../../css/form_cadastro_cacamba.css">
     <link href="../../css/form_rt.css" rel="stylesheet" />
     <link href="../../css/datas.css" rel="stylesheet" />
 </head>
@@ -45,7 +52,7 @@ while ($pagina = $sessin_tabela->fetch_assoc()) {
 <div class="Box-Dashbord">
     <div class="Conteudo-Dashbord">
 
-	<div class="dashboard-header" id="header_dash">
+        <div class="dashboard-header" id="header_dash">
             <div class="header_div">
                 <div class="header-left">
                     <h1 class="page-title">Cadastro / Dados Caçambas</h1>
@@ -69,42 +76,42 @@ while ($pagina = $sessin_tabela->fetch_assoc()) {
 
                         <div class="inputGroup">
                             <label>Número</label>
-			    <input size="10" minlength="1" maxlength="9" type="numero" name="numero" id="numero" value="" placeholder="Numero">
-                        </div>
-                          
-                        <div class="inputGroup">
-			    <label>Observação</label>
-			    <input size="50" minlength="1" maxlength="100" type="varchar" name="observacao" id="observacao" value="" placeholder=""><br><br>
+                            <input size="10" minlength="1" maxlength="9" type="numero" name="numero" id="numero" value="" placeholder="Numero">
                         </div>
 
                         <div class="inputGroup">
-			    <label>Data de Compra</label>
-			    <input size="45" minlength="0" maxlength="45" type="date" name="compra" id="compra" value='<?php echo date("Y-m-d"); ?>' placeholder="Data da compra">
+                            <label>Observação</label>
+                            <input size="50" minlength="1" maxlength="100" type="varchar" name="observacao" id="observacao" value="" placeholder=""><br><br>
                         </div>
 
                         <div class="inputGroup">
-			    <label>Última Manutenção</label>
-			    <input minlength="1" maxlength="20" type="date" name="manu" id="manu" value='<?php echo date("Y-m-d"); ?>' placeholder="data_manutenção"><br><br>
+                            <label>Data de Compra</label>
+                            <input size="45" minlength="0" maxlength="45" type="date" name="compra" id="compra" value='<?php echo date("Y-m-d"); ?>' placeholder="Data da compra">
                         </div>
 
                         <div class="inputGroup">
-			    <label>Quantidade de Manutenção</label>
-			    <input minlength="0" maxlength="14" type="int" size="5" name="qtde_manu" id="qtde_manu" value="" placeholder="Qtde">
+                            <label>Última Manutenção</label>
+                            <input minlength="1" maxlength="20" type="date" name="manu" id="manu" value='<?php echo date("Y-m-d"); ?>' placeholder="data_manutenção"><br><br>
                         </div>
 
                         <div class="inputGroup">
-			    <label>Data Descarte</label>
-			    <input minlength="1" maxlength="20" type="date" name="data_descarte" id="manu" value='<?php echo date("Y-m-d"); ?>' placeholder="data_descarte"><br><br>
-			</div>
+                            <label>Quantidade de Manutenção</label>
+                            <input minlength="0" maxlength="14" type="int" size="5" name="qtde_manu" id="qtde_manu" value="" placeholder="Qtde">
+                        </div>
+
+                        <div class="inputGroup">
+                            <label>Data Descarte</label>
+                            <input minlength="1" maxlength="20" type="date" name="data_descarte" id="manu" value='<?php echo date("Y-m-d"); ?>' placeholder="data_descarte"><br><br>
+                        </div>
 
                         <button class="btn" type="submit">Cadastrar</button>
                         <button class="new_btn" type="button" onclick="cancel_Add_div_()">Cancelar</button>
-		    </div>
+                    </div>
 
                 </form>
             </div>
 
-	</div>
+        </div>
 
         <br>
 

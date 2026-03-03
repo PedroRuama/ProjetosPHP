@@ -14,7 +14,9 @@ if (!isset($_SESSION['usuario'])) {
 // 2. Recebendo os dados com filtros
 // filter_input retorna FALSE se falhar, garantindo que ID seja um número
 $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
-$tabela_recebida = $_POST['tabela'] ?? '';
+// echo '<br>';
+$tabela_recebida = mysqli_real_escape_string($conexao,$_POST['tabela'])?? '';
+// echo '<br>';
 
 // 3. WHITELIST (O passo mais importante para segurança da tabela)
 // Defina aqui EXATAMENTE quais tabelas podem sofrer delete por esse arquivo.
@@ -24,11 +26,12 @@ $tabelas_permitidas = [
     'base_clientes',
     'base_veiculo',
     'base_motorista',
-    'base_aterro'
+    'base_aterro',
+    'cadastro'
 ];
 
 // Se o ID não for número OU a tabela não estiver na lista permitida, paramos tudo.
-if (!$id || !in_array($tabela_recebida, $tabelas_permitidas)) {
+if (!isset($id) || !in_array($tabela_recebida, $tabelas_permitidas)) {
     // Log do erro para você saber que tentaram invadir
     error_log("Tentativa de delete invalido: Tabela=$tabela_recebida ID=$id Usuario=" . $_SESSION['usuario']);
     die("Erro: Parâmetros inválidos ou operação não permitida.");
@@ -39,6 +42,9 @@ if (!$id || !in_array($tabela_recebida, $tabelas_permitidas)) {
 switch ($tabela_recebida) {
     case 'base_motorista':
         $id_name = 'id_motorista';
+        break;
+    case 'cadastro':
+        $id_name = 'Codigo_cliente';
         break;
 
     default:

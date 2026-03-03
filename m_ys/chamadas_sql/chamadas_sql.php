@@ -334,14 +334,14 @@ $sql_c_motorista_g =  mysqli_query($conexao, "select * from base_motorista order
 
 $sql_b_valor =  mysqli_query($conexao, "select * from base_valores order by Tipo_valor") or die($mysqli_error);
 
+
 if (!isset($_SESSION['TIPO_SE'])) {
     $se = '';
-} elseif ($_SESSION['TIPO_SE'] == 'MUNDIAL') {
-    $se = "and (b.tipo_servico = 'MUNDIAL' OR b.tipo_servico = 'AMBOS' OR b.tipo_servico IS null)";
+} elseif ($_SESSION['TIPO_SE'] == 'YSTRATEGY') {
+    $se = "and (b.tipo_servico = 'YSTRATEGY' OR b.tipo_servico = 'OUTRO' OR b.tipo_servico IS null)";
 } elseif ($_SESSION['TIPO_SE'] == 'FORMIGA') {
     $se = "and (b.tipo_servico = 'FORMIGA' OR b.tipo_servico = 'AMBOS')";
 }
-
 
 $aterros_f =  mysqli_query($conexao, "select * from base_aterro order by nome_aterro") or die($mysqli_error);
 

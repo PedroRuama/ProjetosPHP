@@ -121,17 +121,48 @@ try {
        
 
           if($row1>0){
+              // adicionando lógica de edição de cliente
+            if (!empty($senha_cliente)) {
+                    // Com senha nova
+                    $sql_update = "UPDATE base_clientes SET 
+                        senha = md5('{$senha_cliente}'), 
+                        email='$email_cliente',
+                        rg='$rg_cliente',
+                        CPF='$cpf_cliente',
+                        telefone_contato='$telefone_cliente',
+                        credito_cliente='$credito_cliente',
+                        tipo_valor='$tipo_valor',
+                        prazo_cliente='$prazo_cred',
+                        desconto='$desconto',
+                        prazo_nota='$prazo_nota',
+                        obs='$obs',
+                        tipo_nota='$tipo_nota',
+                        administrador='$administrador' 
+                        WHERE codigo_cliente = '{$codigo_cliente}'";
+                } else {
+                    // Sem senha (mantém a atual, removendo o campo 'senha' da query)
+                    $sql_update = "UPDATE base_clientes SET 
+                        email='$email_cliente',
+                        rg='$rg_cliente',
+                        CPF='$cpf_cliente',
+                        telefone_contato='$telefone_cliente',
+                        credito_cliente='$credito_cliente',
+                        tipo_valor='$tipo_valor',
+                        prazo_cliente='$prazo_cred',
+                        desconto='$desconto',
+                        prazo_nota='$prazo_nota',
+                        obs='$obs',
+                        tipo_nota='$tipo_nota',
+                        administrador='$administrador' 
+                        WHERE codigo_cliente = '{$codigo_cliente}'";
+                }
 
-            $incluircadastro = $conexao ->prepare(" UPDATE base_clientes SET  senha = md5('{$senha_cliente}'),email='$email_cliente',rg='$rg_cliente',CPF='$cpf_cliente',telefone_contato='$telefone_cliente',credito_cliente='$credito_cliente',tipo_valor='$tipo_valor',prazo_cliente='$prazo_cred',desconto='$desconto',prazo_nota='$prazo_nota',obs='$obs',tipo_nota='$tipo_nota',administrador='$administrador' where codigo_cliente = '{$codigo_cliente}'");
+                $incluircadastro = $conexao->prepare($sql_update);
+                $incluircadastro->execute();
 
-            $incluircadastro->execute();
+                echo "<script>location.href='../src/pages/form_cadastro_cliente.php';</script>";
 
-            echo "<script>location.href='../src/pages/form_cadastro_cliente.php';</script>";
-
-
-         
-
-        }else {
+         }else {
 
             
 

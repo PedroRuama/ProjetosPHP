@@ -1,7 +1,8 @@
 <?php
 
 include_once __DIR__ . '/../BD/conexao.php';
-
+// error_reporting(E_ALL);
+//     ini_set('display_errors', 1);
 
 
 session_start();
@@ -132,9 +133,9 @@ while ($resultado_cadastro = $Permissao->fetch_assoc()) {
 }
 
 
-if($acao == 'Troca' ||  $acao == 'Incluir' || $acao == 'Editar Data Entrega'){
+if ($acao == 'Troca' ||  $acao == 'Incluir' || $acao == 'Editar Data Entrega') {
   $data_def = $d_entrega;
-} else{
+} else {
   $data_def = $d_retirada;
 }
 
@@ -488,25 +489,11 @@ if ($municipio === 'São Paulo') {
 
 
 
-$query = "select * from base_os where status = 'aberto' ";
-
-$result = mysqli_query($conexao, $query);
-
-$row = mysqli_num_rows($result);
-
-
-
 $query1 = "select * from base_motorista";
 
 $result1 = mysqli_query($conexao, $query1);
 
 $row1 = mysqli_num_rows($result1);
-
-$consulta_qp = "select * from base_os";
-
-$result = mysqli_query($conexao, $consulta_qp);
-
-$rowsss = mysqli_num_rows($result) + 1;
 
 $dias = '<?php echo date("Y-m-d"); ?>';
 
@@ -565,7 +552,7 @@ try {
         </script>";
 
     echo "<script>history.go(-1)</script>";
-  }elseif ($acao === 'Exluir Pedido') {
+  } elseif ($acao === 'Exluir Pedido') {
 
     if ($status != "Entregar") {
 
@@ -600,9 +587,9 @@ try {
       // echo "<script>alert('Cadastro sendo realizado');</script>"; 
 
       //  for ($multi=1; $multi <= $qc; $multi++) { 
-        
+
       //   $np = $rowss + $multi ;
-  
+
 
       $np = $rowss + $qc;
 
@@ -816,30 +803,27 @@ try {
     }
   } else {
 
-    //
 
-    // echo "<script>alert('Cadastro sendo realizado');</script>"; 
-
+    echo "<script>alert('Cadastro sendo realizado');</script>";
 
 
+    for ($multi = 1; $multi <= $qc; $multi++) {
 
+      $i = $rowss + $multi;
 
-    $np = $rowss + $qc;
-
-    $i = $rowss + '1';
-
-    $incluircadastro = "INSERT INTO base_os(aterro,cacamba,periodo,Motorista_retirada,troca,identificacao_pagamento,tipo_nota,data_vencimento,nome_cliente,codigo_cliente,num_pedido,tipo_os,Endereco,numero,complemento,bairro,cidade,cep,data_entrega,valor,obs,motorista,Motorista_entrega,data_retirada,status,status_pagamento,for_pag,confirm_troca,tipo_cacamba,Usuario,tipo_servico,acao)
+      $incluircadastro = "INSERT INTO base_os(aterro,cacamba,periodo,Motorista_retirada,troca,identificacao_pagamento,tipo_nota,data_vencimento,nome_cliente,codigo_cliente,num_pedido,tipo_os,Endereco,numero,complemento,bairro,cidade,cep,data_entrega,valor,obs,motorista,Motorista_entrega,data_retirada,status,status_pagamento,for_pag,confirm_troca,tipo_cacamba,Usuario,tipo_servico,acao)
               VALUES
               ('EM_OBRA','$xx','$periodo','$xx','$xx','$xx','$rtn','$pc','$nome','$codigo','$i','Colocacao','$endereco','$Numero','$complemento','$bairro','$municipio','$ceps','$d_entrega','$valor','$comentario','$motorista','$motorista','$ultimoDia','Entregar','NÃO','$for_pag',0,'$tipo_c','$usuario','$tipo_se','colocacao criada (Incluir ped)')";
 
 
-    $resultado = @mysqli_query($conexao, $incluircadastro);
+      $resultado = mysqli_query($conexao, $incluircadastro);
+    }
     if (!$resultado) {
       echo "<script>alert('Erro no cadastro');</script>";
       die('Query Inválida:' . @mysqli_error($conexao));
     } else {
-      echo "<script> alert('Cadastro realizado com sucesso');</script>";
-      echo "<script>history.go(-1)</script>";
+      echo "<script> alert('Cadastro da(s) $qc caçamba(s) realizado com sucesso');</script>";
+      echo "<script>location.href = '../src/pages/form_rt.php';</script>";
     }
   }
 } catch (PDOException $e) {

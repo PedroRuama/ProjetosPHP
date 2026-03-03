@@ -62,57 +62,225 @@
     align-items: end;
 }
 
-.inputGroup {
+/* ========================================================================== */
+/* NOVO LAYOUT DE SELEÇÃO DE PAGANTES (Isolado do resto do sistema)           */
+/* ========================================================================== */
+
+.pg-grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+    margin-top: 15px;
+    padding: 2px;
+}
+
+/* CARD BASE */
+.pg-card {
+    background: white;
+    border: 1px solid var(--border-color); /* #bbf7d0 ou similar */
+    border-radius: var(--radius);
+    padding: 16px;
     position: relative;
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
+    min-height: 110px;
+    transition: all 0.2s ease;
 }
 
-.inputGroup input,
-.inputGroup select {
-    width: 100%;
-    padding: 14px 16px;
-    border: 2px solid var(--border-color);
-    border-radius: 10px;
-    font-size: 1rem;
-    transition: all 0.3s ease;
-    background: #fafafa;
-    color: var(--text-primary);
-    font-weight: 500;
-}
-
-.inputGroup input:focus,
-.inputGroup select:focus {
-    outline: none;
+.pg-card:hover {
     border-color: var(--secondary-blue);
-    background: white;
-    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
-    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
-.inputGroup input:disabled {
-    background: #e2e8f0;
-    cursor: not-allowed;
-    opacity: 0.6;
+/* ESTADOS DE SELEÇÃO (Bordas e Fundos Sutis) */
+
+/* 1. Selecionado para Cópia (Email) */
+.pg-card.selected {
+    background-color: #f8fafc;
+    border-color: var(--tertiary-blue); /* #9ecab2 */
+    box-shadow: 0 0 0 1px var(--tertiary-blue);
 }
 
-.inputGroup label,
-.label_select {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--text-secondary);
+/* 2. Sacado Legal (Principal) */
+.pg-card.sacado-ativo {
+    background-color: #ffffff;
+    border: 2px solid var(--primary-blue); /* Verde Forte */
+    box-shadow: 0 4px 6px rgba(22, 163, 74, 0.1);
+    z-index: 2;
+}
+
+/* CABEÇALHO DO CARD (Badges) */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
     margin-bottom: 8px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    height: 24px;
 }
 
-.inputGroup select {
+.badge-role {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+    opacity: 0; /* Invisível por padrão */
+    transition: opacity 0.2s;
+}
+
+/* Mostra Badge quando ativo */
+.pg-card.sacado-ativo .badge-sacado {
+    opacity: 1;
+    background-color: var(--primary-blue);
+    color: white;
+}
+
+.pg-card.selected .badge-email {
+    opacity: 1;
+    background-color: var(--light-blue); /* #dcfce7 */
+    color: var(--primary-blue);
+    border: 1px solid var(--border-color);
+}
+
+/* TÍTULOS E TEXTOS */
+.pg-name {
+    font-weight: 700;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pg-info {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+.pg-email-list {
+    font-size: 0.75rem;
+    color: #64748b;
+    margin-top: 4px;
+    background: #f1f5f9;
+    padding: 2px 6px;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+/* BOTÕES DE AÇÃO (Rodapé do Card) */
+.card-actions {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    gap: 8px;
+}
+
+.btn-card-action {
+    flex: 1;
+    font-size: 0.75rem;
+    padding: 6px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background: white;
+    color: var(--text-secondary);
     cursor: pointer;
-    appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 12px center;
-    padding-right: 40px;
+    transition: all 0.2s;
+    text-align: center;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.btn-card-action:hover {
+    background: var(--box-bg);
+    border-color: var(--secondary-blue);
+    color: var(--primary-blue);
+}
+
+/* Estilo Ativo dos Botões */
+.pg-card.sacado-ativo .btn-definir-sacado {
+    background: var(--primary-blue);
+    color: white;
+    border-color: var(--primary-blue);
+}
+
+.pg-card.selected .btn-definir-copia {
+    background: var(--tertiary-blue); /* Verde Médio */
+    color: white;
+    border-color: var(--secondary-blue);
+}
+
+/* Botão Novo Pagante (Grid Item) */
+.btn-new-payer-card {
+    border: 2px dashed var(--border-color);
+    background: var(--box-bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--secondary-blue);
+    cursor: pointer;
+    min-height: 110px;
+    border-radius: var(--radius);
+    transition: all 0.2s;
+}
+
+.btn-new-payer-card:hover {
+    border-color: var(--secondary-blue);
+    background: #eef2ff;
+}
+
+/* Correção da Modal para não flutuar texto */
+.modal-faturamento-overlay {
+    display: none; /* Controlado via JS */
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7);
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(2px);
+}
+
+.modal-faturamento-content {
+    background: white;
+    width: 90%;
+    max-width: 1100px;
+    max-height: 90vh;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* Importante para não vazar */
+}
+
+.modal-body-scroll {
+    overflow-y: auto;
+    padding: 20px;
+    flex: 1;
+}
+
+.tr-outer {
+    border-bottom:1px solid #f1f5f9;
+    transition: background 0.2s;
+
+}
+
+.linha-pedido-fatura {
+    padding:8px;
+    white-space: nowrap;
+}
+
+.pedido-selecionado {
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
 /* ============================================
@@ -234,6 +402,258 @@
     color: var(--success);
 }
 
+/* , .colorir tr:nth-child(2n) */
+.colorir, .colorir tr:nth-child(even){
+     background-color: var(--tertiary-blue) !important; 
+}
+.colorir:hover, #table-wrapper tbody tr:nth-child(even):hover {
+    opacity: 80%  !important;
+    background-color: var(--tertiary-blue) !important; 
+}
+
+
+#btn_faturar{
+    opacity: 30%;
+    cursor: not-allowed;
+    transition: 0.2s;
+    
+}
+#btn_selectContas{
+    opacity: 30%;
+    cursor: not-allowed;
+    transition: 0.2s;
+    
+}
+
+
+
+
+
+
+
+.container_faturas_clientes {
+    display: flex;
+    flex-direction: column;
+    width: fit-content;
+    margin-top: 20px;
+}
+
+
+
+
+
+.container_faturamento th {
+    padding: 24px 28px;
+    color: white;
+    font-weight: 700;
+    font-size: 1.4rem;
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    width: 20vw;
+}
+
+.container_faturamento tbody tr {
+    transition: all 0.2s ease;
+    border-left: 4px solid transparent;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.container_faturamento tbody tr:hover {
+    background: linear-gradient(90deg, #e6e7e8 0%, white 100%);
+    border-left-color: var(--secondary-blue);
+    transform: translateX(4px);
+}
+
+.container_faturamento td {
+    padding: 5px 10px;
+    font-size: 1.05rem;
+    color: #1f2937;
+    position: relative;
+    vertical-align: middle;
+    text-align: start;
+    width: 20vw;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.container_faturamento td.title,
+th.title {
+    width: 28vw;
+    text-align: left;
+    font-weight: 600;
+}
+
+.container_faturamento td.graficos_rosquinha,
+th.graficos_rosquinha {
+    width: 10vw;
+    text-align: center;
+}
+
+.container_faturamento td.black-bold {
+    font-weight: 700;
+    color: #111827;
+}
+
+.container_faturamento td.black-normal {
+    font-weight: 400;
+    color: #1f2937;
+}
+
+.container_faturamento td.red-bold {
+    font-weight: 700;
+    color: var(--danger);
+}
+
+.container_faturamento td.green-bold {
+    font-weight: 700;
+    color: var(--success);
+}
+
+/* SACADO (Borda Verde + Badge) */
+.pg-card.sacado-ativo {
+    background-color: #ffffff;
+    border: 2px solid #22c55e !important; /* Verde Sucesso */
+    box-shadow: 0 4px 6px rgba(34, 197, 94, 0.2);
+}
+
+.pg-card.sacado-ativo .badge-sacado {
+    display: inline-block !important; /* Mostra a badge */
+    background-color: #22c55e;
+    color: white;
+}
+
+.pg-card.sacado-ativo .btn-definir-sacado {
+    background-color: #22c55e !important;
+    color: white !important;
+    border-color: #22c55e !important;
+}
+
+/* 2. CÓPIA DE E-MAIL (Borda Cinza Azulada + Badge) */
+.pg-card.selected {
+    border: 2px dashed #64748b !important; /* Cinza Azulado */
+    background-color: #f8fafc;
+}
+
+.pg-card.selected .badge-copia {
+    display: inline-block !important;
+    background-color: #64748b;
+    color: white;
+}
+
+.pg-card.selected .btn-copia {
+    background-color: #64748b !important;
+    color: white !important;
+    border-color: #64748b !important;
+    font-weight: bold;
+}
+
+/* Badges Base */
+.badge-role {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-right: 5px;
+}
+
+.pg-card.copia-ativa {
+    background-color: #f8fafc; /* Fundo muito sutil (Slate 50) */
+    border: 2px dashed #64748b !important; /* Borda tracejada para diferenciar do Sacado (Sólido) */
+    box-shadow: 0 4px 12px rgba(100, 116, 139, 0.15); /* Sombra suave baseada na cor da borda */
+    transform: translateY(-2px); /* Leve elevação para destaque */
+    transition: all 0.2s ease;
+}
+
+/* 2. A Badge "CÓPIA" */
+/* O JS já coloca display:inline-block, aqui definimos a cor */
+.pg-card.copia-ativa .badge-copia {
+    background-color: #64748b; /* Slate 500 */
+    color: white;
+    border: 1px solid #475569;
+}
+
+/* 3. O Botão "+ Cópia" quando ativo */
+/* O JS define o background inline, mas o CSS garante o estado :hover e !important para prioridade */
+.pg-card.copia-ativa .btn-copia {
+    background-color: #64748b !important;
+    color: white !important;
+    border-color: #64748b !important;
+    font-weight: 700;
+}
+
+/* Efeito Hover no botão já ativado (para ficar um pouco mais escuro) */
+.pg-card.copia-ativa .btn-copia:hover {
+    background-color: #475569 !important; /* Slate 600 */
+    border-color: #475569 !important;
+    transform: scale(1.05);
+}.pg-card.copia-ativa {
+    background-color: #f8fafc; /* Fundo muito sutil (Slate 50) */
+    border: 2px dashed #64748b !important; /* Borda tracejada para diferenciar do Sacado (Sólido) */
+    box-shadow: 0 4px 12px rgba(100, 116, 139, 0.15); /* Sombra suave baseada na cor da borda */
+    transform: translateY(-2px); /* Leve elevação para destaque */
+    transition: all 0.2s ease;
+}
+
+/* 2. A Badge "CÓPIA" */
+/* O JS já coloca display:inline-block, aqui definimos a cor */
+.pg-card.copia-ativa .badge-copia {
+    background-color: #64748b; /* Slate 500 */
+    color: white;
+    border: 1px solid #475569;
+}
+
+/* 3. O Botão "+ Cópia" quando ativo */
+/* O JS define o background inline, mas o CSS garante o estado :hover e !important para prioridade */
+.pg-card.copia-ativa .btn-copia {
+    background-color: #64748b !important;
+    color: white !important;
+    border-color: #64748b !important;
+    font-weight: 700;
+}
+
+/* Efeito Hover no botão já ativado (para ficar um pouco mais escuro) */
+.pg-card.copia-ativa .btn-copia:hover {
+    background-color: #475569 !important; /* Slate 600 */
+    border-color: #475569 !important;
+    transform: scale(1.05);
+}
+
+/* ========================================================================== */
+/* CORES DE STATUS DA TABELA 
+/* ========================================================================== */
+
+/* 1. EMITIDA E PAGA  */
+tr.row-pago {
+    background-color: #dcfce7 !important; /* Verde Suave */
+}
+tr.row-pago:hover {
+    background-color: #bbf7d0 !important; /* Verde um pouco mais forte no mouse */
+}
+
+/* 2. EMITIDA E NÃO PAGA */
+tr.row-pendente {
+    background-color: #fef9c3 !important; /* Amarelo Suave */
+}
+tr.row-pendente:hover {
+    background-color: #fde047 !important; /* Amarelo mais forte no mouse */
+}
+
+/* 3. ABERTA / NÃO EMITIDA */
+tr.row-aberto {
+    background-color: #fee2e2 !important; /* Vermelho Suave */
+}
+tr.row-aberto:hover {
+    background-color: #fecaca !important; /* Vermelho mais forte no mouse */
+}
+
+/* Garante que a opacidade não deixe o texto ilegível */
+tr.faturado-lock {
+    opacity: 0.95; 
+}
+
+
 /* ============================================
    RESPONSIVE DESIGN - MOBILE
    ============================================ */
@@ -339,7 +759,6 @@
         font-size: 0.85rem;
     }
 }
-
 /* ============================================
    PRINT STYLES
    ============================================ */
@@ -361,4 +780,108 @@
         transform: none;
         border-left-color: transparent;
     }
+}
+
+/* Container Principal do Step 2 */
+.step2-confirmation-box {
+    display: none; /* Controlado via JS */
+    background-color: #f8fafc; /* Slate 50 */
+    border: 1px solid #cbd5e1; /* Slate 300 */
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 20px;
+    animation: fadeIn 0.3s ease-in-out;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.step2-title {
+    margin: 0 0 15px 0;
+    color: var(--primary-blue);
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 8px;
+}
+
+/* Grid do Formulário Final */
+.step2-grid {
+    display: grid;
+    /* Colunas: Método (Pequeno) | Vencimento (Médio) | Email (Resto) */
+    grid-template-columns: 200px 180px 1fr; 
+    gap: 20px;
+    align-items: end; /* Alinha os inputs na base */
+    margin-bottom: 20px;
+}
+
+/* Mockup Seletor Boleto/Pix */
+.payment-toggle-group {
+    display: flex;
+    background: #e2e8f0;
+    border-radius: 6px;
+    padding: 2px;
+    border: 1px solid #cbd5e1;
+}
+
+.pm-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 8px 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #64748b;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.pm-btn:hover {
+    color: #334155;
+}
+
+/* Estado Ativo do Botão */
+.pm-btn.active {
+    background-color: white;
+    color: var(--primary-blue);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    font-weight: 700;
+}
+
+/* Rodapé com Botões de Ação */
+.step2-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    border-top: 1px dashed #cbd5e1;
+    padding-top: 15px;
+}
+
+.btn-voltar {
+    background-color: #94a3b8;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.btn-voltar:hover { background-color: #64748b; }
+
+/* Responsividade para telas menores */
+@media (max-width: 900px) {
+    .step2-grid {
+        grid-template-columns: 1fr; /* Empilha tudo */
+        gap: 15px;
+    }
+}
+
+/* Animação suave */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
 }

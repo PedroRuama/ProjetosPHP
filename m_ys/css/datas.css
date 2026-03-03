@@ -296,6 +296,7 @@ form[name="select-multiple"] button a:visited {
 
 .div_AdicionarNovo.active {
     display: block;
+    max-height: 100vh;
 }
 
 .div_AdicionarNovo2.active {
@@ -672,6 +673,13 @@ form[name="select-multiple"] button a:visited {
     padding-right: 2.5rem;
 }
 
+.inputGroup input.disabled {
+    background: #e2e8f0;
+    cursor: not-allowed;
+    color: var(--text-secondary);
+    pointer-events: none;
+}
+
 .header-controls input,
 input[type="date"] {
     padding: 10px 20px;
@@ -832,12 +840,11 @@ input[type="date"] {
     overflow-y: auto;
     display: flex;
     flex-direction: column;
-
-}
-
-#table-wrapper {
     height: 100vh;
+
 }
+
+
 
 #table-wrapper thead {
     z-index: 15;
@@ -854,20 +861,10 @@ input[type="date"] {
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
     overflow: hidden;
     margin-bottom: 32px;
+    
 }
 
-#table-wrapper {
-    width: 100%;
-    overflow-x: auto;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
 
-}
-
-#table-wrapper {
-    height: 120vh;
-}
 
 #table-wrapper thead {
     z-index: 15;
@@ -893,24 +890,25 @@ input[type="date"] {
     border-left: 4px solid transparent;
 }
 
-#table-wrapper tbody tr.tr_tabela:hover {
+#table-wrapper tbody .tr_tabela:hover {
     /* background: linear-gradient(90deg, #eaebed 0%, white 100%); */
     border-left-color: var(--secondary-blue);
     transform: translateX(4px);
 }
 
 #table-wrapper tbody tr.filtros_on_table:hover {
-    background: linear-gradient(90deg, #eaebed 0%, white 100%);
+    /* background: linear-gradient(90deg, #eaebed 0%, white 100%); */
     /* border-left-color: var(--secondary-blue); */
-    transform: translateX(0px);
+    /* transform: translateX(0px); */
 }
 
-#table-wrapper tbody tr:nth-child(even) {
+#table-wrapper tbody .tr_tabela:nth-child(even) {
     background: #fafafa;
 }
 
-#table-wrapper tbody tr:nth-child(even):hover {
+#table-wrapper tbody .tr_tabela:nth-child(even):hover {
     background: linear-gradient(90deg, #eaebed 0%, white 100%);
+    z-index:10
 }
 
 
@@ -947,18 +945,35 @@ th.num_pedido_head{
 
 .filtros_on_table {
     background: #e0e1e1 !important;
-    position: sticky;
+    /*position: sticky; */
     top: 70px;
     z-index: 15;
     /* <-- DEFINA O 'top' (ex: 50px, que é a altura do seu thead) */
+    transition: none !important;
+    position: sticky;
+    transform: none !important;
 
 }
-
-.filtros_on_table .table_f_in {
-    margin: 0;
+/*correções do flickering (tr filtros on table piscando) ao rolar a tabela de form_rt*/
+.filtros_on_table td {
+    top: 60px; /* Ajuste este valor para a altura exata do seu cabeçalho azul */
+    background: #e0e1e1 !important; /* Fundo sólido para não ficar transparente */
+    z-index: 15;
+    /* Sombras para manter a borda visível */
+    box-shadow: 0 1px 0 var(--border-color); 
 }
 
+/* 3. Previne que o hover global afete essa linha fixa (evita tremedeira) */
+/* #table-wrapper tbody tr.filtros_on_table:hover {
+    background: #e0e1e1 !important;
+    transform: none !important;
+} */
 
+/* Ajuste específico para a primeira coluna (Nº) que também é fixa na esquerda */
+.filtros_on_table td.num_pedido_head {
+    z-index: 17 !important; /* Precisa ser maior que os outros filtros para ficar por cima ao rolar horizontalmente */
+    left: 0;
+}
 /* ============================================
    TABLE WRAPPER GERAL
    ============================================ */
@@ -978,7 +993,7 @@ th.num_pedido_head{
     overflow-x: auto;
     /* Scroll horizontal se necessário */
     overflow-y: scroll;
-    max-height: 80vh;
+    max-height: 100vh;
     position: relative;
     -webkit-overflow-scrolling: touch;
 }
@@ -998,7 +1013,7 @@ th.num_pedido_head{
     background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
     position: sticky;
     top: 0;
-    /* z-index: 10; */
+    z-index: 10;
 }
 
 
@@ -1011,18 +1026,18 @@ th.num_pedido_head{
 }
 
 /* Efeitos de Hover */
-.table-wrapper tbody tr:hover {
+.table-wrapper tbody .tr_tabela:hover {
     background: #f1f5f9;
     /* Cor de hover mais suave */
     border-left-color: var(--secondary-blue);
     transform: translateX(2px);
 }
 
-.table-wrapper tbody tr:nth-child(even) {
+.table-wrapper tbody .tr_tabela:nth-child(even) {
     background: #fafafa;
 }
 
-.table-wrapper tbody tr:nth-child(even):hover {
+.table-wrapper tbody .tr_tabela:nth-child(even):hover {
     background: #e2e8f0;
 }
 
@@ -1241,6 +1256,12 @@ th.num_pedido_head{
     margin: 32px 0px;
 }
 
+.forms__ {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.25rem;
+    transition: all 0.3s ease;
+}
 
 
 /* ============================================
@@ -1277,6 +1298,7 @@ th.num_pedido_head{
         margin-top: 2rem;
     }
 
+    
     .forms__ {
         grid-template-columns: 1fr;
     }
@@ -1346,10 +1368,10 @@ th.num_pedido_head{
         flex-wrap: wrap;
     }
 
-/* 
-    .filtros_on_table {
-        top: 48px;
-    } */
+
+   .filtros_on_table {
+        top: 40px;
+    }
 }
 
 @media (max-width: 480px) {

@@ -1,9 +1,14 @@
 <?php include("./menu.php");
 include("./controllers/chamadas_sql.php");
+include './controllers/icons.php';
 
 echo "<br>";
 // echo print_r($_SESSION);
 echo "<br>";
+
+
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
 
 if (!isset($_SESSION['user'])) {
 
@@ -13,6 +18,7 @@ if (!isset($_SESSION['user'])) {
 } else {
     $user = $_SESSION['user'];
 }
+$IconsObj = (object)$icons;
 
 ?>
 
@@ -23,7 +29,10 @@ if (!isset($_SESSION['user'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="./style/lancamentos.css">
-    <script src="./script/format.js"></script>
+    <link rel="stylesheet" href="./style/resumos.css">
+    <script src="./js/format.js"></script>
+    <script src="./js/resumos.js"></script>
+    <?php echo $IconsObj->link; ?>
 </head>
 
 
@@ -373,9 +382,56 @@ if (!isset($_SESSION['user'])) {
                             <th>
                                 Data
                             </th>
+                            <!-- <th></th> -->
                         </tr>
+
                     </thead>
                     <tbody>
+                        <tr>
+                            <td>
+                                <div class="form-group">
+                                    <input class="input_cad" size="5" id="valor" type="number" oninput="mascaraMoeda(this, event); busc_g(this)" name="valor" step="0.01" min="0" placeholder="0,00">
+                                </div>
+
+                            </td>
+                            <td>
+
+                                <div class="form-group">
+                                    <input class="input_cad" type="text" id="descricao" oninput=" busc_g(this)" name="descricao" placeholder="Descrição do gasto" required>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="form-group">
+                                    <!-- <label for="categoria">Categoria</label> -->
+                                    <?php $scat = mysqli_query($conexao, "SELECT * from categorias where (padrao_ys = 1 OR (padrao_ys = 0 AND userID=$userID)) and (tipo = 'gasto' OR tipo='ambos')");
+                                    ?>
+                                    <select class="select_cad" id="categoria" oninput=" busc_g(this)" name="categoria_id" required>
+                                        <option value="" disabled selected>Categoria</option>
+                                        <?php while ($cat = $scat->fetch_assoc()) {
+
+                                        ?>
+                                            <option value="<?= $cat['categoria_id'] ?>"><?= $cat['name'] ?></option>
+                                        <?php }; ?>
+                                    </select>
+                                    <!-- <a href="config.php#addCat"> Add nova categoria + </a> -->
+                                </div>
+                            </td>
+                            <td>
+
+                                <div class="form-group">
+                                    <input class="input_cad" type="date" oninput=" busc_g(this)" id="data" name="data" value="<?php echo date('Y--d') ?>" required>
+                                </div>
+
+                            </td>
+                            <td>
+
+                                <div class="form-group">
+                                    <button input class="input_cad limpar gastos" type="button" onclick=" busc_g(this)" name="limpar">LIMPAR FILTRO</button>
+                                </div>
+
+                            </td>
+                        </tr>
+
                         <?php
 
                         $sgastos = mysqli_query($conexao, "SELECT * FROM transacoes WHERE userID = $userID and mes_id = " . $u_financas['mes_id'] . " AND (tipo = 'gasto' OR tipo is NULL) ORDER BY transacoes_id DESC");
@@ -391,8 +447,33 @@ if (!isset($_SESSION['user'])) {
                                 <td>
                                     <?= $gastos['categoria']; ?>
                                 </td>
-                                <td>
+                                $query_baixa = "UPDATE contas_pagar SET pago = 1, banco = :b, valor_p = :val_p, data_p = :dt_p";
+                                $exec_baixa = $pdo->prepare($query_baixa);
+
+                                $exec_baixa->execute([
+                                // ':p' => $pago,
+                                ':b' => $banco,
+                                ':val_p' => $valor_p,
+                                ':dt_p' => $data_p
+                                ]); <td>
                                     <?php echo date('d/m/Y', strtotime($gastos['data_transacao'])) ?>
+                                </td>
+                                <td>
+                                    <?php
+                                    // if ($gastos['tipo_operacao'] == 'normal' && $u_financas_C['mes'] == $u_financas['mes']) {
+                                    ?>
+                                    <!-- <form action="./controllers/delete.php" method="post" onsubmit="return confirm('Tem certeza que deseja deletar <?php echo $gastos['name'] ?> ?')">
+                                            <input type="text" style="display: none;" value="<?php echo $gastos['transacoes_id'] ?>" name="id">
+                                            <input type="text" style="display: none;" value="transacoes" name="tabela">
+                                            <input type="text" style="display: none;" value="transacoes_id" name="name_id_tb">
+
+                                            <button type="submit" class="delete_btn">
+                                                <i class="fas fa-trash-alt"></i>
+                                            </button>
+                                        </form> -->
+                                    <?php
+                                    // }
+                                    ?>
                                 </td>
                             </tr>
                         <?php } ?>

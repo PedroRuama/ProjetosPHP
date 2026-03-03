@@ -89,12 +89,7 @@ html {
     transform: scale(1.1);
 }
 
-.forms__ {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1.25rem;
-    transition: all 0.3s ease;
-}
+
 
 .forms__.minimize {
     height: 0;

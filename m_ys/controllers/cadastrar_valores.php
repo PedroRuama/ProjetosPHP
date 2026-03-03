@@ -53,7 +53,8 @@ try {
 
        $incluircadastro->execute();
 
-      echo "<script>location.href='../src/pages/form_cadastro_valores.php';</script>";
+       echo "<script>history.go(-1)</script>";
+
 
     }
 

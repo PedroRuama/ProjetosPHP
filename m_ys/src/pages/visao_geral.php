@@ -30,6 +30,14 @@
 
 include_once __DIR__ . '/../Elements/menu.php';
 include_once __DIR__ . '/../../BD/conexao.php';
+
+
+require_once __DIR__ . '/../../security/acesso.php';
+if (!temAcesso('Resumos') && !isset($_SESSION['motorista'])) {
+    erro_acesso('Acesso Negado', 'Você não tem acesso permitido à essa página! Deslogado por motivos de segurança.');
+}
+
+
 include_once __DIR__ . ('/../../chamadas_sql/chamadas_sql.php');
 include_once __DIR__ . '/../../chamadas_sql/chamadas_fms.php';
 
@@ -184,7 +192,7 @@ while ($R_S_M = $sql_serv_mot_resumo->fetch_assoc()) {
 
                     <div class="calendario-servico no-print">
                         <form action="../../datas/data_consulta_servico.php?resumos" method="post">
-                            <select class="filter-dropdown">
+                            <!-- <select class="filter-dropdown">
 
                                 <option name="MUNDIAL"
                                     onclick="window.location.href='../../controllers/tipo_se_select.php?MUNDIAL'"
@@ -192,7 +200,7 @@ while ($R_S_M = $sql_serv_mot_resumo->fetch_assoc()) {
                                 <option name="FORMIGA"
                                     onclick="window.location.href='../../controllers/tipo_se_select.php?FORMIGA'"
                                     <?php if ($_SESSION['TIPO_SE'] == 'FORMIGA') echo "checked"; ?>>Filial: Formiga</option>
-                            </select>
+                            </select> -->
                             <!-- <h2>Escolher data dos serviços:</h2> -->
                             <div class="inputGroup">
                                 <input size="45" minlength="0" maxlength="45" type="date" name="d_inicio" id="d_inicio" value='<?php echo $im ?>' placeholder="">
@@ -382,8 +390,6 @@ while ($R_S_M = $sql_serv_mot_resumo->fetch_assoc()) {
 
                     <thead>
 
-
-
                         <tr>
                             <th style="text-align:center">N°</th>
 
@@ -401,9 +407,9 @@ while ($R_S_M = $sql_serv_mot_resumo->fetch_assoc()) {
 
                             <th style="text-align:center">Complemente</th>
 
-                            <th style="text-align:center">Troca</th>
-
                             <th style="text-align:center">Aterro</th>
+
+                            <th style="text-align:center">Troca</th>
 
                             <th style="text-align:center">Motorista</th>
 
@@ -423,9 +429,48 @@ while ($R_S_M = $sql_serv_mot_resumo->fetch_assoc()) {
 
                     <?php
                     if (isset($_SESSION['motorista'])) {
-                        $select_Bydata = mysqli_query($conexao, "SELECT * FROM `base_os` WHERE ((data_entrega = '$im' AND (status != 'Retirar' AND status != 'Retirado')) or (data_retirada = '$im' AND (status != 'Entregar' AND status != 'Entregue'))) AND  motorista like '%$user%'") or die($mysqli_error);;
+                        $select_Bydata = mysqli_query($conexao, "SELECT * FROM `base_os` WHERE ((data_entrega = '$im' AND (status != 'Retirar' AND status != 'Retirado')) or (data_retirada = '$im' AND (status != 'Entregar' AND status != 'Entregue'))) AND  motorista like '%$user%' AND confirm_troca = 0
+
+                        UNION ALL
+                        -- separação/junção de trocas com base na relação de serviços do campo troca
+                        SELECT * FROM `base_os` b 
+                        WHERE (
+                            b.data_retirada = '$im' 
+                            AND b.status NOT IN ('Entregar', 'Entregue')
+                            AND b.motorista LIKE '%$user%' 
+                            AND b.confirm_troca = 1 
+                            AND b.troca = (
+                                SELECT b2.num_pedido 
+                                FROM `base_os` b2 
+                                WHERE b2.data_entrega = '$im' 
+                                AND b2.status NOT IN ('Retirar', 'Retirado') 
+                                AND b2.num_pedido = b.troca
+                                LIMIT 1 
+                            )
+                        );
+                        
+                        ") or die($mysqli_error);;
                     } else {
-                        $select_Bydata = mysqli_query($conexao, "SELECT * FROM `base_os` WHERE (data_entrega = '$im' AND (status != 'Retirar' AND status != 'Retirado')) or (data_retirada = '$im' AND (status != 'Entregar' AND status != 'Entregue'))") or die($mysqli_error);;
+                        $select_Bydata = mysqli_query($conexao, "SELECT * FROM `base_os` WHERE ((data_entrega = '$im' AND (status != 'Retirar' AND status != 'Retirado')) or (data_retirada = '$im' AND (status != 'Entregar' AND status != 'Entregue'))) AND confirm_troca = 0
+
+
+                            UNION ALL
+                        -- separação/junção de trocas com base na relação de serviços do campo troca
+                            SELECT * FROM `base_os` b 
+                            WHERE (
+                                b.data_retirada = '$im' 
+                                AND b.status NOT IN ('Entregar', 'Entregue')
+                                AND b.confirm_troca = 1 
+                                AND b.troca = (
+                                    SELECT b2.num_pedido 
+                                    FROM `base_os` b2 
+                                    WHERE b2.data_entrega = '$im' 
+                                    AND b2.status NOT IN ('Retirar', 'Retirado') 
+                                    AND b2.num_pedido = b.troca
+                                    LIMIT 1 -- Garante que a subquery retorne apenas um valor
+                                )
+                            );
+                        ") or die($mysqli_error);;
                     }
                     ?>
                     <tbody id="tabela_resumos">
@@ -648,11 +693,12 @@ while ($R_S_M = $sql_serv_mot_resumo->fetch_assoc()) {
                                     ?>
 
                                 </td>
-                                <td class="status_"><?php echo $ped['status']; ?></td>
+                              
+                                <td class="status_" ><?php echo $ped['confirm_troca'] ? 'Troca' : $ped['status']; ?></td>
 
                                 <td class="nome_c"><?php echo $ped['nome_cliente']; ?></td>
 
-                                <!-- <td class="tipo_os"><?php echo $ped['tipo_os']; ?></td> -->
+                                <!-- <td class="tipo_os"><?php echo  $ped['tipo_os']; ?></td> -->
 
                                 <td class="filtro_endereco_pedido"><?php echo $ped['Endereco']; ?></td>
 
@@ -668,7 +714,9 @@ while ($R_S_M = $sql_serv_mot_resumo->fetch_assoc()) {
 
                                 <td style="text-align:center" class="filtro_motorista"><?php echo $pN; ?></td>
 
-                                <td class="d_entrega"><?php echo date('d/m/Y', strtotime($ped['data_entrega'])); ?></td>
+                                <td class="d_entrega">
+                                    <?php echo date('d/m/Y', strtotime($ped['data_entrega'])); ?>
+                                </td>
 
                                 <td class="d_retirada"><?php echo date('d/m/Y', strtotime($ped['data_retirada'])); ?></td>
                             </tr>

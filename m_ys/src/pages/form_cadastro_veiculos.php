@@ -5,6 +5,14 @@ include_once __DIR__ . ('/../../BD/conexao.php');
 include_once __DIR__ . ('/../../chamadas_sql/chamadas_sql.php');
 
 
+require_once __DIR__ . '/../../security/acesso.php';
+if (!temAcesso('CadVeiculos') ) {
+    erro_acesso('Acesso Negado', 'Você não tem acesso permitido à essa página! Deslogado por motivos de segurança.');
+}
+
+
+
+
 ?>
 
 <?php

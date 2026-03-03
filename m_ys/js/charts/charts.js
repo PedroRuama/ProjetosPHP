@@ -9,9 +9,9 @@ document.addEventListener('DOMContentLoaded', function () {
         // Verifica se o host CONTÉM "localhost" ou é um IP local (127.0.0.1)
         // Isso resolve o problema do "www.localhost"
         if (host.includes('localhost') || host === '127.0.0.1') {
-            basePath = 'http://www.localhost/Mundial/mundial'; // Caminho do seu XAMPP
+            basePath = 'http://www.localhost/ProjetosPHP/Ystrategy_project/m_ys'; // Caminho do seu XAMPP
         } else {
-            basePath = 'https://www.mundialentulhos.com.br/mundial'; // Caminho do servidor online
+            basePath = 'https://www.ystrategy.com.br/m_ys'; // Caminho do servidor online
         }
 
         // Monta a URL

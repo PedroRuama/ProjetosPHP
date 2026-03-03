@@ -44,7 +44,7 @@ BEGIN
         SET total_gastos = total_gastos + NEW.amount,
             saldoAtual_amount = (inicial_amount + total_recebimentos - (total_gastos + NEW.amount))
         WHERE mes_id = NEW.mes_id AND userID = NEW.userID;
-    ELSEIF tipo_categoria = 'recebimento' THEN 
+    ELSE IF tipo_categoria = 'recebimento' THEN 
         UPDATE financas_mes 
         SET total_recebimentos = total_recebimentos + NEW.amount,
             saldoAtual_amount = (inicial_amount + (total_recebimentos + NEW.amount) - total_gastos)
@@ -279,7 +279,7 @@ CREATE TABLE consulta(
     mes int(3),
     ano int(4),
     FOREIGN KEY (userID) REFERENCES cad_user(id)
-    );
+);
 
     
 

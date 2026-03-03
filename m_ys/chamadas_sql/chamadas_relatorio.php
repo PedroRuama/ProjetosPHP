@@ -1,6 +1,6 @@
 <?php
-// error_reporting(E_ALL);
-// ini_set('display_errors', 1);
+//  error_reporting(E_ALL);
+//  ini_set('display_errors', 1);
 // echo "<script> console.log('chamadas_relatorios'); </script>";
 
 include_once __DIR__ . '/../BD/conexao.php';
@@ -48,7 +48,7 @@ $text_mes = [
 $user = $_SESSION['usuario'];
 
 $sql_consulta_formulario_relatorio  =  mysqli_query($conexao, "select * from consulta where tabela = 'formulario_relatorio' and usuario = '$user'") or die($mysqli_error);
-
+$anos_registros = mysqli_query($conexao, 'SELECT ano FROM `financas_mes` GROUP BY ano DESC');
 while ($resultado_consulta_formulario_relatorio = $sql_consulta_formulario_relatorio->fetch_assoc()) {
 
     $D_R_R_C_F_R = $resultado_consulta_formulario_relatorio['retirada'];
@@ -143,21 +143,71 @@ if (isset($D_R_R_C_F_R1)) {
 
     $relatorio_motorista =  mysqli_query($conexao, "SELECT `Motorista_retirada`,count(`num_pedido`) as qtde, sum(valor) as valor FROM `base_os` where data_entrega $condicao_where and status  = 'retirado' GROUP BY Motorista_retirada") or die($mysqli_error);
 
-    $relatorio_Novos_clientes_periodo = mysqli_query($conexao, "SELECT COUNT(codigo_cliente) as cliente FROM `base_clientes` where codigo_cliente in (select codigo_cliente from base_os WHERE data_entrega $condicao_where and status <> 'entregar') ") or die($mysqli_error);
+    $relatorio_cacambas_em_obra_periodo = mysqli_query($conexao, "SELECT COUNT(aterro) as c FROM `base_os` WHERE aterro = 'EM_OBRA' and data_entrega $condicao_where") or die($mysqli_error);
+
+    $is_sem_filtro = false;
+
+    $relatorio_valor_cacambas_em_obra = mysqli_query($conexao, "SELECT SUM(valor) AS valor_em_obra FROM base_os WHERE aterro = 'EM_OBRA' AND data_entrega $condicao_where") or die($mysqli_error);
+
+    $relatorio_Novos_clientes_periodo = mysqli_query($conexao, "
+        SELECT *, COUNT(codigo_cliente) as cliente
+            FROM (
+                SELECT codigo_cliente, MIN(data_entrega) as data_primeira_compra
+                    FROM base_os
+                    GROUP BY codigo_cliente
+            ) as primeira_compra_clientes
+            WHERE data_primeira_compra $condicao_where;
+") or die($mysqli_error);
     // and codigo_cliente not in (select codigo_cliente from base_os where data_entrega < $D_R_R_C_F_R_M1)
 
-    $relatorio_clientes_periodo = mysqli_query($conexao, "SELECT COUNT(codigo_cliente) as cliente FROM `base_clientes` where codigo_cliente in (select codigo_cliente from base_os where data_entrega $condicao_where and status <> 'entregar') ") or die($mysqli_error);
+    $relatorio_clientes_periodo = mysqli_query($conexao, "select count(codigo_cliente) as cliente from `base_clientes` where codigo_cliente in (select codigo_cliente from base_os where data_entrega $condicao_where and status <> 'entregar') ") or die($mysqli_error);
 
     $relatorio_valores_pagamento_periodo = mysqli_query($conexao, "SELECT sum(`valor_pago`) as pago,(select sum(`valor_pago`) from `base_os` where `data_pagamento`>`data_vencimento` and data_entrega $condicao_where) as inadimplente FROM `base_os` WHERE data_entrega $condicao_where ") or die($mysqli_error);
 
     $relatorio_cliente_pagamento_periodo = mysqli_query($conexao, "SELECT count(codigo_cliente) as cliente, (select count(codigo_cliente) from base_os where valor_pago > 0 and data_pagamento > data_vencimento and data_entrega $condicao_where) as inadimplentes FROM `base_clientes` WHERE `codigo_cliente` in (select codigo_cliente from base_os where valor_pago > 0 and data_entrega $condicao_where) ") or die($mysqli_error);
+
+    // consulta precisa incluir a condicao_where
+    $relatorio_gastos_filtro = mysqli_query($conexao, "
+        SELECT
+            ROUND(COALESCE(SUM(
+                CASE
+                    WHEN subcc.tipo = 'redutora' THEN cp.valor_p
+                    WHEN subcc.tipo = 'somadora' THEN - cp.valor_p
+                    WHEN cc.tipo = 'redutora' THEN cp.valor_p
+                    ELSE - cp.valor_p
+                END
+            ), 0), 2) AS total_geral_saidas
+        FROM
+            contas_pagar cp
+        JOIN
+            CategoriaCusto cc ON cp.Categoria = cc.nome_cat
+        JOIN 
+            SubCategoriaCusto subcc ON cp.SubCategoria = subcc.nome_subcat
+        WHERE
+            cp.data_p $condicao_where
+            AND cp.banco IN (
+                SELECT banco 
+                FROM financas_mes fm 
+                WHERE fm.banco = cp.banco
+                    AND fm.mes = EXTRACT(MONTH FROM cp.data_p)
+                    AND fm.ano = EXTRACT(YEAR FROM cp.data_p)
+            );
+    ") or die($mysqli_error);
+
+    $variavel_total = 0;
+
+    while ($valor_teste_gastos = $relatorio_gastos_filtro->fetch_assoc()) {
+        $variavel_total += $valor_teste_gastos['total_geral_saidas'];
+    }
+    // echo $variavel_total;
+
 
     $bruto_deducao = mysqli_query($conexao, "SELECT ROUND(SUM(valor_pago), 2) as fat_bruto, ROUND((sum(valor_pago)) - sum(valor), 2)  as deducao_fat FROM `base_os` WHERE data_pagamento $condicao_where");
     $bruto_deducao = $bruto_deducao->fetch_assoc();
 
     $SubCats = mysqli_query($conexao, "SELECT Categoria, SubCategoria, ROUND(SUM(valor_p), 2) as total FROM contas_pagar WHERE data_p $condicao_where GROUP BY SubCategoria");
     // 1. Quebra a string em um array para podermos contar
-    
+
 
     $contabilidade_contas_r = mysqli_query(
         $conexao,
@@ -319,15 +369,25 @@ if (isset($D_R_R_C_F_R1)) {
     }
 
 
-    $FatBruto =  $bruto_deducao['fat_bruto'];
+    $FatBruto =  $bruto_deducao['fat_bruto'] ? $bruto_deducao['fat_bruto'] : 0;
 } else if (isset($meses_consulta_r) && $meses_consulta_r != "") {
+    $oneDate = 0;
+    $meses_vetor = explode(',', $meses_consulta_r);
+    $qnt_meses = count($meses_vetor);
+
+    if ($qnt_meses == 1) {
+        $oneDate = 1;
+        $one_mes = $meses_vetor[0];
+        $one_ano = $ano_consulta_r;
+    }
+
+
 
     $top10cliente =  mysqli_query($conexao, "SELECT `nome_cliente`,COUNT(`num_pedido`) as caçambas FROM `base_os` WHERE data_entrega in (
     SELECT DISTINCT data_entrega 
     FROM base_os 
     WHERE EXTRACT(MONTH FROM data_entrega) in ($meses_consulta_r) 
-    AND EXTRACT(YEAR FROM data_entrega) = $ano_consulta_r
-    ) and status <> 'entregar' GROUP BY nome_cliente order by caçambas DESC LIMIT 10") or die($mysqli_error);
+    AND EXTRACT(YEAR FROM data_entrega) = $ano_consulta_r) and status <> 'entregar' GROUP BY nome_cliente order by caçambas DESC LIMIT 10") or die($mysqli_error);
 
     $top10valor =  mysqli_query($conexao, "SELECT `nome_cliente`,sum(`valor`) as valor FROM `base_os` WHERE data_entrega in (SELECT DISTINCT data_entrega 
     FROM base_os 
@@ -341,10 +401,27 @@ if (isset($D_R_R_C_F_R1)) {
     WHERE EXTRACT(MONTH FROM data_entrega) in ($meses_consulta_r) 
     AND EXTRACT(YEAR FROM data_entrega) = $ano_consulta_r) and status  = 'retirado' GROUP BY Motorista_retirada") or die($mysqli_error);
 
-    $relatorio_Novos_clientes_periodo = mysqli_query($conexao, "SELECT COUNT(codigo_cliente) as cliente FROM `base_clientes` where codigo_cliente in (select codigo_cliente from base_os WHERE data_entrega in (SELECT DISTINCT data_entrega 
-    FROM base_os 
-    WHERE EXTRACT(MONTH FROM data_entrega) in ($meses_consulta_r) 
-    AND EXTRACT(YEAR FROM data_entrega) = $ano_consulta_r) and status <> 'entregar') ") or die($mysqli_error);
+    $relatorio_cacambas_em_obra_periodo  =  mysqli_query($conexao, "SELECT COUNT(aterro) as c FROM `base_os` WHERE aterro = 'EM_OBRA' AND EXTRACT(MONTH FROM data_entrega) in ($meses_consulta_r)  AND EXTRACT(YEAR FROM data_entrega) = $ano_consulta_r") or die($mysqli_error);
+
+    $is_sem_filtro = false;
+
+    $relatorio_valor_cacambas_em_obra = mysqli_query($conexao, "
+        SELECT SUM(valor) AS valor_em_obra FROM base_os
+            WHERE aterro = 'EM_OBRA'
+            AND EXTRACT(MONTH FROM data_entrega) IN ($meses_consulta_r)
+            AND EXTRACT(YEAR FROM data_entrega) = $ano_consulta_r
+    ") or die($mysqli_error);
+
+    $relatorio_Novos_clientes_periodo = mysqli_query($conexao, "
+        SELECT COUNT(codigo_cliente) as cliente
+            FROM (
+                SELECT codigo_cliente, MIN(data_entrega) as data_primeira_compra
+                    FROM base_os
+                    GROUP BY codigo_cliente
+            ) as primeira_compra_clientes
+            WHERE EXTRACT(MONTH FROM data_primeira_compra) IN ($meses_consulta_r)
+            AND EXTRACT(YEAR FROM data_primeira_compra) = $ano_consulta_r
+") or die($mysqli_error);
     // and codigo_cliente not in (select codigo_cliente from base_os where data_entrega < $D_R_R_C_F_R_M1)
 
     $relatorio_clientes_periodo = mysqli_query($conexao, "SELECT COUNT(codigo_cliente) as cliente FROM `base_clientes` where codigo_cliente in (select codigo_cliente from base_os where data_entrega in (SELECT DISTINCT data_entrega 
@@ -368,6 +445,41 @@ if (isset($D_R_R_C_F_R1)) {
     WHERE EXTRACT(MONTH FROM data_entrega) in ($meses_consulta_r) 
     AND EXTRACT(YEAR FROM data_entrega) = $ano_consulta_r)) ") or die($mysqli_error);
 
+    // consulta corrigida
+    $relatorio_gastos_filtro = mysqli_query($conexao, "
+        SELECT
+            ROUND(COALESCE(SUM(
+                CASE
+                    WHEN subcc.tipo = 'redutora' THEN cp.valor_p
+                    WHEN subcc.tipo = 'somadora' THEN - cp.valor_p
+                    WHEN cc.tipo = 'redutora' THEN cp.valor_p
+                    ELSE - cp.valor_p
+                END
+            ), 0), 2) AS total_geral_saidas
+        FROM
+            contas_pagar cp
+        JOIN
+            CategoriaCusto cc ON cp.Categoria = cc.nome_cat
+        JOIN 
+            SubCategoriaCusto subcc ON cp.SubCategoria = subcc.nome_subcat
+        WHERE
+            EXTRACT(MONTH FROM cp.data_p) IN ($meses_consulta_r)
+            AND EXTRACT(YEAR FROM cp.data_p) = $ano_consulta_r
+            AND cp.banco IN (
+                SELECT banco 
+                FROM financas_mes 
+                WHERE mes IN ($meses_consulta_r) 
+                AND ano = $ano_consulta_r
+            );
+    ") or die($mysqli_error);
+
+    $variavel_total = 0;
+
+    while ($valor_teste_gastos = $relatorio_gastos_filtro->fetch_assoc()) {
+        $variavel_total += $valor_teste_gastos['total_geral_saidas'];
+    }
+    // echo $variavel_total;
+
 
     $bruto_deducao = mysqli_query($conexao, "SELECT ROUND(SUM(valor_pago), 2) as fat_bruto, ROUND((sum(valor_pago)) - sum(valor), 2)  as deducao_fat FROM `base_os` WHERE data_pagamento in (SELECT DISTINCT data_pagamento 
     FROM base_os 
@@ -380,20 +492,6 @@ if (isset($D_R_R_C_F_R1)) {
         FROM `contas_pagar`
         WHERE EXTRACT(MONTH FROM data_p) in ($meses_consulta_r) 
         AND EXTRACT(YEAR FROM data_p) = $ano_consulta_r) GROUP BY SubCategoria") or die($mysqli_error);
-
-
-
-
-    $oneDate = 0;
-    $meses_vetor = explode(',', $meses_consulta_r);
-    $qnt_meses = count($meses_vetor);
-
-    if ($qnt_meses == 1) {
-        $oneDate = 1;
-        $one_mes = $meses_vetor[0];
-        $one_ano = $ano_consulta_r;
-
-    }
 
 
     $ValByCat = mysqli_query($conexao, "SELECT Categoria, ROUND(SUM(valor_p), 2) as total FROM `contas_pagar` WHERE data_p in (SELECT DISTINCT data_p 
@@ -469,28 +567,28 @@ if (isset($D_R_R_C_F_R1)) {
         }
     }
 
-    $FatBruto =  $bruto_deducao['fat_bruto'];
+    $FatBruto =  $bruto_deducao['fat_bruto'] ? $bruto_deducao['fat_bruto'] : 0;
 
 
 
     $contabilidade_contas_r = mysqli_query(
         $conexao,
         "WITH entradas AS (
-        SELECT
-            banco,
-            ROUND(SUM(valor_pago), 2) AS total_entrada
-        FROM
-            base_os
-        WHERE
-            EXTRACT(MONTH FROM data_pagamento) IN ($meses_consulta_r)
-            AND EXTRACT(YEAR FROM data_pagamento) = $ano_consulta_r
-        GROUP BY
-            banco
+    SELECT
+        banco,
+        ROUND(SUM(valor_pago), 2) AS total_entrada
+    FROM
+        base_os
+    WHERE
+        EXTRACT(MONTH FROM data_pagamento) IN ($meses_consulta_r)
+        AND EXTRACT(YEAR FROM data_pagamento) = $ano_consulta_r
+    GROUP BY
+        banco
     ),
     saidas AS (
         SELECT
             cp.banco,
-           SUM(
+            SUM(
                 CASE
                     WHEN subcc.tipo = 'redutora' THEN cp.valor_p
                     WHEN subcc.tipo = 'somadora' THEN - cp.valor_p
@@ -510,37 +608,28 @@ if (isset($D_R_R_C_F_R1)) {
         GROUP BY
             cp.banco
     ),
-    juncao_completa AS (
-        SELECT 
-            e.banco, 
-            e.total_entrada, 
-            s.total_saida
+    -- NOVA CTE: Busca bancos ativos em QUALQUER um dos meses selecionados
+    bancos_do_periodo AS (
+        SELECT DISTINCT 
+            banco 
         FROM 
-            entradas e
-        LEFT JOIN 
-            saidas s ON e.banco = s.banco
-        
-        UNION
-
-        SELECT 
-            s.banco, 
-            e.total_entrada, 
-            s.total_saida
-        FROM 
-            entradas e
-        RIGHT JOIN 
-            saidas s ON e.banco = s.banco
+            financas_mes 
+        WHERE 
+            mes IN ($meses_consulta_r) 
+            AND ano = $ano_consulta_r
     ),
     saldos_bancos AS (
         SELECT
-            banco,
-            ROUND(COALESCE(total_entrada, 0), 2) AS entrada,
-            ROUND(COALESCE(total_saida, 0), 2) AS saida,
-            ROUND(COALESCE(total_entrada, 0) - COALESCE(total_saida, 0), 2) AS saldo
+            bp.banco,
+            ROUND(COALESCE(e.total_entrada, 0), 2) AS entrada,
+            ROUND(COALESCE(s.total_saida, 0), 2) AS saida,
+            ROUND(COALESCE(e.total_entrada, 0) - COALESCE(s.total_saida, 0), 2) AS saldo
         FROM
-            juncao_completa
-        WHERE
-            banco IS NOT NULL
+            bancos_do_periodo bp
+        LEFT JOIN
+            entradas e ON bp.banco = e.banco
+        LEFT JOIN
+            saidas s ON bp.banco = s.banco
     )
     SELECT
         CAST(banco AS VARCHAR(255)) AS banco,
@@ -549,43 +638,106 @@ if (isset($D_R_R_C_F_R1)) {
         saldo
     FROM
         saldos_bancos
-    UNION ALL
-    SELECT
-        'Total Geral' AS banco,
-        SUM(entrada) AS entrada,
-        SUM(saida) AS saida,
-        SUM(saldo) AS saldo
-    FROM
-        saldos_bancos
     ORDER BY
-        CASE WHEN banco = 'Total Geral' THEN 1 ELSE 0 END, banco;
-    "
+        banco;"
     ) or die("MySQL Error: " . $mysqli->Error);
 } else {
 
-    $top10cliente =  mysqli_query($conexao, "SELECT `nome_cliente`, COUNT(`num_pedido`) as caçambas FROM `base_os` WHERE data_entrega = $hoje and status <> 'entregar' GROUP BY nome_cliente order by caçambas DESC LIMIT 10") or die($mysqli_error);
+    $top10cliente =  mysqli_query($conexao, "SELECT `nome_cliente`, COUNT(`num_pedido`) as caçambas FROM `base_os` WHERE data_entrega = '$hoje' and status <> 'entregar' GROUP BY nome_cliente order by caçambas DESC LIMIT 10") or die($mysqli_error);
 
-    $top10valor =  mysqli_query($conexao, "SELECT `nome_cliente`,sum(`valor`) as valor FROM `base_os` WHERE data_entrega = $hoje and status <> 'entregar' GROUP BY nome_cliente order by valor DESC LIMIT 10") or die($mysqli_error);
+    $top10valor =  mysqli_query($conexao, "SELECT `nome_cliente`,sum(`valor`) as valor FROM `base_os` WHERE data_entrega = '$hoje' and status <> 'entregar' GROUP BY nome_cliente order by valor DESC LIMIT 10") or die($mysqli_error);
 
-    $resumos_pedido =  mysqli_query($conexao, "SELECT count(`num_pedido`) as caçamba, sum(valor) as valor FROM `base_os` WHERE data_entrega = $hoje") or die($mysqli_error);
+    $resumos_pedido =  mysqli_query($conexao, "SELECT count(`num_pedido`) as caçamba, sum(valor) as valor FROM `base_os` WHERE data_entrega = '$hoje'") or die($mysqli_error);
 
-    $relatorio_motorista =  mysqli_query($conexao, "SELECT `Motorista_retirada`,count(`num_pedido`) as qtde, sum(valor) as valor FROM `base_os` WHERE data_entrega = $hoje and status = 'retirado' GROUP BY Motorista_retirada") or die($mysqli_error);
+    $relatorio_motorista =  mysqli_query($conexao, "SELECT `Motorista_retirada`,count(`num_pedido`) as qtde, sum(valor) as valor FROM `base_os` WHERE data_entrega = '$hoje' and status = 'retirado' GROUP BY Motorista_retirada") or die($mysqli_error);
 
-    $relatorio_Novos_clientes_periodo = mysqli_query($conexao, "SELECT COUNT(codigo_cliente) as cliente FROM `base_clientes` where codigo_cliente in (select codigo_cliente from base_os WHERE data_entrega = $hoje and status <> 'entregar') and codigo_cliente not in (select codigo_cliente from base_os where data_entrega < $hoje)") or die($mysqli_error);
+    $relatorio_cacambas_em_obra_periodo  = mysqli_query($conexao, "SELECT COUNT(aterro) as c FROM `base_os` WHERE aterro = 'EM_OBRA'") or die($mysqli_error);
 
-    $relatorio_clientes_periodo = mysqli_query($conexao, "SELECT COUNT(codigo_cliente) as cliente FROM `base_clientes` where codigo_cliente in (select codigo_cliente from base_os where data_entrega = $hoje and status <> 'entregar')") or die($mysqli_error);
+    $is_sem_filtro = true;
 
-    $relatorio_valores_pagamento_periodo = mysqli_query($conexao, "SELECT sum(`valor_pago`) as pago,(select sum(`valor_pago`) from `base_os` where `data_pagamento`>`data_vencimento` and data_entrega = $hoje ) as inadimplente FROM `base_os` WHERE data_entrega = $hoje ") or die($mysqli_error);
+    $relatorio_valor_cacambas_em_obra = mysqli_query($conexao, "SELECT SUM(valor) AS valor_em_obra FROM base_os WHERE aterro = 'EM_OBRA'") or die($mysqli_error);
 
-    $relatorio_cliente_pagamento_periodo = mysqli_query($conexao, "SELECT count(codigo_cliente) as cliente, (select count(codigo_cliente) from base_os where valor_pago > 0 and data_pagamento > data_vencimento  and data_entrega = $hoje) as inadimplentes FROM `base_clientes` WHERE `codigo_cliente` in (select codigo_cliente from base_os where valor_pago > 0 and data_entrega = $hoje) ") or die($mysqli_error);
+    $relatorio_Novos_clientes_periodo = mysqli_query($conexao, "
+        SELECT data_primeira_compra, COUNT(codigo_cliente) as cliente
+            FROM (
+                SELECT codigo_cliente, MIN(data_entrega) as data_primeira_compra
+                    FROM base_os
+                    GROUP BY codigo_cliente
+            ) as primeira_compra_clientes
+            WHERE data_primeira_compra = '$hoje'
+") or die($mysqli_error);
+
+    $relatorio_clientes_periodo = mysqli_query($conexao, "SELECT COUNT(codigo_cliente) as cliente FROM `base_clientes` where codigo_cliente in (select codigo_cliente from base_os where data_entrega = '$hoje')") or die($mysqli_error);
+
+    $relatorio_valores_pagamento_periodo = mysqli_query($conexao, "SELECT sum(`valor_pago`) as pago,(select sum(`valor_pago`) from `base_os` where `data_pagamento`>`data_vencimento` and data_entrega = '$hoje' ) as inadimplente FROM `base_os` WHERE data_entrega = '$hoje' ") or die($mysqli_error);
+
+    $relatorio_cliente_pagamento_periodo = mysqli_query($conexao, "SELECT count(codigo_cliente) as cliente, (select count(codigo_cliente) from base_os where valor_pago > 0 and data_pagamento > data_vencimento  and data_entrega = '$hoje') as inadimplentes FROM `base_clientes` WHERE `codigo_cliente` in (select codigo_cliente from base_os where valor_pago > 0 and data_entrega = '$hoje') ") or die($mysqli_error);
+
+    $relatorio_gastos_filtro = mysqli_query($conexao, "
+        SELECT
+            SUM(
+                CASE
+                    WHEN subcc.tipo = 'redutora' THEN cp.valor_p
+                    WHEN subcc.tipo = 'somadora' THEN - cp.valor_p
+                    WHEN cc.tipo = 'redutora' THEN cp.valor_p
+                    ELSE - cp.valor_p
+                END
+            ) AS total_saida
+        FROM
+            contas_pagar cp
+        JOIN
+            CategoriaCusto cc ON cp.Categoria = cc.nome_cat
+        JOIN 
+            SubCategoriaCusto subcc ON cp.SubCategoria = subcc.nome_subcat
+        WHERE
+            cp.data_p = $hoje
+
+    ") or die($mysqli_error);
+
+    // consulta precisa incluir a condicao_where
+    $relatorio_gastos_filtro = mysqli_query($conexao, "
+        SELECT
+            ROUND(COALESCE(SUM(
+                CASE
+                    WHEN subcc.tipo = 'redutora' THEN cp.valor_p
+                    WHEN subcc.tipo = 'somadora' THEN - cp.valor_p
+                    WHEN cc.tipo = 'redutora' THEN cp.valor_p
+                    ELSE - cp.valor_p
+                END
+            ), 0), 2) AS total_geral_saidas
+        FROM
+            contas_pagar cp
+        JOIN
+            CategoriaCusto cc ON cp.Categoria = cc.nome_cat
+        JOIN 
+            SubCategoriaCusto subcc ON cp.SubCategoria = subcc.nome_subcat
+        WHERE
+            cp.data_p = $hoje
+            AND cp.banco IN (
+                SELECT banco 
+                FROM financas_mes fm 
+                WHERE fm.banco = cp.banco
+                    AND fm.mes = EXTRACT(MONTH FROM cp.data_p)
+                    AND fm.ano = EXTRACT(YEAR FROM cp.data_p)
+            );
+    ") or die($mysqli_error);
+
+    $variavel_total = 0;
+
+    while ($valor_teste_gastos = $relatorio_gastos_filtro->fetch_assoc()) {
+        $variavel_total += $valor_teste_gastos['total_geral_saidas'];
+    }
+    // echo $variavel_total;
 
 
-    $bruto_deducao = mysqli_query($conexao, "SELECT ROUND(SUM(valor_pago), 2) as fat_bruto, ROUND((sum(valor_pago)) - sum(valor), 2)  as deducao_fat FROM `base_os` WHERE data_pagamento = $hoje");
+
+
+    $bruto_deducao = mysqli_query($conexao, "SELECT ROUND(SUM(valor_pago), 2) as fat_bruto, ROUND((sum(valor_pago)) - sum(valor), 2)  as deducao_fat FROM `base_os` WHERE data_pagamento = '$hoje'");
     $bruto_deducao = $bruto_deducao->fetch_assoc();
 
-    $SubCats = mysqli_query($conexao, "SELECT Categoria, SubCategoria, ROUND(SUM(valor_p), 2) as total FROM contas_pagar WHERE data_p = $hoje GROUP BY SubCategoria");
+    $SubCats = mysqli_query($conexao, "SELECT Categoria, SubCategoria, ROUND(SUM(valor_p), 2) as total FROM contas_pagar WHERE data_p = '$hoje' GROUP BY SubCategoria");
 
-    $ValByCat = mysqli_query($conexao, "SELECT Categoria, ROUND(SUM(valor_p), 2) as total FROM `contas_pagar` WHERE data_p = $hoje GROUP BY Categoria");
+    $ValByCat = mysqli_query($conexao, "SELECT Categoria, ROUND(SUM(valor_p), 2) as total FROM `contas_pagar` WHERE data_p = '$hoje' GROUP BY Categoria");
     while ($Categorias = $ValByCat->fetch_assoc()) {
         switch ($Categorias['Categoria']) {
             case 'DEDUÇÕES FATURAMENTO':
@@ -661,15 +813,15 @@ if (isset($D_R_R_C_F_R1)) {
     $contabilidade_contas_r = mysqli_query(
         $conexao,
         "WITH entradas AS (
-        SELECT
-            banco,
-            ROUND(SUM(valor_pago), 2) AS total_entrada
-        FROM
-            base_os
-        WHERE
-           data_pagamento = $hoje
-        GROUP BY
-            banco
+    SELECT
+        banco,
+        ROUND(SUM(valor_pago), 2) AS total_entrada
+    FROM
+        base_os
+    WHERE
+       data_pagamento = '$hoje'
+    GROUP BY
+        banco
     ),
     saidas AS (
         SELECT
@@ -690,41 +842,31 @@ if (isset($D_R_R_C_F_R1)) {
             SubCategoriaCusto subcc ON cp.SubCategoria = subcc.nome_subcat
         WHERE
             cp.data_p = $hoje
-           
         GROUP BY
             cp.banco
     ),
-    juncao_completa AS (
-        SELECT 
-            e.banco, 
-            e.total_entrada, 
-            s.total_saida
+    bancos_do_mes AS (
+        SELECT DISTINCT 
+            banco 
         FROM 
-            entradas e
-        LEFT JOIN 
-            saidas s ON e.banco = s.banco
-        
-        UNION
-
-        SELECT 
-            s.banco, 
-            e.total_entrada, 
-            s.total_saida
-        FROM 
-            entradas e
-        RIGHT JOIN 
-            saidas s ON e.banco = s.banco
+            financas_mes 
+        WHERE 
+            -- Garante que pegamos os bancos cadastrados no mês/ano da data consultada
+            mes = EXTRACT(MONTH FROM $hoje) 
+            AND ano = EXTRACT(YEAR FROM $hoje)
     ),
     saldos_bancos AS (
         SELECT
-            banco,
-            ROUND(COALESCE(total_entrada, 0), 2) AS entrada,
-            ROUND(COALESCE(total_saida, 0), 2) AS saida,
-            ROUND(COALESCE(total_entrada, 0) - COALESCE(total_saida, 0), 2) AS saldo
+            bm.banco,
+            ROUND(COALESCE(e.total_entrada, 0), 2) AS entrada,
+            ROUND(COALESCE(s.total_saida, 0), 2) AS saida,
+            ROUND(COALESCE(e.total_entrada, 0) - COALESCE(s.total_saida, 0), 2) AS saldo
         FROM
-            juncao_completa
-        WHERE
-            banco IS NOT NULL
+            bancos_do_mes bm
+        LEFT JOIN
+            entradas e ON bm.banco = e.banco
+        LEFT JOIN
+            saidas s ON bm.banco = s.banco
     )
     SELECT
         CAST(banco AS VARCHAR(255)) AS banco,
@@ -733,16 +875,8 @@ if (isset($D_R_R_C_F_R1)) {
         saldo
     FROM
         saldos_bancos
-    UNION ALL
-    SELECT
-        'Total Geral' AS banco,
-        SUM(entrada) AS entrada,
-        SUM(saida) AS saida,
-        SUM(saldo) AS saldo
-    FROM
-        saldos_bancos
     ORDER BY
-        CASE WHEN banco = 'Total Geral' THEN 1 ELSE 0 END, banco;
+        banco;
     "
     ) or die("MySQL Error: " . $mysqli->Error);
 }
@@ -807,6 +941,8 @@ if (isset($FatBruto) && $FatBruto != null && $FatBruto != 0) {
         'bonus_dividendos' => 0,
     ];
 }
+
+
 
 $financas_mes = mysqli_query($conexao, "SELECT * FROM financas_mes WHERE mes = $mes AND ano = $ano AND (inicial_amount != 0 OR total_recebimentos != 0 OR total_gastos != 0)");
 $financas_mes_ = $financas_mes->fetch_assoc();

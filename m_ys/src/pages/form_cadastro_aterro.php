@@ -5,12 +5,19 @@ include_once __DIR__ . ('/../../chamadas_sql/chamadas_sql.php');
 
 
 
+require_once __DIR__ . '/../../security/acesso.php';
+if (!temAcesso('CadAterros')) {
+    erro_acesso('Acesso Negado', 'Você não tem acesso permitido à essa página! Deslogado por motivos de segurança.');
+}
+
+
+
 ?>
 
 <?php
 
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
+// error_reporting(E_ALL);
+// ini_set('display_errors', 1);
 
 
 if (!isset($_SESSION)) {
@@ -75,7 +82,7 @@ while ($d_c_ = $data_comissao->fetch_assoc()) {
             var $endereco = $container.find("input[name='endereco_aterro']");
             var $bairro = $container.find("input[name='bairro_aterro']");
             var $municipio = $container.find("input[name='municipio_aterro']"); // Confirme se o name é 'cidade' ou 'municipio'
-    
+
             // Limpa a formatação do CEP
             var cep = $(this).val().replace(/\D/g, '');
 
@@ -90,7 +97,7 @@ while ($d_c_ = $data_comissao->fetch_assoc()) {
                     $endereco.val("...");
                     $bairro.val("...");
                     $municipio.val("...");
-                 
+
 
                     // 3. Consulta o ViaCEP usando getJSON (substitui a injeção de script/callback global)
                     $.getJSON("https://viacep.com.br/ws/" + cep + "/json/?callback=?", function(dados) {
@@ -123,7 +130,7 @@ while ($d_c_ = $data_comissao->fetch_assoc()) {
             $container.find("input[name='endereco_aterro']").val("");
             $container.find("input[name='bairro_aterro']").val("");
             $container.find("input[name='municipio_aterro']").val(""); // Note que no HTML é municipio_aterro
-           
+
         }
 
     });

@@ -4,9 +4,12 @@ error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
 include 'menu.php';
-
 include './controllers/icons.php';
+
 $IconsObj = (object)$icons;
+
+
+
 ?>
 
 
@@ -20,6 +23,8 @@ $IconsObj = (object)$icons;
     <link rel="stylesheet" href="./style/resumos.css">
     <?php echo $IconsObj->link; ?>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/resumos.js"></script>
+    <script src="js/format.js"></script>
 </head>
 
 
@@ -152,43 +157,50 @@ $IconsObj = (object)$icons;
                             <th>Desc.</th>
                             <th>Categoria</th>
                             <th>Data</th>
+                            <th></th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
                             <td>
                                 <div class="form-group">
-
-                                    <input class="input_cad" type="number" id="valor" oninput="mascaraMoeda(this, event)" name="valor" step="0.01" min="0" placeholder="R$0,00" required>
+                                    <input class="input_cad" size="5" id="valor" type="number" oninput="mascaraMoeda(this, event); busc_g(this)" name="valor" step="0.01" min="0" placeholder="0,00">
                                 </div>
 
                             </td>
                             <td>
 
                                 <div class="form-group">
-                                    <input class="input_cad" type="text" id="descricao" name="descricao" placeholder="Descrição do gasto" required>
+                                    <input class="input_cad" type="text" id="descricao" oninput=" busc_g(this)" name="descricao" placeholder="Descrição do gasto" required>
                                 </div>
                             </td>
                             <td>
-                                 <div class="form-group">
-                                        <!-- <label for="categoria">Categoria</label> -->
-                                        <?php $scat = mysqli_query($conexao, "SELECT * from categorias where (padrao_ys = 1 OR (padrao_ys = 0 AND userID=$userID)) and (tipo = 'gasto' OR tipo='ambos')");
+                                <div class="form-group">
+                                    <!-- <label for="categoria">Categoria</label> -->
+                                    <?php $scat = mysqli_query($conexao, "SELECT * from categorias where (padrao_ys = 1 OR (padrao_ys = 0 AND userID=$userID)) and (tipo = 'gasto' OR tipo='ambos')");
+                                    ?>
+                                    <select class="select_cad" id="categoria" oninput=" busc_g(this)" name="categoria_id" required>
+                                        <option value="" disabled selected>Categoria</option>
+                                        <?php while ($cat = $scat->fetch_assoc()) {
+
                                         ?>
-                                        <select class="select_cad" id="categoria" name="categoria_id" required>
-                                            <option value="" disabled selected>Categoria</option>
-                                            <?php while ($cat = $scat->fetch_assoc()) {
-
-                                            ?>
-                                                <option value="<?= $cat['categoria_id'] ?>"><?= $cat['name'] ?></option>
-                                            <?php }; ?>
-                                        </select>
-                                        <!-- <a href="config.php#addCat"> Add nova categoria + </a> -->
-                                    </div>
+                                            <option value="<?= $cat['categoria_id'] ?>"><?= $cat['name'] ?></option>
+                                        <?php }; ?>
+                                    </select>
+                                    <!-- <a href="config.php#addCat"> Add nova categoria + </a> -->
+                                </div>
                             </td>
                             <td>
 
                                 <div class="form-group">
-                                    <input class="input_cad" type="date" id="data" name="data" value="<?php echo date('Y--d') ?>" required>
+                                    <input class="input_cad" type="date" oninput=" busc_g(this)" id="data" name="data" value="<?php echo date('Y--d') ?>" required>
+                                </div>
+
+                            </td>
+                            <td>
+
+                                <div class="form-group">
+                                    <button input class="input_cad limpar gastos" type="button" onclick=" busc_g(this)" name="limpar">LIMPAR FILTRO</button>
                                 </div>
 
                             </td>
@@ -198,18 +210,37 @@ $IconsObj = (object)$icons;
                         $sgastos = mysqli_query($conexao, "SELECT * FROM transacoes WHERE userID = $userID and mes_id = " . $u_financas_C['mes_id'] . " AND (tipo = 'gasto' OR tipo is NULL) ORDER BY transacoes_id DESC");
                         while ($gastos = mysqli_fetch_array($sgastos)) {
                         ?>
-                            <tr>
+                            <tr class="tr_gasto">
                                 <td class="gastos">
                                     R$ <?= $gastos['amount']; ?>
                                 </td>
-                                <td>
+                                <td class="desc_f">
                                     <?= $gastos['name']; ?>
                                 </td>
-                                <td>
+                                <td class="cat_f">
                                     <?= $gastos['categoria']; ?>
                                 </td>
-                                <td>
+                                <td class="data_f">
                                     <?php echo date('d/m/Y', strtotime($gastos['data_transacao'])) ?>
+                                </td>
+                                <td>
+
+                                    <?php
+                                    if ($gastos['tipo_operacao'] == 'normal' && $u_financas_C['mes'] == $u_financas['mes']) {
+                                    ?> 
+                                        <form action="./controllers/delete.php" method="post" onsubmit="return confirm('Tem certeza que deseja deletar <?php echo $gastos['name'] ?> da tabela SUB-CATEGORIA?')">
+                                            <input type="text" style="display: none;" value="<?php echo $gastos['transacoes_id'] ?>" name="id">
+                                            <input type="text" style="display: none;" value="transacoes" name="tabela">
+                                            <input type="text" style="display: none;" value="transacoes_id" name="name_id_tb">
+
+                                            <button type="submit" class="delete_btn">
+                                                <i class="fas fa-trash-alt"></i>
+                                            </button>
+                                        </form>
+                                    <?php
+                                    }
+                                    ?>
+
                                 </td>
                             </tr>
                         <?php } ?>
@@ -238,7 +269,7 @@ $IconsObj = (object)$icons;
                             <th>Categoria</th>
                             <th>Data</th>
                         </tr>
-                       
+
                         </tr>
                     </thead>
                     <tbody>
@@ -273,7 +304,7 @@ $IconsObj = (object)$icons;
             </div>
 
             <div class="chart-container">
-                <h2>Gráficos Recebimentos por tempo</h2>
+                <h2>Gráficos Recebimentos</h2>
                 <canvas id="recebimentosChart"></canvas>
             </div>
 
@@ -284,27 +315,6 @@ $IconsObj = (object)$icons;
     </div>
 
 </body>
-<script>
-    function MesConsulta(mes_select) {
-        var forms = document.getElementById('forms_mes');
-        console.log(forms);
-
-        var mes_s = forms.getElementsByClassName("mes_s")[0];
-        var ano_s = forms.getElementsByClassName("ano_s")[0];
-
-
-
-        // console.log(mes_select.getElementsByClassName('mes')[0]);
-
-        mes_s.value = mes_select.getElementsByClassName('mes')[0].innerHTML
-        ano_s.value = mes_select.getElementsByClassName('ano')[0].innerHTML
-
-        forms.getElementsByClassName("btn_sub")[0].click()
-
-
-
-    }
-</script>
 
 
 </html>

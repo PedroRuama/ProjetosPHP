@@ -9,9 +9,16 @@
 include_once __DIR__ . ('/../Elements/menu.php');
 
 
+
+require_once __DIR__ . '/../../security/acesso.php';
+if (!temAcesso('RelatoriosFinanceiros')) {
+    erro_acesso('Acesso Negado', 'Você não tem acesso permitido à essa página! Deslogado por motivos de segurança.');
+}
+
+
 ?>
 
-<!-- </div>a-->
+<!-- </div> -->
 
 
 
@@ -19,11 +26,9 @@ include_once __DIR__ . ('/../Elements/menu.php');
 
 
 
-include_once __DIR__ . '/../../chamadas_sql/chamadas_relatorio.php';
 require_once  __DIR__ . '/../../controllers/financias_bancos.php';
-
-
-
+echo autoVerificationFinancias($conexao, $pdo, $user);
+include_once __DIR__ . '/../../chamadas_sql/chamadas_relatorio.php';
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -44,9 +49,6 @@ require_once  __DIR__ . '/../../controllers/financias_bancos.php';
     <script src="../../js/conta_pagar.js"></script>
 </head>
 
-<?php
-echo autoVerificationFinancias($conexao, $pdo, $user);
-?>
 
 <script>
     function totais_Tfluxo() {
@@ -191,7 +193,8 @@ echo autoVerificationFinancias($conexao, $pdo, $user);
 
                 <div class="info_mes_fluxo">
                     <div class="titulo_mes_fluxo">
-                        <h1>Fluxo de Caixa Atual: <?php echo $text_mes[intval($financas_mes_['mes'])]; ?></h1>
+
+                        <h1>Fluxo de Caixa Atual: <?php echo $text_mes[intval($financas_mes_['mes'])] . '/' . $financas_mes_['ano']; ?></h1>
                         <i class="fas fa-cog" name='Config_fluxo' onclick="show_Add_div(this)"></i>
                     </div>
 
@@ -263,6 +266,7 @@ echo autoVerificationFinancias($conexao, $pdo, $user);
                                     echo ", ";
                                 }
                             }
+                            echo ' | ' . $ano_consulta_r;
                         } elseif (isset($D_R_R_C_F_R1)) {
 
 
@@ -296,7 +300,7 @@ echo autoVerificationFinancias($conexao, $pdo, $user);
                                 <th style="text-align:center">Saldo Ant.</th>
                                 <th style="text-align:center">Entrada</th>
                                 <th style="text-align:center">Saida</th>
-                                <th style="text-align:center"> <?php echo $oneDate ? 'Saldo' : 'Ent (-) Sai' ?></th>
+                                <th style="text-align:center"> <?php echo isset($oneDate) ? 'Saldo' : 'Ent (-) Sai' ?></th>
                             </tr>
 
                         </thead>
@@ -372,7 +376,9 @@ echo autoVerificationFinancias($conexao, $pdo, $user);
         </div>
 
         <br> -->
-
+        <script>
+            totais_Tfluxo();
+        </script>
 
         <div class="container_faturamento">
             <table>
@@ -390,6 +396,7 @@ echo autoVerificationFinancias($conexao, $pdo, $user);
                                             echo ", ";
                                         }
                                     }
+                                    echo ' | ' . $ano_consulta_r;
                                 } elseif (isset($D_R_R_C_F_R1)) {
                                     // echo $D_R_R_C_F_R1;
 
@@ -430,6 +437,10 @@ echo autoVerificationFinancias($conexao, $pdo, $user);
                         <td class="black-bold title">&nbsp; &nbsp;FATURAMENTO BRUTO</td>
                         <td class="">
                             <h2 class="numeroFormat"><?php echo $FatBruto; ?></h2>
+                            <?php
+
+                            $FatBruto == 0 ? $FatBruto = 1 : $FatBruto = $FatBruto;
+                            ?>
                         </td>
                         <td class="graficos_rosquinha">
                             <div class="chart-wrapper">
@@ -529,7 +540,7 @@ echo autoVerificationFinancias($conexao, $pdo, $user);
                         </td>
                         <td class="graficos_rosquinha">
                             <div class="chart-wrapper">
-                                <h2 class="porcent_fat"><?php echo $Porcent_byCat['custo'] . "%" ?></h2>
+                                <h2 class="porcent_fat"><?php echo "-" .  $Porcent_byCat['custo'] . "%" ?></h2>
                                 <canvas id="custo_chart"></canvas>
                             </div>
                         </td>
@@ -586,7 +597,7 @@ echo autoVerificationFinancias($conexao, $pdo, $user);
                         </td>
                         <td class="graficos_rosquinha">
                             <div class="chart-wrapper">
-                                <h2 class="porcent_fat"><?php echo $Porcent_byCat['imposto'] . "%" ?></h2>
+                                <h2 class="porcent_fat"><?php echo "-" . $Porcent_byCat['imposto'] . "%" ?></h2>
                                 <canvas id="imposto_chart"></canvas>
                             </div>
                         </td>
@@ -659,7 +670,7 @@ echo autoVerificationFinancias($conexao, $pdo, $user);
 
                         <td class="graficos_rosquinha">
                             <div class="chart-wrapper">
-                                <h2 class="porcent_fat"><?php echo $Porcent_byCat['despesa_fixa'] . "%" ?></h2>
+                                <h2 class="porcent_fat"><?php echo "-" .  $Porcent_byCat['despesa_fixa'] . "%" ?></h2>
                                 <canvas id="despesa_fixa_chart"></canvas>
                             </div>
                         </td>
@@ -709,7 +720,7 @@ echo autoVerificationFinancias($conexao, $pdo, $user);
                         </td>
                         <td class="graficos_rosquinha">
                             <div class="chart-wrapper">
-                                <h2 class="porcent_fat"><?php echo $Porcent_byCat['despesa_variavel'] . "%" ?></h2>
+                                <h2 class="porcent_fat"><?php echo "-" .  $Porcent_byCat['despesa_variavel'] . "%" ?></h2>
                                 <canvas id="despesa_v_chart"></canvas>
                             </div>
                         </td>
@@ -831,7 +842,7 @@ echo autoVerificationFinancias($conexao, $pdo, $user);
                         </td>
                         <td class="graficos_rosquinha">
                             <div class="chart-wrapper">
-                                <h2 class="porcent_fat"><?php echo $Porcent_byCat['custo_investimentos']  . "%" ?></h2>
+                                <h2 class="porcent_fat"><?php echo "-" .  $Porcent_byCat['custo_investimentos']  . "%" ?></h2>
                                 <canvas id="custos_i_chart"></canvas>
                             </div>
                         </td>
@@ -877,7 +888,7 @@ echo autoVerificationFinancias($conexao, $pdo, $user);
                     </td>
                     <td class="graficos_rosquinha">
                         <div class="chart-wrapper">
-                            <h2 class="porcent_fat"><?php echo  $Porcent_byCat['margem_contribuicao'] . "%" ?></h2>
+                            <h2 class="porcent_fat"><?php echo $Porcent_byCat['margem_contribuicao'] . "%" ?></h2>
                             <canvas id="margem_c_chart"></canvas>
                         </div>
                     </td>
@@ -900,7 +911,7 @@ echo autoVerificationFinancias($conexao, $pdo, $user);
                         </td>
                         <td class="graficos_rosquinha">
                             <div class="chart-wrapper">
-                                <h2 class="porcent_fat"><?php echo  $Porcent_byCat['despesa_financeira'] . "%" ?></h2>
+                                <h2 class="porcent_fat"><?php echo  "-" . $Porcent_byCat['despesa_financeira'] . "%" ?></h2>
                                 <canvas id="despesa_f_chart"></canvas>
                             </div>
                         </td>
@@ -1071,7 +1082,7 @@ echo autoVerificationFinancias($conexao, $pdo, $user);
                         </td>
                         <td class="graficos_rosquinha">
                             <div class="chart-wrapper">
-                                <h2 class="porcent_fat"><?php echo $Porcent_byCat['bonus_dividendos'] . "%" ?></h2>
+                                <h2 class="porcent_fat"><?php echo "-" .  $Porcent_byCat['bonus_dividendos'] . "%" ?></h2>
                                 <canvas id="bonus_d_chart"></canvas>
                             </div>
                         </td>
@@ -1245,13 +1256,6 @@ echo autoVerificationFinancias($conexao, $pdo, $user);
             }
 
             document.getElementById('blackout').addEventListener('click', cancel_Add_div);
-
-
-
-            console.log('Totais next');
-
-            totais_Tfluxo();
-            console.log('execuyted');
         </script>
 
 

@@ -29,9 +29,9 @@ $dominiosPermitidos = [
     'http://127.0.0.1',
 
     // Ambientes Online (Produção) 
-    'https://www.mundialentulhos.com.br',
-    'https://mundialentulhos.com.br', // Caso acessem sem o www
-    'http://mundialentulhos.com.br'   // Caso acessem sem https (redirecionamento)
+    'https://www.ystrategy.com.br',
+    'https://ystrategy.com.br', // Caso acessem sem o www
+    'http://ystrategy.com.br'   // Caso acessem sem https (redirecionamento)
 ];
 // Se a origem estiver na lista OU se for vazia (acesso direto/mesma origem), libera
 if (in_array($origem, $dominiosPermitidos) || empty($origem)) {

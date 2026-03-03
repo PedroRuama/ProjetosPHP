@@ -4,6 +4,14 @@
     include_once __DIR__ . ('/../../chamadas_sql/chamadas_sql.php');
     include_once __DIR__ . ('/../../chamadas_sql/chamadas_fms.php');
     // style="display:none"
+
+
+require_once __DIR__ . '/../../security/acesso.php';
+if (!temAcesso('ServicosMotoristas') && !isset($_SESSION['motorista']) ) {
+    erro_acesso('Acesso Negado', 'Você não tem acesso permitido à essa página! Deslogado por motivos de segurança.');
+}
+
+
     ?>
 </div>
 

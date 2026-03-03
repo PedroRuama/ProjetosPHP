@@ -30,48 +30,64 @@ $user = $_SESSION['usuario'];
       <button type="button" class="dropdown-button2" id="dropdownButton">Filtrar Mensal</button>
       <div class="dropdown-menu" id="dropdownMenu">
         <!-- <form action="../../controllers/g_c_fr.php?mensal" method="post" id="monthForm"> -->
-          <div class="form-content">
-            <div class="month-grid">
-              <label class="month-option"><input type="checkbox" class="month-input_r" name="mes[]" value="1"> Janeiro</label>
-              <label class="month-option"><input type="checkbox" class="month-input_r" name="mes[]" value="2"> Fevereiro</label>
-              <label class="month-option"><input type="checkbox" class="month-input_r" name="mes[]" value="3"> Março</label>
-              <label class="month-option"><input type="checkbox" class="month-input_r" name="mes[]" value="4"> Abril</label>
-              <label class="month-option"><input type="checkbox" class="month-input_r" name="mes[]" value="5"> Maio</label>
-              <label class="month-option"><input type="checkbox" class="month-input_r" name="mes[]" value="6"> Junho</label>
-              <label class="month-option"><input type="checkbox" class="month-input_r" name="mes[]" value="7"> Julho</label>
-              <label class="month-option"><input type="checkbox" class="month-input_r" name="mes[]" value="8"> Agosto</label>
-              <label class="month-option"><input type="checkbox" class="month-input_r" name="mes[]" value="9"> Setembro</label>
-              <label class="month-option"><input type="checkbox" class="month-input_r" name="mes[]" value="10"> Outubro</label>
-              <label class="month-option"><input type="checkbox" class="month-input_r" name="mes[]" value="11"> Novembro</label>
-              <label class="month-option"><input type="checkbox" class="month-input_r" name="mes[]" value="12"> Dezembro</label>
-            </div>
+        <div class="form-content">
+          <div class="month-grid">
+            <label class="month-option"><input type="checkbox" class="month-input_r" name="mes[]" value="1"> Janeiro</label>
+            <label class="month-option"><input type="checkbox" class="month-input_r" name="mes[]" value="2"> Fevereiro</label>
+            <label class="month-option"><input type="checkbox" class="month-input_r" name="mes[]" value="3"> Março</label>
+            <label class="month-option"><input type="checkbox" class="month-input_r" name="mes[]" value="4"> Abril</label>
+            <label class="month-option"><input type="checkbox" class="month-input_r" name="mes[]" value="5"> Maio</label>
+            <label class="month-option"><input type="checkbox" class="month-input_r" name="mes[]" value="6"> Junho</label>
+            <label class="month-option"><input type="checkbox" class="month-input_r" name="mes[]" value="7"> Julho</label>
+            <label class="month-option"><input type="checkbox" class="month-input_r" name="mes[]" value="8"> Agosto</label>
+            <label class="month-option"><input type="checkbox" class="month-input_r" name="mes[]" value="9"> Setembro</label>
+            <label class="month-option"><input type="checkbox" class="month-input_r" name="mes[]" value="10"> Outubro</label>
+            <label class="month-option"><input type="checkbox" class="month-input_r" name="mes[]" value="11"> Novembro</label>
+            <label class="month-option"><input type="checkbox" class="month-input_r" name="mes[]" value="12"> Dezembro</label>
+          </div>
 
-            <div class="form-controls">
-              <select id="select-year" name="ano" class="year-select">
-                <!-- Os anos serão preenchidos por JavaScript -->
-              </select>
+          <div class="form-controls">
+            <select id="select-year" name="ano" class="year-select">
+              <?php
 
-              <input type="text" id="output-dates" name="data" class="dates-output" style="display: none;" readonly>
+              while ($anos_registros_ = $anos_registros->fetch_assoc()) {
+              ?>
+                <option class="ano-input_r" value="<?php echo $anos_registros_['ano'] ?>"><?php echo $anos_registros_['ano'] ?></option>
+              <?php
+              }
+              ?>
+            </select>
 
-              <div class="buttons-container">
-                <button type="button" id="generate-dates" class="action-button" style="display: none;">Gravar Datas</button>
-                <!-- <button type="submit" class="submit-button">Enviar</button> -->
-              </div>
+            <input type="text" id="output-dates" name="data" class="dates-output" style="display: none;" readonly>
+
+            <div class="buttons-container">
+              <button type="button" id="generate-dates" class="action-button" style="display: none;">Gravar Datas</button>
+              <!-- <button type="submit" class="submit-button">Enviar</button> -->
             </div>
           </div>
+        </div>
         <!-- </form> -->
       </div>
     </div>
 
     <script>
-      //check automatico de acordo com a consulta dos meses
       const mesesConsulta = [<?php echo $meses_consulta_r; ?>]
+      const anoConsulta = [<?php echo $ano_consulta_r; ?>]
       var options_meses = document.getElementsByClassName('month-input_r');
+      var options_anos = document.getElementsByClassName('ano-input_r');
       for (let i = 0; i < options_meses.length; i++) {
         const mes = options_meses[i];
         if (mesesConsulta.includes(parseInt(mes.value))) {
           mes.checked = true;
-
+        }
+      }
+     
+      for (let i = 0; i < options_anos.length; i++) {
+        const ano = options_anos[i];
+        
+        
+        if (anoConsulta == parseInt(ano.value)) {
+          ano.selected = true;
         }
       }
     </script>
@@ -99,17 +115,17 @@ $user = $_SESSION['usuario'];
     const dropdownButton = document.getElementById('dropdownButton');
     const dropdownMenu = document.getElementById('dropdownMenu');
     const dropdownContainer = document.querySelector('.dropdown-container');
-    const yearSelect = document.getElementById('select-year');
+    // const yearSelect = document.getElementById('select-year');
 
     // Preencher anos (exemplo: 2020-2030)
-    const currentYear = new Date().getFullYear();
-    for (let year = currentYear - 3; year <= currentYear; year++) {
-      const option = document.createElement('option');
-      option.value = year;
-      option.textContent = year;
-      yearSelect.appendChild(option);
-    }
-    yearSelect.value = currentYear; // Definir ano atual como padrão
+    // const currentYear = new Date().getFullYear();
+    // for (let year = currentYear - 3; year <= currentYear; year++) {
+    //   const option = document.createElement('option');
+    //   option.value = year;
+    //   option.textContent = year;
+    //   yearSelect.appendChild(option);
+    // }
+    // yearSelect.value = currentYear; // Definir ano atual como padrão
 
     // Controle do dropdown
     dropdownButton.addEventListener('click', function() {

@@ -14,13 +14,13 @@ if (isset($_POST['mes']) && $data == '') {
        // echo '<br>';
           $stringMeses = implode(", ", $mesesSelecionados);
        // echo '<br>';
-       echo $ano = mysqli_real_escape_string($conexao, $_POST['ano']);
+        $ano = mysqli_real_escape_string($conexao, $_POST['ano']);
        // echo '<br>';
 } else if(isset($_POST['data'])) {
-       echo 'datas especificas';
-       echo '<br>';
-       echo $data = mysqli_real_escape_string($conexao, $_POST['datas']);
-       echo '<br>';
+       // echo 'datas especificas';
+       // echo '<br>';
+        $data = mysqli_real_escape_string($conexao, $_POST['datas']);
+       // echo '<br>';
 }
 
 // exit();
@@ -45,7 +45,11 @@ if ($data != '' && $data != null && !isset($stringMeses)) {
        $incluircadastro->execute();
 }
 // echo "<script>location.href = 'formulario_relatorio.php'</script>";
-echo "<script>history.go(-1)</script>";
+//  echo "<script>location.href='../src/pages/formulario_relatorio_financias.php';</script>";
+header("Location: " . $_SERVER['HTTP_REFERER']);
+
+
+exit;
 
 
 

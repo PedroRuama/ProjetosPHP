@@ -207,9 +207,24 @@ ul.icon-grid li:hover {
   border-radius: 4px;
 }
 
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+  /* Opcional: remove qualquer margem residual */
+}
+
+/* Para Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
+}
 
 
-
+.limpar{
+  font-size: 70%;
+  font-weight: bold;
+  
+}
 
 
 

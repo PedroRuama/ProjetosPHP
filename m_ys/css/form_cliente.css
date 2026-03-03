@@ -1,0 +1,75 @@
+.dashboard-header {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Estilos dos Badges de Status */
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+        .status-pendente { background-color: #fff7ed; color: #c2410c; border: 1px solid #fdba74; }
+        .status-pago { background-color: #f0fdf4; color: #15803d; border: 1px solid #86efac; }
+        .status-vencido { background-color: #fef2f2; color: #b91c1c; border: 1px solid #fca5a5; }
+        .status-processando { background-color: #eff6ff; color: #1d4ed8; border: 1px solid #93c5fd; }
+
+        /* Estilos do Acordeão (Linha Detalhes) */
+        .detalhes-row {
+            display: none;
+            background-color: #f8fafc;
+        }
+        .detalhes-container {
+            padding: 20px;
+            box-shadow: inset 0 0 5px rgba(0,0,0,0.05);
+        }
+        .tbl-itens {
+            width: 100%;
+            font-size: 0.85rem;
+            border-collapse: collapse;
+        }
+        .tbl-itens th { text-align: left; color: #64748b; padding: 8px; border-bottom: 1px solid #e2e8f0; }
+.tbl-itens td {
+    padding: 8px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #334155;
+}
+
+.btn-ver-boleto {
+    background: linear-gradient(135deg, var(--secondary-blue), var(--primary-blue));
+    color: white;
+    padding: 6px 15px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: transform 0.2s;
+}
+.btn-ver-boleto:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+    color: white;
+}
+
+/* Cursor pointer na linha principal */
+.tr-fatura {
+    cursor: pointer;
+}
+.tr-fatura:hover {
+    background-color: #f1f5f9;
+}
+.seta-expandir {
+    transition: transform 0.3s;
+    display: inline-block;
+}
+.expandido .seta-expandir {
+    transform: rotate(90deg);
+}

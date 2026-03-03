@@ -3,8 +3,16 @@
 include_once __DIR__ . ('/../Elements/menu.php');
 
 
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
+
+require_once __DIR__ . '/../../security/acesso.php';
+if (!temAcesso('ContasPagar') ) {
+    erro_acesso('Acesso Negado', 'Você não tem acesso permitido à essa página! Deslogado por motivos de segurança.');
+}
+
+
+
+// error_reporting(E_ALL);
+// ini_set('display_errors', 1);
 
 ?>
 

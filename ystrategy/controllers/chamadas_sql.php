@@ -2,12 +2,23 @@
 include("conexao.php");
 include("conexao_pdo.php");
 
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
+// error_reporting(E_ALL);
+// ini_set('display_errors', 1);
 
 if (!isset($_SESSION)) {
     session_start();
 }
+
+
+if (!isset($_SESSION['user'])) {
+
+    header("Location: ./index.php");
+
+    exit;
+} else {
+    $user = $_SESSION['user'];
+}
+
 
 $userID = $_SESSION['userID'];
 ini_set('date.timezone', 'America/Sao_Paulo');
@@ -42,6 +53,8 @@ if ($rows == 0) {
         ':mes' => $mes,
         ':inicial_amount' => $u_financas_['saldoAtual_amount']
     ]);    
+    
+
 
     $s_financas = mysqli_query($conexao, "SELECT * FROM financas_mes WHERE userID = $userID and mes = $mes and ano = $ano") or die("MySQL Error: " . $mysqli->Error);
     $u_financas = $s_financas->fetch_assoc();

@@ -4,7 +4,7 @@ include_once __DIR__ . '/../BD/conexao.php';
 
 // error_reporting(E_ALL);
 // ini_set('display_errors', 1);
-if (!isset($_GET['mensal'])) {
+if (!isset($_GET['mensal']) && !isset($_GET['multi'])) {
        $c_r_ped = mysqli_real_escape_string($conexao, $_POST['c_r_ped']);
        // echo "<br>";
 
@@ -24,7 +24,7 @@ if (!isset($_GET['mensal'])) {
        // echo "<br>";
 
        $d_pag = mysqli_real_escape_string($conexao, $_POST['d_pag']);
-       isset($d_pag) ? : $d_pag = NULL;
+       isset($d_pag) ?: $d_pag = NULL;
        // echo "<br>";
        $identificacao_pagamento = mysqli_real_escape_string($conexao, $_POST['identificacao_pagamento']);
        // echo "<br>";
@@ -38,7 +38,43 @@ if (!isset($_GET['mensal'])) {
        $banco = mysqli_real_escape_string($conexao, $_POST['banco']);
        // echo "<br>";
 
-} else {
+} elseif (isset($_GET['multi'])) {
+       // echo 'Multi';
+       // echo "<br>";
+
+       $acao_n = mysqli_real_escape_string($conexao, $_POST['acao_nota']);
+
+       $ids_string = mysqli_real_escape_string($conexao, $_POST['ids_selectReceber']) ?? '';
+       $val_string = mysqli_real_escape_string($conexao, $_POST['valPag_selectReceber']) ?? '';
+       $dat_string = mysqli_real_escape_string($conexao, $_POST['dataPag_selectReceber']) ?? '';
+       $ban_string = mysqli_real_escape_string($conexao, $_POST['bancos_selectReceber']) ?? '';
+
+       // Transforma as strings em ARRAYS do PHP
+       $ids_array = explode(",", $ids_string);
+       $val_array = explode(",", $val_string);
+       $dat_array = explode(",", $dat_string);
+       $ban_array = explode(",", $ban_string);
+       $TamanhoMulti = count($ids_array);
+       // echo "<br>";
+       // echo '<pre>';
+       // print_r($ids_array);
+       // echo '</pre>';
+       // echo "<br>";
+       // echo '<pre>';
+       // print_r($val_array);
+       // echo '</pre>';
+       // echo "<br>";
+       // echo '<pre>';
+       // print_r($dat_array);
+       // echo '</pre>';
+       // echo "<br>";
+       // echo '<pre>';
+       // print_r($ban_array);
+       // echo '</pre>';
+       // echo "<br>";
+
+
+} elseif (isset($_GET['mensal'])) {
        echo 'Mensal';
        // echo "<br>";
 
@@ -56,7 +92,7 @@ if (!isset($_GET['mensal'])) {
 }
 
 
-$hoje = date('Y,m,d');
+$hoje = date('Y-m-d');
 
 $query = "select * from base_valores";
 
@@ -86,13 +122,13 @@ if (isset($_GET['mensal'])) {
 
        echo 'baixas realizadas';
        echo "<script>alert('Baixa realizada com sucesso no(s) mes(es): $stringMeses');</script>";
-     
-       echo "<script>history.go(-1)</script>";
-} else if ($c_r_ped === "") {
+
+       header("Location: " . $_SERVER['HTTP_REFERER']);
+} else if ($c_r_ped === "" && !isset($_GET['multi'])) {
 
        echo "<script>alert('Campo Vazio necessario Informar o pedido');</script>";
 
-       echo "<script>history.go(-1)</script>";
+       header("Location: " . $_SERVER['HTTP_REFERER']);
 } else {
 
 
@@ -100,26 +136,43 @@ if (isset($_GET['mensal'])) {
        switch ($acao_n) {
               case 'Emitir':
 
-                     $incluircadastro = $conexao->prepare("update base_os set valor = '$total', data_emissao = '$d_emiss', data_vencimento = '$d_venc', num_nota = '$nota', identificacao_pagamento = '$identificacao_pagamento' where num_pedido = '$c_r_ped'");
+                     $incluircadastro = $conexao->prepare("update base_os set valor = '$total', data_emissao = '$d_emiss', data_vencimento = '$d_venc', num_nota = '$nota', identificacao_pagamento = '$identificacao_pagamento' where num_pedido = '$c_r_ped'") or die($mysqli_error);
 
                      $incluircadastro->execute();
 
                      echo "<script>alert('Cadastro realizado com sucesso');</script>";
 
-                     echo "<script>history.go(-1)</script>";
+                     header("Location: " . $_SERVER['HTTP_REFERER']);
                      break;
 
 
               case 'Baixa':
 
+                     if (isset($_GET['multi'])) {
+                            for ($i = 0; $i < $TamanhoMulti; $i++) {
+                                   $val_pago = $val_array[$i];
+                                   $d_pag = $dat_array[$i];
+                                   $banco = $ban_array[$i];
+                                   $idMulti = $ids_array[$i];
 
-                     $baixacadastro = $conexao->prepare("update base_os set valor_pago = '$val_pago',status_pagamento = 'SIM', data_pagamento = '$d_pag', identificacao_pagamento = '$identificacao_pagamento', banco = '$banco' where num_pedido = '$c_r_ped'");
+                                   $baixacadastro = $conexao->prepare("UPDATE base_os set valor_pago = $val_pago, 
+                                   data_emissao = CASE 
+                                   WHEN data_emissao IS NULL OR data_emissao = '' THEN '$hoje' 
+                                   ELSE data_emissao END,status_pagamento = 'SIM', data_pagamento = '$d_pag', identificacao_pagamento = 'Multi Baixa Manual', banco = '$banco' where num_pedido = $idMulti") or die($mysqli_error);
+                                   $baixacadastro->execute();
+                            }
+                            echo "<script>alert('Baixas realizada com sucesso nos $TamanhoMulti pedidos selecionados');</script>";
+                     } else {
+                            $baixacadastro = $conexao->prepare("UPDATE base_os set valor_pago = '$val_pago',status_pagamento = 'SIM',
+                            data_emissao = CASE 
+                            WHEN data_emissao IS NULL OR data_emissao = '' THEN '$hoje' 
+                            ELSE data_emissao END,
+                            data_pagamento = '$d_pag', identificacao_pagamento = '$identificacao_pagamento', banco = '$banco' where num_pedido = '$c_r_ped'") or die($mysqli_error);
+                            $baixacadastro->execute();
+                            echo "<script>alert('Baixa realizada com sucesso');</script>";
+                     }
 
-                     $baixacadastro->execute();
-
-                     echo "<script>alert('Baixa realizada com sucesso');</script>";
-
-                     echo "<script>history.go(-1)</script>";
+                     header("Location: " . $_SERVER['HTTP_REFERER']);
                      break;
               case 'Edit_d_emiss':
 
@@ -130,7 +183,7 @@ if (isset($_GET['mensal'])) {
 
                      echo "<script>alert('Data alterada com sucesso');</script>";
 
-                     echo "<script>history.go(-1)</script>";
+                     header("Location: " . $_SERVER['HTTP_REFERER']);
                      break;
               case 'Edit_d_venc':
 
@@ -141,7 +194,7 @@ if (isset($_GET['mensal'])) {
 
                      echo "<script>alert('Data alterada com sucesso');</script>";
 
-                     echo "<script>history.go(-1)</script>";
+                     header("Location: " . $_SERVER['HTTP_REFERER']);
                      break;
               case 'Edit_d_pag':
 
@@ -152,7 +205,7 @@ if (isset($_GET['mensal'])) {
 
                      echo "<script>alert('Data alterada com sucesso');</script>";
 
-                     echo "<script>history.go(-1)</script>";
+                     header("Location: " . $_SERVER['HTTP_REFERER']);
                      break;
 
               case 'Edit_val_pag':
@@ -164,7 +217,7 @@ if (isset($_GET['mensal'])) {
 
                      echo "<script>alert('valor alterado com sucesso');</script>";
 
-                     echo "<script>history.go(-1)</script>";
+                     header("Location: " . $_SERVER['HTTP_REFERER']);
                      break;
 
               default:

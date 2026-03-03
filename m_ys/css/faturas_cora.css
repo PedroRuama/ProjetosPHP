@@ -1,0 +1,151 @@
+/* css/faturas_cora.css */
+
+/*  Deixamos o datas.css e index.css gerenciarem o layout principal. */
+
+.fatura-container {
+    width: 100%;
+    animation: fadeIn 0.5s ease-in;
+    padding-bottom: 50px; /* Espaço seguro para o rodapé não colar */
+}
+
+/* Card da Fatura (Linha Principal) */
+.fatura-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    margin-bottom: 16px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    transition: all 0.2s ease;
+}
+
+.fatura-card:hover {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transform: translateY(-2px);
+}
+
+/* Cabeçalho do Card (O que aparece sempre) */
+.fatura-header {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    cursor: pointer;
+}
+
+/* Informações Principais */
+.fatura-info-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.fatura-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #64748b;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.fatura-value {
+    font-size: 1rem;
+    color: #1e293b;
+    font-weight: 600;
+}
+
+.fatura-value.valor {
+    color: var(--primary-blue, #0f172a);
+    font-size: 1.1rem;
+}
+
+/* Área de Ações (Botões) */
+.fatura-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e2e8f0;
+    background: white;
+    color: #64748b;
+    transition: all 0.2s;
+    text-decoration: none;
+}
+
+.btn-icon:hover {
+    background: #f1f5f9;
+    color: var(--primary-blue, #007bff);
+}
+
+.btn-expand {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: #94a3b8;
+    transition: transform 0.3s;
+}
+
+.fatura-card.expanded .btn-expand {
+    transform: rotate(180deg);
+}
+
+/* Área de Detalhes (Pedidos Inclusos) - Escondida por padrão */
+.fatura-details {
+    display: none; /* JS vai alterar isso */
+    background-color: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    padding: 20px;
+}
+
+/* Grid de Pedidos dentro da Fatura */
+.pedidos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 10px;
+}
+
+/* Cardzinho de cada Pedido */
+.pedido-item {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 0.9rem;
+    border-left: 4px solid #cbd5e1;
+}
+
+/* Utilitários */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsividade Ajustada */
+@media (max-width: 768px) {
+    .fatura-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .fatura-info-group {
+        width: 100%;
+        border-bottom: 1px solid #f1f5f9;
+        padding-bottom: 10px;
+    }
+    .fatura-actions {
+        width: 100%;
+        justify-content: flex-end;
+        margin-top: 10px;
+    }
+}

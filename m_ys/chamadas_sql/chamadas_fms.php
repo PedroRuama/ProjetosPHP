@@ -2,7 +2,7 @@
 include_once __DIR__ . '/../BD/conexao.php';
 include_once __DIR__ . '/../BD/conexao_pdo.php';
 
- 
+
 
 if (!isset($_SESSION['usuario']) && !isset($_SESSION['motorista'])) {
 
@@ -116,14 +116,12 @@ $e_a_p_m =  mysqli_query($conexao, "SELECT
 
 
 if (isset($_GET['se_FORMIGA']) && !isset($_SESSION['motorista'])) {
-    $tipo_servico_filtro = "(tipo_servico='FORMIGA' OR tipo_servico='AMBOS')";
+    $tipo_servico_filtro = "(tipo_servico='FORMIGA' OR tipo_servico='OUTRO')";
 } elseif (isset($_SESSION['usuario']) && !isset($_SESSION['motorista'])) {
-    $tipo_servico_filtro = "(tipo_servico='MUNDIAL' OR tipo_servico='AMBOS' OR tipo_servico IS NULL)";
+    $tipo_servico_filtro = "(tipo_servico='YSTRATEGY' OR tipo_servico='OUTRO' OR tipo_servico IS NULL)";
 } else {
     $tipo_servico_filtro =  "1=1";
 }
-
-
 
 
 
@@ -156,6 +154,3 @@ SELECT *
 FROM Contagens
 WHERE 
     pendentes <> 0 OR realizados <> 0;");
-
-
-

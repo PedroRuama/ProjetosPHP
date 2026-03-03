@@ -21,4 +21,8 @@ VALUES($userID, '" . $u_financas['mes_id'] . "', $categoria_id, '" . $cat['name'
 
 $incluirtransacao->execute();
 
+
+
+
+
 echo "<script> location.href = '../lancamentos.php' </script>";

@@ -3,6 +3,15 @@
 include_once __DIR__ . ('/../Elements/menu.php');
 include_once __DIR__ . ('/../../chamadas_sql/chamadas_sql.php');
 include_once __DIR__ . ('/../../chamadas_sql/chamadas_fms.php');
+
+
+
+require_once __DIR__ . '/../../security/acesso.php';
+if (!temAcesso('CadMotorista') ) {
+    erro_acesso('Acesso Negado', 'Você não tem acesso permitido à essa página! Deslogado por motivos de segurança.');
+}
+
+
 ?>
 
 <?php
@@ -83,7 +92,7 @@ while ($d_c_ = $data_comissao->fetch_assoc()) {
 
                         <!--   -->
 
-                        <button class="btn-add-order" name="NewMoto" type="button" onclick="show_Add_div(this)"> + Novo Veículo</button>
+                        <button class="btn-add-order" name="NewMoto" type="button" onclick="show_Add_div(this)"> + Motoristas</button>
 
 
 
